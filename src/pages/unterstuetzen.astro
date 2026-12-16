@@ -1,0 +1,21 @@
+---
+import TextPage from '../views/TextPage.astro';
+import DonationPanel from '../components/DonationPanel.astro';
+---
+
+<TextPage
+  lang="de"
+  title="AI for Parents unterstützen"
+  intro="Die Seite ist kostenlos, werbefrei und ohne Tracking. Wenn sie dir hilft, kannst du die Arbeit mit einer Spende unterstützen."
+  alternate="/en/support/"
+>
+  <p>
+    Jede Bauanleitung, jedes Spiel und jeder Text entsteht in meiner freien Zeit. Spenden fließen in Hosting,
+    KI-Werkzeuge und Material für neue Projekte mit Kindern. Jeder Betrag hilft, auch ein kleiner.
+  </p>
+  <DonationPanel lang="de" />
+  <p class="donation-fineprint">
+    AI for Parents ist ein privates Projekt und kein gemeinnütziger Verein. Spenden sind deshalb nicht steuerlich
+    absetzbar, und ich kann keine Spendenquittung ausstellen. Für die Zahlung gelten die Datenschutzhinweise von PayPal.
+  </p>
+</TextPage>

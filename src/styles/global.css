@@ -81,8 +81,8 @@
     0 12px 32px -12px rgb(15 23 42 / 0.18),
     0 2px 6px -2px rgb(15 23 42 / 0.08);
 
-  --radius: 22px;
-  --radius-sm: 14px;
+  --radius: 0;
+  --radius-sm: 0;
   --font-display: 'Unbounded', 'Onest', system-ui, sans-serif;
   --font: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -1120,5 +1120,55 @@ h2 {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- Unterstützen ---------- */
+.donation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  border-radius: 0;
+  position: relative;
+  padding: 1.4rem 1.6rem;
+  margin: 2rem 0 1.5rem;
+}
+.donation > div {
+  flex: 1 1 18rem;
+}
+.donation p {
+  margin: 0;
+}
+.donation-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.donation-text {
+  margin-top: 0.3rem !important;
+  color: var(--ink-soft);
+}
+.donation-fineprint {
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+/* Spendenfeld: Spektralkante wie das Spiele-Panel */
+.donation::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  background: var(--spectrum);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.7;
   pointer-events: none;
 }
