@@ -47,6 +47,14 @@ Bauanleitungen brauchen zusätzlich `age`, `duration`, `difficulty` (`easy` | `m
 2. Metadaten (Titel, Beschreibung, Alter in DE und EN) in `src/games/registry.ts` eintragen.
 3. Komponente in der `components`-Map in `src/views/GamePage.astro` registrieren.
 
+**Eigenständiges Spiel (z. B. ein Claude-Artifact) einbinden:**
+1. HTML-Datei nach `public/spiele/<name>/index.html` legen. Externe Schriften und Skripte (Google Fonts, CDNs) lokal daneben ablegen, damit keine Daten an Dritte gehen.
+2. In `src/games/registry.ts` einen Eintrag mit `embed: '/spiele/<name>/'` anlegen. Die Spielseite bindet es dann als iframe ein, mit Vollbild-Knopf.
+
+Die **Games4Kids Lernwelt** (`public/spiele/lernwelt/`) ist eine Kopie des Claude-Artifacts „Games4Kids“.
+Ändert sich das Artifact, muss die Kopie neu übernommen werden. Ein direktes iframe auf claude.ai ist nicht möglich,
+weil claude.ai das Einbetten auf fremden Seiten verbietet.
+
 **UI-Texte** (Navigation, Buttons, Überschriften) stehen in `src/i18n/ui.ts`, URL-Segmente pro Sprache ebenfalls dort.
 
 ## Deployment über GitHub Pages

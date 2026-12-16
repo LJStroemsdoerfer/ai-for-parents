@@ -12,9 +12,32 @@ export interface Game {
   title: Record<Lang, string>;
   description: Record<Lang, string>;
   learning: Record<Lang, string>;
+  /**
+   * Eigenständiges Spiel als statische Seite unter public/ (z. B. ein exportiertes Claude-Artifact).
+   * Wird per iframe eingebunden statt über eine Astro-Komponente.
+   */
+  embed?: string;
+  /** Sprachen, in denen das Spiel selbst spielbar ist (Standard: beide) */
+  playableIn?: Lang[];
 }
 
 export const games: Game[] = [
+  {
+    slug: 'lernwelt',
+    icon: '🧱',
+    age: '4–8',
+    embed: '/spiele/lernwelt/',
+    playableIn: ['de'],
+    title: { de: 'Games4Kids Lernwelt', en: 'Games4Kids Learning World' },
+    description: {
+      de: 'Eine bunte Klötzchenwelt mit Blocks, Fußball, Vulkan und Weltall. Finde die Fragezeichen, löse Aufgaben und sammle Sterne und neue Freunde.',
+      en: 'A colourful block world with Blocks, Football, Volcano and Space. Find the question marks, solve puzzles and collect stars and new friends.',
+    },
+    learning: {
+      de: 'Trainiert Rechnen, Buchstaben, räumliches Denken und Wissen über Tiere. Der Fortschritt wird nur lokal im Browser gespeichert. Einstellungen für Eltern gibt es im Spiel unter „Für Eltern“.',
+      en: 'Practises maths, letters, spatial thinking and knowledge about animals. Progress is stored only locally in the browser. Parents find settings in the game under “Für Eltern”.',
+    },
+  },
   {
     slug: 'sortier-roboter',
     icon: '🤖',

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../i18n/ui';
-import { localizePath, otherLang, useTranslations } from '../i18n/utils';
+import { localizePath, otherLang, useTranslations, withBase } from '../i18n/utils';
 import type { Game } from '../games/registry';
 import SortierRoboter from '../components/games/SortierRoboter.astro';
 
@@ -25,14 +25,45 @@ const GameComponent = components[game.slug as keyof typeof components];
   description={game.description[lang]}
   alternate={localizePath(otherLang(lang), 'games', game.slug)}
 >
-  <article class="container prose-wrap">
+  <article class:list={["container prose-wrap", { wide: game.embed }]}>
     <a class="back" href={localizePath(lang, 'games')}>← {t('post.back')}</a>
     <header class="entry-head">
       <p class="eyebrow">{t('meta.age')} {game.age}</p>
       <h1>{game.icon} {game.title[lang]}</h1>
       <p class="lead">{game.description[lang]}</p>
     </header>
+    {
+      game.playableIn && !game.playableIn.includes(lang) && (
+        <p class="note">{t('games.languageNote')}</p>
+      )
+    }
     {GameComponent && <GameComponent lang={lang} />}
+    {
+      game.embed && (
+        <div class="game-embed" data-game-embed>
+          <iframe
+            src={withBase(game.embed)}
+            title={game.title[lang]}
+            allow="fullscreen; autoplay"
+            allowfullscreen
+          />
+          <div class="game-embed-bar">
+            <button type="button" class="btn" data-fullscreen>⛶ {t('games.fullscreen')}</button>
+            <a href={withBase(game.embed)} target="_blank" rel="noopener">{t('games.newTab')} ↗</a>
+          </div>
+        </div>
+      )
+    }
     <aside class="note">💡 {game.learning[lang]}</aside>
   </article>
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-game-embed]').forEach((wrap) => {
+    const frame = wrap.querySelector('iframe');
+    wrap.querySelector('[data-fullscreen]')?.addEventListener('click', () => {
+      frame?.requestFullscreen?.().catch(() => {});
+      frame?.focus();
+    });
+  });
+</script>

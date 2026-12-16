@@ -505,3 +505,32 @@ h1 {
     transition: none !important;
   }
 }
+
+/* ---------- Eingebettete Spiele (iframe) ---------- */
+.game-embed {
+  margin-top: 1rem;
+}
+.game-embed iframe {
+  display: block;
+  width: 100%;
+  height: min(80vh, 720px);
+  min-height: 480px;
+  border: 0;
+  border-radius: calc(var(--radius) * 1.5);
+  box-shadow: var(--shadow);
+  background: #7cc8f0;
+}
+.game-embed iframe:fullscreen {
+  border-radius: 0;
+}
+.game-embed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.prose-wrap.wide {
+  max-width: var(--max);
+}

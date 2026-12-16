@@ -54,6 +54,9 @@ export const ui = {
     'games.title': 'Games4Kids',
     'games.intro': 'Lernspiele, die direkt im Browser laufen. Ohne Anmeldung, ohne Tracking.',
     'games.play': 'Spielen',
+    'games.fullscreen': 'Vollbild',
+    'games.newTab': 'In neuem Tab öffnen',
+    'games.languageNote': 'Dieses Spiel gibt es bisher nur auf Deutsch.',
 
     'meta.age': 'Alter',
     'meta.duration': 'Dauer',
@@ -103,6 +106,9 @@ export const ui = {
     'games.title': 'Games4Kids',
     'games.intro': 'Learning games that run right in your browser. No sign-up, no tracking.',
     'games.play': 'Play',
+    'games.fullscreen': 'Fullscreen',
+    'games.newTab': 'Open in new tab',
+    'games.languageNote': 'This game is currently available in German only.',
 
     'meta.age': 'Age',
     'meta.duration': 'Duration',
