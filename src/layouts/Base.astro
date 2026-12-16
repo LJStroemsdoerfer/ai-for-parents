@@ -11,11 +11,9 @@ interface Props {
   description?: string;
   /** URL der gleichen Seite in der anderen Sprache (für Umschalter und hreflang) */
   alternate: string;
-  /** Bereich der Seite, färbt Akzente in seiner Spektralfarbe */
-  section?: 'blog' | 'projects' | 'games' | 'about';
 }
 
-const { lang, title, description, alternate, section } = Astro.props;
+const { lang, title, description, alternate } = Astro.props;
 const t = useTranslations(lang);
 const fullTitle = title ? `${title} · ${t('site.title')}` : `${t('site.title')} · ${t('home.hero.kicker')}`;
 const desc = description ?? t('site.tagline');
@@ -38,28 +36,14 @@ const alternateUrl = new URL(withBase(alternate), Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
-    <meta name="theme-color" content="#f7f7f9" />
     <meta name="generator" content={Astro.generator} />
   </head>
-  <body class={section ? `sec-${section}` : undefined}>
-    <div class="backdrop" aria-hidden="true"></div>
+  <body>
     <a class="skip-link" href="#main">{t('nav.skip')}</a>
     <Header lang={lang} alternate={alternate} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
-    <script>
-      // Glanzlicht auf Glasflächen folgt dem Zeiger
-      if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-        document.addEventListener('pointermove', (e) => {
-          const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('.glass');
-          if (!el) return;
-          const r = el.getBoundingClientRect();
-          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-          el.style.setProperty('--my', `${e.clientY - r.top}px`);
-        });
-      }
-    </script>
   </body>
 </html>

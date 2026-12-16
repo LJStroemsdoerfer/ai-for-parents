@@ -36,7 +36,7 @@ Statische Astro-Seite, gehostet auf GitHub Pages (Basispfad /ai-for-parents/). K
 
 - Name: „AI for Parents“. Bereiche heißen „Gedanken“, „Bauanleitungen“, „Games4Kids“.
 - Ton: persönlich, warm, Du-Form, neugierig und kritisch zugleich.
-- Optik (vom Betreiber festgelegt 2026-12-16): **clean, gern mit Liquid-Glass-Optik**, nicht verspielt. Eine erste verspielte Richtung („Steckspiel aus Holz“) wurde abgelehnt.
+- Optik (vom Betreiber entschieden 2026-12-16): das ursprüngliche Design der Seite. Ausprobierte und verworfene Alternativen: Steckspiel aus Holz, clean mit Liquid Glass, Prisma.
 
 ## Evidence on Hand
 

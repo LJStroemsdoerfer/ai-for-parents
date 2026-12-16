@@ -1,37 +1,27 @@
 ---
-/** Ein Eintrag in einer Liste: Titel, Beschreibung, Eckdaten. */
 interface Props {
   href: string;
   title: string;
   description: string;
-  /** Kleine Datenzeile, z. B. das Datum */
-  byline?: string;
+  eyebrow?: string;
   meta?: string[];
-  action?: string;
-  /** Überschriftenebene, 2 auf Übersichtsseiten */
-  level?: 2 | 3;
+  icon?: string;
 }
-const { href, title, description, byline, meta = [], action, level = 3 } = Astro.props;
-const Heading = level === 2 ? 'h2' : 'h3';
-const data = [byline, ...meta].filter(Boolean) as string[];
+const { href, title, description, eyebrow, meta = [], icon } = Astro.props;
 ---
 
-<article class="entry">
-  <div class="entry-body">
-    <Heading class="entry-title"><a href={href}>{title}</a></Heading>
-    <p class="entry-text">{description}</p>
-    {
-      data.length > 0 && (
-        <ul class="meta">
-          {data.map((m) => (
-            <li>{m}</li>
-          ))}
-        </ul>
-      )
-    }
-  </div>
-  <span class:list={["entry-action", { "entry-action--bare": !action }]} aria-hidden="true">
-    {action ?? ''}
-    <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" /></svg>
-  </span>
+<article class="card">
+  {icon && <div class="card-icon" aria-hidden="true">{icon}</div>}
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h3><a href={href}>{title}</a></h3>
+  <p>{description}</p>
+  {
+    meta.length > 0 && (
+      <ul class="chips">
+        {meta.map((m) => (
+          <li>{m}</li>
+        ))}
+      </ul>
+    )
+  }
 </article>

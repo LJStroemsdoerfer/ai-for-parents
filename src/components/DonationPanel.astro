@@ -22,13 +22,13 @@ const l = {
 }[lang];
 ---
 
-<div class="donation glass">
+<div class="donation">
   <div>
     <p class="donation-title">{l.title}</p>
     <p class="donation-text">{l.text}</p>
   </div>
   <a class="btn" href={paypalUrl} target="_blank" rel="noopener noreferrer">
     {l.button}
-    <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+    <span aria-hidden="true">↗</span>
   </a>
 </div>

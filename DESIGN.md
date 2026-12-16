@@ -1,37 +1,14 @@
-# Design: Prisma (Vorschlag, modern und fancy)
+# Design: ursprüngliches Design (aktiv)
 
-Brief des Betreibers (2026-12-16): „Modern, aber auch fancy.“ Bindend aus PRODUCT.md: clean, nicht verspielt, für technisch interessierte Eltern.
-Gebaut mit dem Skill Impeccable. Vorgänger: clean mit Liquid Glass (Glas-Navigation und Glasflächen bleiben als Bauteile erhalten).
+Am 2026-12-16 hat der Betreiber nach drei Varianten (Steckspiel aus Holz, clean mit Liquid Glass, Prisma)
+entschieden, zum **ursprünglichen Design** zurückzukehren. Alle Inhalte bleiben.
 
-## Idee
+## Merkmale
 
-Ein weißer Lichtstrahl trifft ein Glasprisma und kommt als Spektrum heraus. So zerlegt KI Eingaben in Merkmale,
-und so zerlegt diese Seite KI für Eltern in drei Bereiche. Licht in Spektralfarben erscheint nur als Strahl, Fächer und Haarlinie.
+- Warmer heller Grund `#fff8ef`, Tinte `#1f2a44`, Akzent Koralle `#ff7a59` (Text `#b8401f`), Türkis `#2bb3a3`, Sonnengelb `#ffd166`.
+- Systemschrift (abgerundet, wo verfügbar), kein Webfont.
+- Abgerundete Karten (`.card`) mit weichem Schatten, Pillen-Knöpfe (`.btn`), Chips für Eckdaten.
+- Emoji als Bildsprache in Hero und Bereichskarten.
+- Spendenseite: `.donation` als Karte im gleichen Stil.
 
-## Farben
-
-- Galerieweiß `#f7f7f9`, Tinte `#0b0b14`, Bühne (dunkel) `#0b0b14`.
-- Spektrum `--spectrum` (Violett → Blau → Cyan → Grün → Gelb → Orange → Rot) für Haarlinien, Footer-Kante, Spiele-Panel-Kante.
-- Rubrikfarben (`--sec`, über `<body class="sec-…">` aus dem `section`-Prop von `Base.astro`):
-  Gedanken Violett `#6d4aff`, Bauanleitungen Grün `#0f9a6c`, Games4Kids Orange `#f06a0c`. Nur für Hover und Strahlen, Text bleibt Tinte.
-
-## Schrift
-
-- **Unbounded** (breit, modern) für Überschriften, Gewicht 500, Tracking bis −0.035em.
-- **Onest** für Text und Eintragstitel, **Fragment Mono** nur für Daten (Datum, Alter, Dauer).
-- Alle selbst gehostet in `src/assets/fonts/`.
-
-## Bauteile
-
-- **Lichtbühne** (`PrismStage.astro`): SVG mit Strahl, Prisma, Spektralfächer und drei Strahlen zu HTML-Links.
-  Fächer kippt leicht mit dem Zeiger, Hover auf einen Bereich lässt seinen Strahl aufleuchten. Mobil: Grafik oben, Links darunter.
-- **Glas** (`.glass`) für Navigation, Knopf, Eckdaten, Hinweise, Spiele-Panel.
-- **Listen** (`Card.astro`) statt Kachelraster; Seitenköpfe mit Spektrum-Haarlinie.
-
-## Kanten
-
-Alle Kanten sind scharf (vom Betreiber festgelegt 2026-12-16): kein `border-radius`, auch nicht bei Knöpfen, Navigation, Panels, Fokusring. Linien-Enden eckig.
-
-## Nicht tun
-
-Kein Neon auf Schwarz als Seitengrund (Dunkel nur auf der Bühne), keine Verlaufstexte, keine Emoji-Icons, keine Kicker über Überschriften.
+Tokens und Bausteine: `src/styles/global.css`.

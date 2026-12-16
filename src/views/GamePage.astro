@@ -20,19 +20,18 @@ const GameComponent = components[game.slug as keyof typeof components];
 ---
 
 <Base
-  section={'games'}
   lang={lang}
   title={game.title[lang]}
   description={game.description[lang]}
   alternate={localizePath(otherLang(lang), 'games', game.slug)}
 >
-  <header class="container entry-head">
-    <a class="back" href={localizePath(lang, 'games')}>{t('post.back')}</a>
-    <h1>{game.title[lang]}</h1>
-    <p class="lead">{game.description[lang]}</p>
-    <ul class="meta"><li>{t('meta.age')} {game.age}</li></ul>
-  </header>
   <article class:list={["container prose-wrap", { wide: game.embed }]}>
+    <a class="back" href={localizePath(lang, 'games')}>← {t('post.back')}</a>
+    <header class="entry-head">
+      <p class="eyebrow">{t('meta.age')} {game.age}</p>
+      <h1>{game.icon} {game.title[lang]}</h1>
+      <p class="lead">{game.description[lang]}</p>
+    </header>
     {
       game.playableIn && !game.playableIn.includes(lang) && (
         <p class="note">{t('games.languageNote')}</p>
@@ -41,7 +40,7 @@ const GameComponent = components[game.slug as keyof typeof components];
     {GameComponent && <GameComponent lang={lang} />}
     {
       game.embed && (
-        <div class="game-embed glass" data-game-embed>
+        <div class="game-embed" data-game-embed>
           <iframe
             src={withBase(game.embed)}
             title={game.title[lang]}
@@ -49,13 +48,13 @@ const GameComponent = components[game.slug as keyof typeof components];
             allowfullscreen
           />
           <div class="game-embed-bar">
-            <button type="button" class="btn btn-glass glass" data-fullscreen>{t('games.fullscreen')}</button>
-            <a href={withBase(game.embed)} target="_blank" rel="noopener">{t('games.newTab')}</a>
+            <button type="button" class="btn" data-fullscreen>⛶ {t('games.fullscreen')}</button>
+            <a href={withBase(game.embed)} target="_blank" rel="noopener">{t('games.newTab')} ↗</a>
           </div>
         </div>
       )
     }
-    <aside class="note glass">{game.learning[lang]}</aside>
+    <aside class="note">💡 {game.learning[lang]}</aside>
   </article>
 </Base>
 

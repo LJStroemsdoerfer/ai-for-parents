@@ -13,19 +13,18 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<Base section={'games'} lang={lang} title={t('games.title')} description={t('games.intro')} alternate={localizePath(otherLang(lang), 'games')}>
+<Base lang={lang} title={t('games.title')} description={t('games.intro')} alternate={localizePath(otherLang(lang), 'games')}>
   <PageIntro title={t('games.title')} intro={t('games.intro')} />
   <section class="container section">
-    <div class="entries">
+    <div class="grid grid-3">
       {
         games.map((g) => (
           <Card
-            level={2}
+            icon={g.icon}
             href={localizePath(lang, 'games', g.slug)}
             title={g.title[lang]}
             description={g.description[lang]}
             meta={[`${t('meta.age')} ${g.age}`]}
-            action={t('games.play')}
           />
         ))
       }
