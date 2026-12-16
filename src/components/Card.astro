@@ -1,0 +1,27 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  eyebrow?: string;
+  meta?: string[];
+  icon?: string;
+}
+const { href, title, description, eyebrow, meta = [], icon } = Astro.props;
+---
+
+<article class="card">
+  {icon && <div class="card-icon" aria-hidden="true">{icon}</div>}
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h3><a href={href}>{title}</a></h3>
+  <p>{description}</p>
+  {
+    meta.length > 0 && (
+      <ul class="chips">
+        {meta.map((m) => (
+          <li>{m}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>

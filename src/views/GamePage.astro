@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, otherLang, useTranslations } from '../i18n/utils';
+import type { Game } from '../games/registry';
+import SortierRoboter from '../components/games/SortierRoboter.astro';
+
+// Slug -> Spielkomponente. Neue Spiele hier eintragen.
+const components = {
+  'sortier-roboter': SortierRoboter,
+} as const;
+
+interface Props {
+  lang: Lang;
+  game: Game;
+}
+const { lang, game } = Astro.props;
+const t = useTranslations(lang);
+const GameComponent = components[game.slug as keyof typeof components];
+---
+
+<Base
+  lang={lang}
+  title={game.title[lang]}
+  description={game.description[lang]}
+  alternate={localizePath(otherLang(lang), 'games', game.slug)}
+>
+  <article class="container prose-wrap">
+    <a class="back" href={localizePath(lang, 'games')}>← {t('post.back')}</a>
+    <header class="entry-head">
+      <p class="eyebrow">{t('meta.age')} {game.age}</p>
+      <h1>{game.icon} {game.title[lang]}</h1>
+      <p class="lead">{game.description[lang]}</p>
+    </header>
+    {GameComponent && <GameComponent lang={lang} />}
+    <aside class="note">💡 {game.learning[lang]}</aside>
+  </article>
+</Base>

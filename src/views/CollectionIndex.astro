@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import PageIntro from '../components/PageIntro.astro';
+import type { Lang } from '../i18n/ui';
+import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/utils';
+import { getEntries, slugOf, type ContentCollection } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  collection: ContentCollection;
+}
+const { lang, collection } = Astro.props;
+const t = useTranslations(lang);
+const entries = await getEntries(collection, lang);
+const section = collection === 'blog' ? 'blog' : 'projects';
+const title = t(collection === 'blog' ? 'blog.title' : 'projects.title');
+const intro = t(collection === 'blog' ? 'blog.intro' : 'projects.intro');
+
+function metaFor(entry: (typeof entries)[number]): string[] {
+  if (entry.collection === 'projects') {
+    const d = entry.data as { age: string; duration: string; difficulty: 'easy' | 'medium' | 'hard' };
+    return [`${t('meta.age')} ${d.age}`, d.duration, t(`difficulty.${d.difficulty}`)];
+  }
+  return entry.data.tags;
+}
+---
+
+<Base lang={lang} title={title} description={intro} alternate={localizePath(otherLang(lang), section)}>
+  <PageIntro title={title} intro={intro} />
+  <section class="container section">
+    {entries.length === 0 && <p>{t('empty')}</p>}
+    <div class="grid grid-3">
+      {
+        entries.map((e) => (
+          <Card
+            href={localizePath(lang, section, slugOf(e))}
+            title={e.data.title}
+            description={e.data.description}
+            eyebrow={formatDate(e.data.pubDate, lang)}
+            meta={metaFor(e)}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import PageIntro from '../components/PageIntro.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, otherLang, useTranslations } from '../i18n/utils';
+import { games } from '../games/registry';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Base lang={lang} title={t('games.title')} description={t('games.intro')} alternate={localizePath(otherLang(lang), 'games')}>
+  <PageIntro title={t('games.title')} intro={t('games.intro')} />
+  <section class="container section">
+    <div class="grid grid-3">
+      {
+        games.map((g) => (
+          <Card
+            icon={g.icon}
+            href={localizePath(lang, 'games', g.slug)}
+            title={g.title[lang]}
+            description={g.description[lang]}
+            meta={[`${t('meta.age')} ${g.age}`]}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Base>

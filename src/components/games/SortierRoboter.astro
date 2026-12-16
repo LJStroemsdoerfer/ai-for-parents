@@ -1,0 +1,156 @@
+---
+/**
+ * Sortier-Roboter: ein Mini-Beispiel für "Lernen aus Beispielen" (k-Nearest-Neighbor).
+ * Phase 1: Das Kind sortiert Trainingsbeispiele in Obst/Gemüse.
+ * Phase 2: Der Roboter rät neue Dinge, indem er das ähnlichste Trainingsbeispiel sucht.
+ */
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const strings = {
+  de: {
+    train: 'Hilf dem Roboter: Ist das Obst oder Gemüse?',
+    fruit: 'Obst',
+    veg: 'Gemüse',
+    progress: 'Beispiel',
+    of: 'von',
+    testTitle: 'Jetzt rät der Roboter!',
+    testIntro: 'Diese Dinge hat er noch nie gesehen. Er vergleicht sie mit deinen Beispielen.',
+    similar: 'erinnert mich an',
+    guess: 'Ich glaube:',
+    correct: 'richtig',
+    wrong: 'falsch',
+    score: 'Der Roboter hatte so viele richtig:',
+    again: 'Nochmal trainieren',
+  },
+  en: {
+    train: 'Help the robot: is this fruit or a vegetable?',
+    fruit: 'Fruit',
+    veg: 'Vegetable',
+    progress: 'Example',
+    of: 'of',
+    testTitle: 'Now the robot guesses!',
+    testIntro: 'It has never seen these things. It compares them to your examples.',
+    similar: 'reminds me of',
+    guess: 'I think:',
+    correct: 'right',
+    wrong: 'wrong',
+    score: 'The robot got this many right:',
+    again: 'Train again',
+  },
+}[lang];
+
+// Merkmale: [süß, wächst an Baum/Strauch, Kerne/Steine]
+const names = {
+  de: { apple: 'Apfel', banana: 'Banane', grapes: 'Trauben', strawberry: 'Erdbeere', carrot: 'Karotte', broccoli: 'Brokkoli', potato: 'Kartoffel', onion: 'Zwiebel', pear: 'Birne', cherry: 'Kirsche', peach: 'Pfirsich', lettuce: 'Salat', corn: 'Mais', garlic: 'Knoblauch' },
+  en: { apple: 'Apple', banana: 'Banana', grapes: 'Grapes', strawberry: 'Strawberry', carrot: 'Carrot', broccoli: 'Broccoli', potato: 'Potato', onion: 'Onion', pear: 'Pear', cherry: 'Cherry', peach: 'Peach', lettuce: 'Lettuce', corn: 'Corn', garlic: 'Garlic' },
+}[lang];
+
+const train = [
+  { id: 'apple', emoji: '🍎', f: [1, 1, 1] },
+  { id: 'carrot', emoji: '🥕', f: [0.5, 0, 0] },
+  { id: 'banana', emoji: '🍌', f: [1, 1, 0] },
+  { id: 'broccoli', emoji: '🥦', f: [0, 0, 0] },
+  { id: 'grapes', emoji: '🍇', f: [1, 1, 1] },
+  { id: 'potato', emoji: '🥔', f: [0, 0, 0] },
+  { id: 'strawberry', emoji: '🍓', f: [1, 0.5, 0.5] },
+  { id: 'onion', emoji: '🧅', f: [0, 0, 0] },
+].map((i) => ({ ...i, name: names[i.id as keyof typeof names] }));
+
+const test = [
+  { id: 'pear', emoji: '🍐', f: [1, 1, 1], truth: 'fruit' },
+  { id: 'lettuce', emoji: '🥬', f: [0, 0, 0], truth: 'veg' },
+  { id: 'cherry', emoji: '🍒', f: [1, 1, 1], truth: 'fruit' },
+  { id: 'corn', emoji: '🌽', f: [0.5, 0, 0], truth: 'veg' },
+  { id: 'peach', emoji: '🍑', f: [1, 1, 1], truth: 'fruit' },
+  { id: 'garlic', emoji: '🧄', f: [0, 0, 0], truth: 'veg' },
+].map((i) => ({ ...i, name: names[i.id as keyof typeof names] }));
+---
+
+<div class="game sortier-roboter" data-game>
+  <div class="robot" aria-hidden="true">🤖</div>
+
+  <section data-phase="train">
+    <p class="game-prompt">{strings.train}</p>
+    <div class="item-card"><span class="item-emoji" data-item-emoji></span><span data-item-name></span></div>
+    <div class="game-buttons">
+      <button type="button" class="btn btn-fruit" data-label="fruit">🍓 {strings.fruit}</button>
+      <button type="button" class="btn btn-veg" data-label="veg">🥦 {strings.veg}</button>
+    </div>
+    <p class="game-progress" data-progress></p>
+  </section>
+
+  <section data-phase="test" hidden>
+    <h2>{strings.testTitle}</h2>
+    <p>{strings.testIntro}</p>
+    <ul class="guesses" data-guesses></ul>
+    <p class="game-score" data-score></p>
+    <button type="button" class="btn" data-restart>{strings.again}</button>
+  </section>
+</div>
+
+<script define:vars={{ strings, train, test }}>
+  const root = document.querySelector('[data-game]');
+  const trainEl = root.querySelector('[data-phase="train"]');
+  const testEl = root.querySelector('[data-phase="test"]');
+  const emojiEl = root.querySelector('[data-item-emoji]');
+  const nameEl = root.querySelector('[data-item-name]');
+  const progressEl = root.querySelector('[data-progress]');
+  const guessesEl = root.querySelector('[data-guesses]');
+  const scoreEl = root.querySelector('[data-score]');
+
+  let step = 0;
+  let memory = [];
+
+  const dist = (a, b) => a.reduce((sum, v, i) => sum + (v - b[i]) ** 2, 0);
+
+  function showItem() {
+    const item = train[step];
+    emojiEl.textContent = item.emoji;
+    nameEl.textContent = item.name;
+    progressEl.textContent = `${strings.progress} ${step + 1} ${strings.of} ${train.length}`;
+  }
+
+  function runTest() {
+    trainEl.hidden = true;
+    testEl.hidden = false;
+    guessesEl.innerHTML = '';
+    let right = 0;
+    for (const item of test) {
+      const nearest = memory.reduce((best, m) => (dist(m.f, item.f) < dist(best.f, item.f) ? m : best));
+      const ok = nearest.label === item.truth;
+      if (ok) right++;
+      const li = document.createElement('li');
+      li.className = ok ? 'ok' : 'nope';
+      li.innerHTML = `<span class="item-emoji">${item.emoji}</span>
+        <span>${item.name}: ${strings.similar} ${nearest.emoji}. ${strings.guess}
+        <strong>${nearest.label === 'fruit' ? strings.fruit : strings.veg}</strong>
+        <em>(${ok ? strings.correct : strings.wrong})</em></span>`;
+      guessesEl.append(li);
+    }
+    scoreEl.textContent = `${strings.score} ${right} / ${test.length}`;
+  }
+
+  root.querySelectorAll('[data-label]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      memory.push({ ...train[step], label: btn.dataset.label });
+      step++;
+      if (step < train.length) showItem();
+      else runTest();
+    }),
+  );
+
+  root.querySelector('[data-restart]').addEventListener('click', () => {
+    step = 0;
+    memory = [];
+    testEl.hidden = true;
+    trainEl.hidden = false;
+    showItem();
+  });
+
+  showItem();
+</script>

@@ -1,0 +1,9 @@
+---
+import EntryPage from '../../views/EntryPage.astro';
+import { entryPaths } from '../../lib/content';
+
+export const getStaticPaths = () => entryPaths('projects', 'de');
+const { entry } = Astro.props;
+---
+
+<EntryPage lang="de" entry={entry} />

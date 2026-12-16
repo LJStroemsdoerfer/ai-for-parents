@@ -1,0 +1,9 @@
+---
+import GamePage from '../../../views/GamePage.astro';
+import { games } from '../../../games/registry';
+
+export const getStaticPaths = () => games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+const { game } = Astro.props;
+---
+
+<GamePage lang="en" game={game} />

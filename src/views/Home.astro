@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import type { Lang } from '../i18n/ui';
+import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/utils';
+import { getEntries, slugOf } from '../lib/content';
+import { games } from '../games/registry';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const posts = (await getEntries('blog', lang)).slice(0, 3);
+const projects = (await getEntries('projects', lang)).slice(0, 3);
+const firstProject = projects[0];
+---
+
+<Base lang={lang} alternate={localizePath(otherLang(lang))}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">{t('home.hero.kicker')}</p>
+        <h1>{t('home.hero.title')}</h1>
+        <p class="lead">{t('home.hero.text')}</p>
+        {
+          firstProject && (
+            <a class="btn" href={localizePath(lang, 'projects', slugOf(firstProject))}>
+              {t('home.hero.cta')} →
+            </a>
+          )
+        }
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span>💡</span><span>🤖</span><span>🧩</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{t('home.pillars.title')}</h2>
+    <div class="grid grid-3">
+      <Card icon="💭" href={localizePath(lang, 'blog')} title={t('nav.blog')} description={t('home.pillar.blog.text')} />
+      <Card icon="🛠️" href={localizePath(lang, 'projects')} title={t('nav.projects')} description={t('home.pillar.projects.text')} />
+      <Card icon="🎮" href={localizePath(lang, 'games')} title={t('nav.games')} description={t('home.pillar.games.text')} />
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>{t('home.latest.blog')}</h2>
+      <a href={localizePath(lang, 'blog')}>{t('home.all')} →</a>
+    </div>
+    <div class="grid grid-3">
+      {
+        posts.map((p) => (
+          <Card
+            href={localizePath(lang, 'blog', slugOf(p))}
+            title={p.data.title}
+            description={p.data.description}
+            eyebrow={formatDate(p.data.pubDate, lang)}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>{t('home.latest.projects')}</h2>
+      <a href={localizePath(lang, 'projects')}>{t('home.all')} →</a>
+    </div>
+    <div class="grid grid-3">
+      {
+        projects.map((p) => (
+          <Card
+            href={localizePath(lang, 'projects', slugOf(p))}
+            title={p.data.title}
+            description={p.data.description}
+            meta={[`${t('meta.age')} ${p.data.age}`, p.data.duration]}
+          />
+        ))
+      }
+      {
+        games.slice(0, 1).map((g) => (
+          <Card
+            icon={g.icon}
+            href={localizePath(lang, 'games', g.slug)}
+            eyebrow={t('nav.games')}
+            title={g.title[lang]}
+            description={g.description[lang]}
+          />
+        ))
+      }
+    </div>
+  </section>
+</Base>
