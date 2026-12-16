@@ -62,7 +62,7 @@ weil claude.ai das Einbetten auf fremden Seiten verbietet.
 Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie automatisch.
 Manuell anstoßen geht unter **Actions → Deploy to GitHub Pages → Run workflow**.
 
-Einmalige Einrichtung (ist bereits erledigt): **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Einmalige Einrichtung: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 Steht die Quelle auf „Deploy from a branch“, baut GitHub zusätzlich mit Jekyll und dieser Lauf schlägt fehl.
 
 - Ohne eigene Domain: https://ljstroemsdoerfer.github.io/ai-for-parents/
