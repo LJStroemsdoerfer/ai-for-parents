@@ -52,6 +52,10 @@ Bauanleitungen brauchen zusätzlich `age`, `duration`, `difficulty` (`easy` | `m
 ## Deployment über GitHub Pages
 
 Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie automatisch.
+Manuell anstoßen geht unter **Actions → Deploy to GitHub Pages → Run workflow**.
+
+Einmalige Einrichtung (ist bereits erledigt): **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Steht die Quelle auf „Deploy from a branch“, baut GitHub zusätzlich mit Jekyll und dieser Lauf schlägt fehl.
 
 - Ohne eigene Domain: https://ljstroemsdoerfer.github.io/ai-for-parents/
 - Eigene Domain: unter **Settings → Pages → Custom domain** eintragen und beim Registrar DNS setzen
