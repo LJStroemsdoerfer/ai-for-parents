@@ -28,6 +28,10 @@ und so zerlegt diese Seite KI für Eltern in drei Bereiche. Licht in Spektralfar
 - **Glas** (`.glass`) für Navigation, Knopf, Eckdaten, Hinweise, Spiele-Panel.
 - **Listen** (`Card.astro`) statt Kachelraster; Seitenköpfe mit Spektrum-Haarlinie.
 
+## Kanten
+
+Alle Kanten sind scharf (vom Betreiber festgelegt 2026-12-16): kein `border-radius`, auch nicht bei Knöpfen, Navigation, Panels, Fokusring. Linien-Enden eckig.
+
 ## Nicht tun
 
 Kein Neon auf Schwarz als Seitengrund (Dunkel nur auf der Bühne), keine Verlaufstexte, keine Emoji-Icons, keine Kicker über Überschriften.
