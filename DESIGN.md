@@ -1,35 +1,33 @@
-# Design: clean mit Liquid Glass
+# Design: Prisma (Vorschlag, modern und fancy)
 
-Vom Betreiber festgelegt (2026-12-16): cleane Website, gern mit Liquid-Glass-Optik, für technisch interessierte Eltern.
-Nicht verspielt. Die erste Richtung („Steckspiel aus Holz“) wurde verworfen.
+Brief des Betreibers (2026-12-16): „Modern, aber auch fancy.“ Bindend aus PRODUCT.md: clean, nicht verspielt, für technisch interessierte Eltern.
+Gebaut mit dem Skill Impeccable. Vorgänger: clean mit Liquid Glass (Glas-Navigation und Glasflächen bleiben als Bauteile erhalten).
 
-## Prinzip
+## Idee
 
-Ruhiger, heller Grund mit wenigen weichen Farbfeldern (Blau, Violett, Türkis), die hinter allem liegen (`.backdrop` in `Base.astro`).
-Glas (`.glass`) nur für Elemente, die über dem Inhalt schweben: Navigationsleiste, Bereichs-Dock auf der Startseite,
-Spiele-Panel, Eckdaten einer Bauanleitung, Hinweise, Spielrahmen, Zweitknopf. Text steht nie auf Glas über unruhigem Grund.
+Ein weißer Lichtstrahl trifft ein Glasprisma und kommt als Spektrum heraus. So zerlegt KI Eingaben in Merkmale,
+und so zerlegt diese Seite KI für Eltern in drei Bereiche. Licht in Spektralfarben erscheint nur als Strahl, Fächer und Haarlinie.
 
-## Tokens (in `src/styles/global.css`)
+## Farben
 
-- Grund `#f4f6f9`, Tinte `#0f172a`, Tinte weich `#475066`, Tinte leise `#5f687c`, Linie `rgb(15 23 42 / .1)`.
-- Akzent Blau `#2f5bea` (Links, Hover). Kein zweiter Akzent in der UI.
-- Glas: `rgb(255 255 255 / .42)`, `backdrop-filter: blur(24px) saturate(180%)`, 1px Kante `rgb(255 255 255 / .75)`,
-  Lichtkante oben (inset), weicher Schatten. Ein Glanzlicht folgt dem Zeiger (`--mx`/`--my`, Skript in `Base.astro`).
-- Radien: 22px Flächen, 14px kleine Flächen, Pillen für Knöpfe und Navigation.
+- Galerieweiß `#f7f7f9`, Tinte `#0b0b14`, Bühne (dunkel) `#0b0b14`.
+- Spektrum `--spectrum` (Violett → Blau → Cyan → Grün → Gelb → Orange → Rot) für Haarlinien, Footer-Kante, Spiele-Panel-Kante.
+- Rubrikfarben (`--sec`, über `<body class="sec-…">` aus dem `section`-Prop von `Base.astro`):
+  Gedanken Violett `#6d4aff`, Bauanleitungen Grün `#0f9a6c`, Games4Kids Orange `#f06a0c`. Nur für Hover und Strahlen, Text bleibt Tinte.
 
 ## Schrift
 
-- **Onest** (400–700) für alles, Überschriften 600 mit engem Tracking (bis −0.04em).
-- **Fragment Mono** nur für Daten: Datum, Alter, Dauer, Anzahl, Sprachumschalter.
-- Selbst gehostet in `src/assets/fonts/`.
+- **Unbounded** (breit, modern) für Überschriften, Gewicht 500, Tracking bis −0.035em.
+- **Onest** für Text und Eintragstitel, **Fragment Mono** nur für Daten (Datum, Alter, Dauer).
+- Alle selbst gehostet in `src/assets/fonts/`.
 
 ## Bauteile
 
-- Knöpfe: `.btn` dunkle Pille; `.btn.btn-glass.glass` Glas-Pille. Im Spiel `.btn-fruit` / `.btn-veg`.
-- Listen statt Kachelraster: `Card.astro` rendert eine Zeile mit Titel, Text, Mono-Datenzeile und Pfeil.
-- Seitenköpfe ohne Kasten: große Überschrift, Lead, Datenzeile.
+- **Lichtbühne** (`PrismStage.astro`): SVG mit Strahl, Prisma, Spektralfächer und drei Strahlen zu HTML-Links.
+  Fächer kippt leicht mit dem Zeiger, Hover auf einen Bereich lässt seinen Strahl aufleuchten. Mobil: Grafik oben, Links darunter.
+- **Glas** (`.glass`) für Navigation, Knopf, Eckdaten, Hinweise, Spiele-Panel.
+- **Listen** (`Card.astro`) statt Kachelraster; Seitenköpfe mit Spektrum-Haarlinie.
 
 ## Nicht tun
 
-Keine Emoji als Icons (nur im Spielinhalt), keine Überschriften-Kicker, keine verspielten Formen, kein Glas über Fließtext,
-keine Verlaufstexte.
+Kein Neon auf Schwarz als Seitengrund (Dunkel nur auf der Bühne), keine Verlaufstexte, keine Emoji-Icons, keine Kicker über Überschriften.

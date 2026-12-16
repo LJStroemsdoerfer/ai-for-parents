@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import PrismStage from '../components/PrismStage.astro';
 import type { Lang } from '../i18n/ui';
 import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/utils';
 import { getEntries, slugOf } from '../lib/content';
@@ -15,15 +16,10 @@ const posts = (await getEntries('blog', lang)).slice(0, 3);
 const projects = (await getEntries('projects', lang)).slice(0, 3);
 const firstProject = projects[0];
 
-const counts = {
-  blog: (await getEntries('blog', lang)).length,
-  projects: (await getEntries('projects', lang)).length,
-  games: games.length,
-};
-const dock = [
-  { section: 'blog', label: t('nav.blog'), text: t('home.pillar.blog.text'), count: counts.blog },
-  { section: 'projects', label: t('nav.projects'), text: t('home.pillar.projects.text'), count: counts.projects },
-  { section: 'games', label: t('nav.games'), text: t('home.pillar.games.text'), count: counts.games },
+const stageLinks = [
+  { key: 'blog', href: localizePath(lang, 'blog'), label: t('nav.blog'), text: t('home.pillar.blog.text') },
+  { key: 'projects', href: localizePath(lang, 'projects'), label: t('nav.projects'), text: t('home.pillar.projects.text') },
+  { key: 'games', href: localizePath(lang, 'games'), label: t('nav.games'), text: t('home.pillar.games.text') },
 ] as const;
 ---
 
@@ -42,23 +38,11 @@ const dock = [
       <a class="btn btn-glass glass" href={localizePath(lang, 'blog')}>{t('home.latest.blog')}</a>
     </div>
 
-    <nav class="dock glass" aria-label={t('home.pillars.title')}>
-      {
-        dock.map((d) => (
-          <a class="dock-item" href={localizePath(lang, d.section)}>
-            <span class="dock-head">
-              <span class="dock-label">{d.label}</span>
-              <span class="dock-count">{String(d.count).padStart(2, '0')}</span>
-            </span>
-            <span class="dock-text">{d.text}</span>
-          </a>
-        ))
-      }
-    </nav>
+    <PrismStage links={[...stageLinks]} label={t('home.pillars.title')} />
   </section>
 
   <div class="container home-grid">
-    <section class="section" aria-labelledby="latest-blog">
+    <section class="section section-blog" aria-labelledby="latest-blog">
       <div class="section-head">
         <h2 id="latest-blog">{t('home.latest.blog')}</h2>
         <a class="more" href={localizePath(lang, 'blog')}>{t('home.all')}</a>
@@ -77,7 +61,7 @@ const dock = [
       </div>
     </section>
 
-    <section class="section" aria-labelledby="latest-projects">
+    <section class="section section-projects" aria-labelledby="latest-projects">
       <div class="section-head">
         <h2 id="latest-projects">{t('home.latest.projects')}</h2>
         <a class="more" href={localizePath(lang, 'projects')}>{t('home.all')}</a>

@@ -26,7 +26,7 @@ function metaFor(entry: (typeof entries)[number]): string[] {
 }
 ---
 
-<Base lang={lang} title={title} description={intro} alternate={localizePath(otherLang(lang), section)}>
+<Base section={section} lang={lang} title={title} description={intro} alternate={localizePath(otherLang(lang), section)}>
   <PageIntro title={title} intro={intro} />
   <section class="container section">
     {entries.length === 0 && <p>{t('empty')}</p>}

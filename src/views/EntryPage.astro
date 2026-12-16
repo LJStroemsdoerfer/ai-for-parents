@@ -22,7 +22,7 @@ const alternate = translation
 const project = entry.collection === 'projects' ? entry.data : undefined;
 ---
 
-<Base lang={lang} title={entry.data.title} description={entry.data.description} alternate={alternate}>
+<Base section={section} lang={lang} title={entry.data.title} description={entry.data.description} alternate={alternate}>
   <header class="container entry-head">
     <a class="back" href={localizePath(lang, section)}>{t('post.back')}</a>
     <h1>{entry.data.title}</h1>

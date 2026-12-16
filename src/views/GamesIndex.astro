@@ -13,7 +13,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<Base lang={lang} title={t('games.title')} description={t('games.intro')} alternate={localizePath(otherLang(lang), 'games')}>
+<Base section={'games'} lang={lang} title={t('games.title')} description={t('games.intro')} alternate={localizePath(otherLang(lang), 'games')}>
   <PageIntro title={t('games.title')} intro={t('games.intro')} />
   <section class="container section">
     <div class="entries">
