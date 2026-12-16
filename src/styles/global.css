@@ -913,3 +913,35 @@ h2 {
     transition: none !important;
   }
 }
+
+/* ---------- Unterstützen ---------- */
+.donation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin: 2rem 0 1.5rem;
+}
+.donation > div {
+  flex: 1 1 18rem;
+}
+.donation p {
+  margin: 0;
+}
+.donation-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.donation-text {
+  margin-top: 0.3rem !important;
+  color: var(--ink-soft);
+}
+.donation-fineprint {
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
