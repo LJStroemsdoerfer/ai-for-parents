@@ -76,3 +76,9 @@ Steht die Quelle auf „Deploy from a branch“, baut GitHub zusätzlich mit Jek
 - [ ] Impressum und Datenschutz mit echten Angaben füllen (`src/pages/impressum.astro`, `src/pages/datenschutz.astro`)
 - [ ] Eigene Domain in den Pages-Einstellungen verbinden
 - [ ] Beispielinhalte ersetzen
+
+## Design
+
+Das Design („Steckspiel aus lackiertem Holz“) ist in `DESIGN.md` beschrieben, die Produktgrundlagen in `PRODUCT.md`.
+Der Design-Skill [Impeccable](https://github.com/pbakaus/impeccable) liegt unter `.claude/skills/impeccable/`
+und steht damit in jeder Claude-Code-Sitzung in diesem Repo als `/impeccable` zur Verfügung.

@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../i18n/ui';
 import { localizePath, useTranslations } from '../i18n/utils';
+import Logo from './Logo.astro';
 
 interface Props {
   lang: Lang;
@@ -12,10 +13,12 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} AI for Parents · {t('footer.made')}</p>
+    <p class="footer-brand"><Logo /> <span>AI for Parents</span></p>
+    <p class="footer-tagline">{t('site.tagline')}</p>
     <ul>
       <li><a href={localizePath(lang, 'imprint')}>{t('footer.imprint')}</a></li>
       <li><a href={localizePath(lang, 'privacy')}>{t('footer.privacy')}</a></li>
     </ul>
+    <p class="footer-copy">© {year} AI for Parents · {t('footer.made')}</p>
   </div>
 </footer>

@@ -1,27 +1,39 @@
 ---
+/** Ein Eintrag in einer Liste: Klotz in der Rubrikform, Titel, Beschreibung, Eckdaten. */
+import Shape from './Shape.astro';
+import type { ShapeKind } from '../lib/shapes';
+
 interface Props {
   href: string;
   title: string;
   description: string;
-  eyebrow?: string;
+  /** Kleine Zeile unter dem Titel, z. B. das Datum */
+  byline?: string;
   meta?: string[];
-  icon?: string;
+  shape: ShapeKind;
+  action?: string;
+  /** Überschriftenebene, 2 auf Übersichtsseiten */
+  level?: 2 | 3;
 }
-const { href, title, description, eyebrow, meta = [], icon } = Astro.props;
+const { href, title, description, byline, meta = [], shape, action, level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
 ---
 
-<article class="card">
-  {icon && <div class="card-icon" aria-hidden="true">{icon}</div>}
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h3><a href={href}>{title}</a></h3>
-  <p>{description}</p>
-  {
-    meta.length > 0 && (
-      <ul class="chips">
-        {meta.map((m) => (
-          <li>{m}</li>
-        ))}
-      </ul>
-    )
-  }
+<article class:list={['entry', `entry-${shape}`]}>
+  <Shape kind={shape} variant="slot" size={56} class="entry-shape" />
+  <div class="entry-body">
+    <Heading class="entry-title"><a href={href}>{title}</a></Heading>
+    {byline && <p class="entry-byline">{byline}</p>}
+    <p class="entry-text">{description}</p>
+    {
+      meta.length > 0 && (
+        <ul class="chips">
+          {meta.map((m) => (
+            <li>{m}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  {action && <span class="entry-action" aria-hidden="true">{action}</span>}
 </article>

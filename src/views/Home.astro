@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import Shape from '../components/Shape.astro';
 import type { Lang } from '../i18n/ui';
 import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/utils';
 import { getEntries, slugOf } from '../lib/content';
@@ -14,66 +15,73 @@ const t = useTranslations(lang);
 const posts = (await getEntries('blog', lang)).slice(0, 3);
 const projects = (await getEntries('projects', lang)).slice(0, 3);
 const firstProject = projects[0];
+
+const slots = [
+  { section: 'blog', kind: 'circle', label: t('nav.blog'), text: t('home.pillar.blog.text') },
+  { section: 'projects', kind: 'square', label: t('nav.projects'), text: t('home.pillar.projects.text') },
+  { section: 'games', kind: 'triangle', label: t('nav.games'), text: t('home.pillar.games.text') },
+] as const;
 ---
 
 <Base lang={lang} alternate={localizePath(otherLang(lang))}>
-  <section class="hero">
-    <div class="container hero-inner">
-      <div>
-        <p class="eyebrow">{t('home.hero.kicker')}</p>
-        <h1>{t('home.hero.title')}</h1>
-        <p class="lead">{t('home.hero.text')}</p>
-        {
-          firstProject && (
-            <a class="btn" href={localizePath(lang, 'projects', slugOf(firstProject))}>
-              {t('home.hero.cta')} →
+  <section class="container board hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">{t('home.hero.title')}</h1>
+      <p class="lead">{t('home.hero.text')}</p>
+      {
+        firstProject && (
+          <a class="btn" href={localizePath(lang, 'projects', slugOf(firstProject))}>
+            {t('home.hero.cta')}
+          </a>
+        )
+      }
+    </div>
+
+    <ul class="slots" aria-label={t('home.pillars.title')}>
+      {
+        slots.map((s, i) => (
+          <li class={`slot slot-${s.kind}`} style={`--i:${i}`}>
+            <a href={localizePath(lang, s.section)}>
+              <Shape kind={s.kind} variant="slot" size="100%" class="slot-shape" />
+              <span class="slot-label">{s.label}</span>
+              <span class="slot-text">{s.text}</span>
             </a>
-          )
-        }
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span>💡</span><span>🤖</span><span>🧩</span>
-      </div>
-    </div>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <section class="container section">
-    <h2>{t('home.pillars.title')}</h2>
-    <div class="grid grid-3">
-      <Card icon="💭" href={localizePath(lang, 'blog')} title={t('nav.blog')} description={t('home.pillar.blog.text')} />
-      <Card icon="🛠️" href={localizePath(lang, 'projects')} title={t('nav.projects')} description={t('home.pillar.projects.text')} />
-      <Card icon="🎮" href={localizePath(lang, 'games')} title={t('nav.games')} description={t('home.pillar.games.text')} />
-    </div>
-  </section>
-
-  <section class="container section">
+  <section class="container section" aria-labelledby="latest-blog">
     <div class="section-head">
-      <h2>{t('home.latest.blog')}</h2>
-      <a href={localizePath(lang, 'blog')}>{t('home.all')} →</a>
+      <h2 id="latest-blog">{t('home.latest.blog')}</h2>
+      <a class="more" href={localizePath(lang, 'blog')}>{t('home.all')}</a>
     </div>
-    <div class="grid grid-3">
+    <div class="entries">
       {
         posts.map((p) => (
           <Card
+            shape="circle"
             href={localizePath(lang, 'blog', slugOf(p))}
             title={p.data.title}
             description={p.data.description}
-            eyebrow={formatDate(p.data.pubDate, lang)}
+            byline={formatDate(p.data.pubDate, lang)}
           />
         ))
       }
     </div>
   </section>
 
-  <section class="container section">
+  <section class="container board board-square section-board" aria-labelledby="latest-projects">
     <div class="section-head">
-      <h2>{t('home.latest.projects')}</h2>
-      <a href={localizePath(lang, 'projects')}>{t('home.all')} →</a>
+      <h2 id="latest-projects">{t('home.latest.projects')}</h2>
+      <a class="more" href={localizePath(lang, 'projects')}>{t('home.all')}</a>
     </div>
-    <div class="grid grid-3">
+    <div class="entries entries-on-board">
       {
         projects.map((p) => (
           <Card
+            shape="square"
             href={localizePath(lang, 'projects', slugOf(p))}
             title={p.data.title}
             description={p.data.description}
@@ -81,14 +89,25 @@ const firstProject = projects[0];
           />
         ))
       }
+    </div>
+  </section>
+
+  <section class="container board board-triangle section-board" aria-labelledby="latest-games">
+    <div class="section-head">
+      <h2 id="latest-games">{t('nav.games')}</h2>
+      <a class="more" href={localizePath(lang, 'games')}>{t('home.all')}</a>
+    </div>
+    <p class="lead">{t('games.intro')}</p>
+    <div class="entries entries-on-board">
       {
-        games.slice(0, 1).map((g) => (
+        games.map((g) => (
           <Card
-            icon={g.icon}
+            shape="triangle"
             href={localizePath(lang, 'games', g.slug)}
-            eyebrow={t('nav.games')}
             title={g.title[lang]}
             description={g.description[lang]}
+            meta={[`${t('meta.age')} ${g.age}`]}
+            action={t('games.play')}
           />
         ))
       }
