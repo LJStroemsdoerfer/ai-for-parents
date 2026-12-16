@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../i18n/utils';
 ---
 
 <Base lang="de" title="404" alternate="/en/">
   <section class="container page-intro">
     <h1>404 · Seite nicht gefunden</h1>
     <p class="lead">Diese Seite gibt es (noch) nicht. <span lang="en">This page does not exist (yet).</span></p>
-    <p><a class="btn" href="/">Zur Startseite</a> <a class="btn btn-ghost" href="/en/" lang="en">English home</a></p>
+    <p><a class="btn" href={withBase('/')}>Zur Startseite</a> <a class="btn btn-ghost" href={withBase('/en/')} lang="en">English home</a></p>
   </section>
 </Base>

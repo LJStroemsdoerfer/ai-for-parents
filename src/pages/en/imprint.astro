@@ -1,7 +1,8 @@
 ---
 import TextPage from '../../views/TextPage.astro';
+import { withBase } from '../../i18n/utils';
 ---
 
 <TextPage lang="en" title="Imprint" alternate="/impressum/">
-  <p>The legally binding imprint is available in German: <a href="/impressum/">Impressum</a>.</p>
+  <p>The legally binding imprint is available in German: <a href={withBase('/impressum/')}>Impressum</a>.</p>
 </TextPage>

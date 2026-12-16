@@ -1,7 +1,7 @@
 # AI for Parents
 
 Zweisprachige Website (Deutsch = Standard, Englisch unter `/en/`) über Parenting in Zeiten von KI.
-Gebaut mit [Astro](https://astro.build) als rein statische Seite, gehostet über Cloudflare.
+Gebaut mit [Astro](https://astro.build) als rein statische Seite, gehostet über GitHub Pages.
 
 ## Bereiche
 
@@ -49,21 +49,18 @@ Bauanleitungen brauchen zusätzlich `age`, `duration`, `difficulty` (`easy` | `m
 
 **UI-Texte** (Navigation, Buttons, Überschriften) stehen in `src/i18n/ui.ts`, URL-Segmente pro Sprache ebenfalls dort.
 
-## Deployment über Cloudflare
+## Deployment über GitHub Pages
 
-Die Seite ist komplett statisch, es braucht also weder Server noch Adapter.
+Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie automatisch.
 
-1. Im Cloudflare-Dashboard unter **Workers & Pages → Create → Pages → Connect to Git** dieses Repository verbinden.
-2. Build-Einstellungen:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Umgebungsvariable `NODE_VERSION` = `22.23.5` (falls die `.nvmrc` nicht erkannt wird)
-3. Production branch auswählen (z. B. `main`). Jeder Push dorthin deployt automatisch, andere Branches bekommen Vorschau-URLs.
-4. Eigene Domain unter **Custom domains** verbinden und dann in `astro.config.mjs` bei `site` eintragen.
+- Ohne eigene Domain: https://ljstroemsdoerfer.github.io/ai-for-parents/
+- Eigene Domain: unter **Settings → Pages → Custom domain** eintragen und beim Registrar DNS setzen
+  (A-Records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` als CNAME auf `ljstroemsdoerfer.github.io`).
+  Adresse und Basispfad passen sich beim nächsten Deployment automatisch an.
+- Interne Links immer über `localizePath()` oder `withBase()` aus `src/i18n/utils.ts` bauen, damit sie auch unter dem Unterpfad funktionieren.
 
 ## Vor dem Livegang
 
 - [ ] Impressum und Datenschutz mit echten Angaben füllen (`src/pages/impressum.astro`, `src/pages/datenschutz.astro`)
-- [ ] Echte Domain in `astro.config.mjs` (`site`) eintragen
+- [ ] Eigene Domain in den Pages-Einstellungen verbinden
 - [ ] Beispielinhalte ersetzen

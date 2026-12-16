@@ -1,5 +1,6 @@
 ---
 import TextPage from '../../views/TextPage.astro';
+import { withBase } from '../../i18n/utils';
 ---
 
 <TextPage lang="en" title="About AI for Parents" intro="Who writes here and why." alternate="/ueber/">
@@ -10,8 +11,8 @@ import TextPage from '../../views/TextPage.astro';
   </p>
   <h2>The three sections</h2>
   <ul>
-    <li><a href="/en/blog/">Thoughts</a>: essays on parenting in the age of AI.</li>
-    <li><a href="/en/projects/">Projects</a>: AI projects for parents and kids.</li>
-    <li><a href="/en/games4kids/">Games4Kids</a>: small learning games in the browser.</li>
+    <li><a href={withBase('/en/blog/')}>Thoughts</a>: essays on parenting in the age of AI.</li>
+    <li><a href={withBase('/en/projects/')}>Projects</a>: AI projects for parents and kids.</li>
+    <li><a href={withBase('/en/games4kids/')}>Games4Kids</a>: small learning games in the browser.</li>
   </ul>
 </TextPage>

@@ -1,6 +1,6 @@
 ---
 import { languages, type Lang, type Section } from '../i18n/ui';
-import { localizePath, useTranslations } from '../i18n/utils';
+import { localizePath, useTranslations, withBase } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -22,7 +22,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href={localizePath(lang)}>
-      <img src="/favicon.svg" alt="" width="36" height="36" />
+      <img src={withBase('/favicon.svg')} alt="" width="36" height="36" />
       <span>AI <em>for</em> Parents</span>
     </a>
     <nav aria-label="Main">
@@ -41,7 +41,7 @@ const path = Astro.url.pathname;
         }
       </ul>
     </nav>
-    <a class="lang-switch" href={alternate} hreflang={other} lang={other} title={languages[other]}>
+    <a class="lang-switch" href={withBase(alternate)} hreflang={other} lang={other} title={languages[other]}>
       <span aria-hidden="true">{other.toUpperCase()}</span>
       <span class="sr-only">{languages[other]}</span>
     </a>
