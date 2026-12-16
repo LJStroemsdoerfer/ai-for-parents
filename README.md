@@ -79,6 +79,6 @@ Steht die Quelle auf „Deploy from a branch“, baut GitHub zusätzlich mit Jek
 
 ## Design
 
-Das Design (clean, mit Liquid-Glass-Flächen) ist in `DESIGN.md` beschrieben, die Produktgrundlagen in `PRODUCT.md`.
+Das Design ist in `DESIGN.md` beschrieben, die Produktgrundlagen in `PRODUCT.md`.
 Der Design-Skill [Impeccable](https://github.com/pbakaus/impeccable) liegt unter `.claude/skills/impeccable/`
 und steht damit in jeder Claude-Code-Sitzung in diesem Repo als `/impeccable` zur Verfügung.
