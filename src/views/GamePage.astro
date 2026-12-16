@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Shape from '../components/Shape.astro';
 import type { Lang } from '../i18n/ui';
 import { localizePath, otherLang, useTranslations, withBase } from '../i18n/utils';
 import type { Game } from '../games/registry';
@@ -26,16 +25,11 @@ const GameComponent = components[game.slug as keyof typeof components];
   description={game.description[lang]}
   alternate={localizePath(otherLang(lang), 'games', game.slug)}
 >
-  <header class="container board entry-board board-triangle">
+  <header class="container entry-head">
     <a class="back" href={localizePath(lang, 'games')}>{t('post.back')}</a>
-    <div class="entry-board-row">
-      <div>
-        <h1>{game.title[lang]}</h1>
-        <p class="lead">{game.description[lang]}</p>
-        <p class="entry-byline">{t('meta.age')} {game.age}</p>
-      </div>
-      <Shape kind="triangle" variant="slot" size={132} class="entry-board-shape" />
-    </div>
+    <h1>{game.title[lang]}</h1>
+    <p class="lead">{game.description[lang]}</p>
+    <ul class="meta"><li>{t('meta.age')} {game.age}</li></ul>
   </header>
   <article class:list={["container prose-wrap", { wide: game.embed }]}>
     {
@@ -46,7 +40,7 @@ const GameComponent = components[game.slug as keyof typeof components];
     {GameComponent && <GameComponent lang={lang} />}
     {
       game.embed && (
-        <div class="game-embed" data-game-embed>
+        <div class="game-embed glass" data-game-embed>
           <iframe
             src={withBase(game.embed)}
             title={game.title[lang]}
@@ -54,13 +48,13 @@ const GameComponent = components[game.slug as keyof typeof components];
             allowfullscreen
           />
           <div class="game-embed-bar">
-            <button type="button" class="btn" data-fullscreen>{t('games.fullscreen')}</button>
+            <button type="button" class="btn btn-glass glass" data-fullscreen>{t('games.fullscreen')}</button>
             <a href={withBase(game.embed)} target="_blank" rel="noopener">{t('games.newTab')}</a>
           </div>
         </div>
       )
     }
-    <aside class="note"><Shape kind="triangle" size={22} /> <span>{game.learning[lang]}</span></aside>
+    <aside class="note glass">{game.learning[lang]}</aside>
   </article>
 </Base>
 

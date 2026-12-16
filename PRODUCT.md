@@ -11,7 +11,7 @@ web
 
 ## Users
 
-- Primär: Eltern (meist von Kindern zwischen 4 und 12), die verstehen wollen, was KI für Familie, Schule und Kindheit bedeutet, und die mit ihren Kindern selbst etwas ausprobieren möchten. Sie lesen abends auf dem Sofa oder am Handy und bauen Projekte am Wochenende am Küchentisch. *(abgeleitet)*
+- Primär (bestätigt 2026-12-16): **technisch interessierte Eltern**. Eltern (meist von Kindern zwischen 4 und 12), die verstehen wollen, was KI für Familie, Schule und Kindheit bedeutet, und die mit ihren Kindern selbst etwas ausprobieren möchten. Sie lesen abends auf dem Sofa oder am Handy und bauen Projekte am Wochenende am Küchentisch. *(abgeleitet)*
 - Sekundär: Kinder, die die Games4Kids direkt im Browser spielen, meist mit einem Elternteil daneben.
 
 ## Product Purpose
@@ -36,7 +36,7 @@ Statische Astro-Seite, gehostet auf GitHub Pages (Basispfad /ai-for-parents/). K
 
 - Name: „AI for Parents“. Bereiche heißen „Gedanken“, „Bauanleitungen“, „Games4Kids“.
 - Ton: persönlich, warm, Du-Form, neugierig und kritisch zugleich.
-- Bestehendes Logo: kleines Roboter-Gesicht (public/favicon.svg). *(abgeleitet: kein bindendes Markenzeichen)*
+- Optik (vom Betreiber festgelegt 2026-12-16): **clean, gern mit Liquid-Glass-Optik**, nicht verspielt. Eine erste verspielte Richtung („Steckspiel aus Holz“) wurde abgelehnt.
 
 ## Evidence on Hand
 

@@ -1,39 +1,37 @@
 ---
-/** Ein Eintrag in einer Liste: Klotz in der Rubrikform, Titel, Beschreibung, Eckdaten. */
-import Shape from './Shape.astro';
-import type { ShapeKind } from '../lib/shapes';
-
+/** Ein Eintrag in einer Liste: Titel, Beschreibung, Eckdaten. */
 interface Props {
   href: string;
   title: string;
   description: string;
-  /** Kleine Zeile unter dem Titel, z. B. das Datum */
+  /** Kleine Datenzeile, z. B. das Datum */
   byline?: string;
   meta?: string[];
-  shape: ShapeKind;
   action?: string;
   /** Überschriftenebene, 2 auf Übersichtsseiten */
   level?: 2 | 3;
 }
-const { href, title, description, byline, meta = [], shape, action, level = 3 } = Astro.props;
+const { href, title, description, byline, meta = [], action, level = 3 } = Astro.props;
 const Heading = level === 2 ? 'h2' : 'h3';
+const data = [byline, ...meta].filter(Boolean) as string[];
 ---
 
-<article class:list={['entry', `entry-${shape}`]}>
-  <Shape kind={shape} variant="slot" size={56} class="entry-shape" />
+<article class="entry">
   <div class="entry-body">
     <Heading class="entry-title"><a href={href}>{title}</a></Heading>
-    {byline && <p class="entry-byline">{byline}</p>}
     <p class="entry-text">{description}</p>
     {
-      meta.length > 0 && (
-        <ul class="chips">
-          {meta.map((m) => (
+      data.length > 0 && (
+        <ul class="meta">
+          {data.map((m) => (
             <li>{m}</li>
           ))}
         </ul>
       )
     }
   </div>
-  {action && <span class="entry-action" aria-hidden="true">{action}</span>}
+  <span class:list={["entry-action", { "entry-action--bare": !action }]} aria-hidden="true">
+    {action ?? ''}
+    <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </span>
 </article>

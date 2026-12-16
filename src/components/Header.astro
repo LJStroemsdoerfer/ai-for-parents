@@ -1,8 +1,6 @@
 ---
 import { languages, type Lang, type Section } from '../i18n/ui';
 import { localizePath, useTranslations, withBase } from '../i18n/utils';
-import { sectionShape } from '../lib/shapes';
-import Shape from './Shape.astro';
 import Logo from './Logo.astro';
 
 interface Props {
@@ -23,32 +21,32 @@ const path = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href={localizePath(lang)}>
-      <Logo />
-      <span>AI for Parents</span>
-    </a>
-    <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main'}>
-      <ul>
-        {
-          nav.map(({ section, label }) => {
-            const href = localizePath(lang, section);
-            const kind = sectionShape[section]!;
-            return (
-              <li>
-                <a href={href} class={`nav-${section}`} aria-current={path.startsWith(href) ? 'page' : undefined}>
-                  <Shape kind={kind} size={18} />
-                  {label}
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </nav>
-    <a class="lang-switch" href={withBase(alternate)} hreflang={other} lang={other} title={languages[other]}>
-      <span aria-hidden="true">{other.toUpperCase()}</span>
-      <span class="sr-only">{languages[other]}</span>
-    </a>
+  <div class="container">
+    <div class="header-bar glass">
+      <a class="brand" href={localizePath(lang)}>
+        <Logo />
+        <span>AI for Parents</span>
+      </a>
+      <nav aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main'}>
+        <ul>
+          {
+            nav.map(({ section, label }) => {
+              const href = localizePath(lang, section);
+              return (
+                <li>
+                  <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+      <a class="lang-switch" href={withBase(alternate)} hreflang={other} lang={other} title={languages[other]}>
+        <span aria-hidden="true">{other.toUpperCase()}</span>
+        <span class="sr-only">{languages[other]}</span>
+      </a>
+    </div>
   </div>
 </header>

@@ -14,14 +14,13 @@ const t = useTranslations(lang);
 ---
 
 <Base lang={lang} title={t('games.title')} description={t('games.intro')} alternate={localizePath(otherLang(lang), 'games')}>
-  <PageIntro title={t('games.title')} intro={t('games.intro')} shape="triangle" />
+  <PageIntro title={t('games.title')} intro={t('games.intro')} />
   <section class="container section">
     <div class="entries">
       {
         games.map((g) => (
           <Card
             level={2}
-            shape="triangle"
             href={localizePath(lang, 'games', g.slug)}
             title={g.title[lang]}
             description={g.description[lang]}

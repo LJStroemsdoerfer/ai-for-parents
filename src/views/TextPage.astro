@@ -3,20 +3,18 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import type { Lang } from '../i18n/ui';
-import type { ShapeKind } from '../lib/shapes';
 
 interface Props {
   lang: Lang;
   title: string;
   intro?: string;
   alternate: string;
-  shape?: ShapeKind;
 }
-const { lang, title, intro, alternate, shape } = Astro.props;
+const { lang, title, intro, alternate } = Astro.props;
 ---
 
 <Base lang={lang} title={title} description={intro} alternate={alternate}>
-  <PageIntro title={title} intro={intro} shape={shape} />
+  <PageIntro title={title} intro={intro} />
   <section class="container prose-wrap">
     <div class="prose">
       <slot />

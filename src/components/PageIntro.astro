@@ -1,19 +1,12 @@
 ---
-import Shape from './Shape.astro';
-import type { ShapeKind } from '../lib/shapes';
-
 interface Props {
   title: string;
   intro?: string;
-  shape?: ShapeKind;
 }
-const { title, intro, shape } = Astro.props;
+const { title, intro } = Astro.props;
 ---
 
-<section class:list={['container page-intro board', shape && `board-${shape}`]}>
-  <div class="page-intro-text">
-    <h1>{title}</h1>
-    {intro && <p class="lead">{intro}</p>}
-  </div>
-  {shape && <Shape kind={shape} variant="slot" size={168} class="page-intro-shape" />}
+<section class="page-intro container">
+  <h1>{title}</h1>
+  {intro && <p class="lead">{intro}</p>}
 </section>

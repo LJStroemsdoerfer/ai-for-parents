@@ -5,24 +5,24 @@ primary_target: "src/views/Home.astro"
 related_targets: []
 ---
 
-# Surface brief: Startseite (und Weltsystem der ganzen Website)
+# Surface brief: Website (Startseite und alle Unterseiten)
 
-Scope: Redesign der ganzen Website (Ersatz der visuellen Welt). Startseite = Persuade; Übersichten, Artikel, Bauanleitungen = Read; Spielseiten = Experience.
-Audience/job: siehe PRODUCT.md. Proof: echte Inhalte (2 Artikel, 3 Bauanleitungen, 2 Spiele), nichts erfinden.
-Open decisions: Produktfragen und Richtungswahl liefen unbeaufsichtigt (Nutzer abwesend), Annahmen in PRODUCT.md markiert.
+Scope: Ersatz der visuellen Welt für die ganze Website. Startseite = Persuade, Übersichten/Artikel = Read, Spielseiten = Experience.
+Audience: technisch interessierte Eltern (vom Betreiber bestätigt). Proof: echte Inhalte, nichts erfinden.
+Constraints: keine Drittanbieter-Requests, DE/EN, Spiele unverändert.
 
 ## Direction contract
 
-THESIS: Die Website ist ein Steckspiel aus lackiertem Holz. Eine Formensortierbox ist der älteste Klassifikator im Kinderzimmer: Form erkennen, ins richtige Loch stecken. Genau das macht KI. Verweigert wird der Ratgeber-Standard (Creme, Serif, Emoji-Karten) und das Tech-Gegenteil (dunkel, Neon).
+THESIS: Eine ruhige, präzise Seite wie ein gutes Software-Produkt: viel Weißraum, klare Typografie, Glasflächen nur dort, wo etwas über dem Inhalt schwebt. Verweigert wird der verspielte Eltern-Ratgeber (Emoji, Pastell, Bastelbögen) und der dunkle Neon-Tech-Look.
 
-OWN-WORLD: Lackfarben auf Buchenholz: Kobaltblau als Brett (Hero, Kopfzeilen), Signalrot (Kreis = Gedanken), Blattgrün (Quadrat = Bauanleitungen), Dottergelb (Dreieck = Games4Kids). Tinte = tiefes Nachtblau. Ausgesägte Löcher mit Innenschatten, Klötze mit gefasten Kanten. Rubik 800 als gesägte Holzbuchstaben, Atkinson Hyperlegible Next für Lesetext. Jede Rubrik hat ihre Form, überall.
+OWN-WORLD: Kühles Off-White mit zwei großen, sehr weichen Farbfeldern (Blau, Türkis) im Hintergrund, die durch das Glas schimmern. Glas: weiß 55 %, blur 24px, saturate 180 %, 1px helle Kante, Lichtkante oben. Eine Akzentfarbe (Blau). Geist für alles, Geist Mono nur für Daten (Datum, Alter, Dauer).
 
-STORY: Eltern sehen in einem Blick: hier wird KI erklärt, indem man gemeinsam baut. Sie wählen eine Form (Rubrik) und starten die erste Bauanleitung.
+STORY: Eltern verstehen in Sekunden: hier erklärt jemand, der mit KI arbeitet, KI für Familien, mit Essays, Projekten und Spielen. Sie öffnen eine Bauanleitung oder einen Artikel.
 
-FIRST VIEWPORT: Volle Breite Kobalt-Brett mit abgerundeten Ecken. Oben große Headline (Rubik 800, weiß/gelb), Lead, Primärknopf „Erste Bauanleitung ansehen" als gelber Klotz. Darunter über die ganze Brettbreite drei ausgesägte Löcher (Kreis, Quadrat, Dreieck), jedes ein Link zur Rubrik mit eingebrannter Beschriftung; die passenden Klötze schweben darüber.
+FIRST VIEWPORT: Schwebende Glas-Navigationsleiste oben. Große, linksbündige Headline (Geist 600, eng), Lead, zwei Pillen-Knöpfe (dunkel: erste Bauanleitung, Glas: Gedanken lesen). Darunter ein einziges Glas-Dock über die volle Breite mit den drei Bereichen als Segmente.
 
-FORM: Grounded-Kandidat 7 von 7 (Holzspielzeug: Formensortierbox/Steckbrett). seed:00f0a8f45517cd03 (degradierter Wurf, keine Challenger).
+FORM: seed: none (pinned) "ich mag eher cleane Webseiten. Gerne auch bisschen Liquid Glass Optik. Ich will ja allen voran technisch interessierte Eltern ansprechen."
 
-Signature interaction: Beim Laden fallen die Klötze nacheinander in ihre Löcher; Hover/Fokus auf eine Rubrik hebt ihren Klotz heraus. Reduced motion: Klötze stehen still.
+Signature interaction: Glasflächen tragen ein Glanzlicht, das der Maus folgt (CSS-Variable), Segmente des Docks heben sich beim Hover leicht an. Reduced motion: statisch.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

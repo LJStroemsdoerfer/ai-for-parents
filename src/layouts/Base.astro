@@ -36,32 +36,28 @@ const alternateUrl = new URL(withBase(alternate), Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
-    <meta name="theme-color" content="#1f45b5" />
+    <meta name="theme-color" content="#f4f6f9" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
-      <defs>
-        <linearGradient id="piece-sheen" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity="0.38" />
-          <stop offset="0.45" stop-color="#fff" stop-opacity="0.06" />
-          <stop offset="1" stop-color="#000" stop-opacity="0.16" />
-        </linearGradient>
-        <filter id="hole-shadow" x="-10%" y="-10%" width="120%" height="120%">
-          <feOffset dy="5" />
-          <feGaussianBlur stdDeviation="4" result="offset-blur" />
-          <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse" />
-          <feFlood flood-color="#000" flood-opacity="0.6" result="color" />
-          <feComposite operator="in" in="color" in2="inverse" result="shadow" />
-          <feComposite operator="over" in="shadow" in2="SourceGraphic" />
-        </filter>
-      </defs>
-    </svg>
+    <div class="backdrop" aria-hidden="true"></div>
     <a class="skip-link" href="#main">{t('nav.skip')}</a>
     <Header lang={lang} alternate={alternate} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      // Glanzlicht auf Glasflächen folgt dem Zeiger
+      if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        document.addEventListener('pointermove', (e) => {
+          const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('.glass');
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      }
+    </script>
   </body>
 </html>

@@ -27,7 +27,7 @@ function metaFor(entry: (typeof entries)[number]): string[] {
 ---
 
 <Base lang={lang} title={title} description={intro} alternate={localizePath(otherLang(lang), section)}>
-  <PageIntro title={title} intro={intro} shape={collection === 'blog' ? 'circle' : 'square'} />
+  <PageIntro title={title} intro={intro} />
   <section class="container section">
     {entries.length === 0 && <p>{t('empty')}</p>}
     <div class="entries">
@@ -35,7 +35,6 @@ function metaFor(entry: (typeof entries)[number]): string[] {
         entries.map((e) => (
           <Card
             level={2}
-            shape={collection === 'blog' ? 'circle' : 'square'}
             href={localizePath(lang, section, slugOf(e))}
             title={e.data.title}
             description={e.data.description}
