@@ -1,0 +1,140 @@
+---
+/**
+ * Anlaut-Zoo: Ein Tier wird gezeigt und vorgesprochen, das Kind tippt den Anfangsbuchstaben.
+ * Jedes richtig erkannte Tier zieht in den eigenen Zoo ein.
+ */
+import type { Lang } from '../../i18n/ui';
+import QuizShell from './QuizShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Nur Tiere, deren erster Laut klar zum Buchstaben passt (kein Sch-, St-, Ei-, V-).
+const animals = {
+  de: [
+    ['A', 'Affe', '🐒'],
+    ['B', 'Bär', '🐻'],
+    ['D', 'Dino', '🦕'],
+    ['E', 'Elefant', '🐘'],
+    ['F', 'Fisch', '🐟'],
+    ['G', 'Giraffe', '🦒'],
+    ['H', 'Hund', '🐶'],
+    ['I', 'Igel', '🦔'],
+    ['K', 'Katze', '🐱'],
+    ['L', 'Löwe', '🦁'],
+    ['M', 'Maus', '🐭'],
+    ['N', 'Nashorn', '🦏'],
+    ['O', 'Otter', '🦦'],
+    ['P', 'Pinguin', '🐧'],
+    ['R', 'Robbe', '🦭'],
+    ['T', 'Tiger', '🐯'],
+    ['U', 'Uhu', '🦉'],
+    ['W', 'Wal', '🐳'],
+    ['Z', 'Zebra', '🦓'],
+  ],
+  en: [
+    ['A', 'Ant', '🐜'],
+    ['B', 'Bear', '🐻'],
+    ['C', 'Cat', '🐱'],
+    ['D', 'Dog', '🐶'],
+    ['E', 'Elephant', '🐘'],
+    ['F', 'Fox', '🦊'],
+    ['G', 'Goat', '🐐'],
+    ['H', 'Horse', '🐴'],
+    ['K', 'Kangaroo', '🦘'],
+    ['L', 'Lion', '🦁'],
+    ['M', 'Mouse', '🐭'],
+    ['O', 'Octopus', '🐙'],
+    ['P', 'Pig', '🐷'],
+    ['R', 'Rabbit', '🐰'],
+    ['S', 'Snake', '🐍'],
+    ['T', 'Tiger', '🐯'],
+    ['W', 'Whale', '🐳'],
+    ['Z', 'Zebra', '🦓'],
+  ],
+}[lang].map(([letter, word, emoji]) => ({ letter, word, emoji }));
+
+const text = {
+  de: {
+    ask: 'Mit welchem Buchstaben fängt {word} an?',
+    right: 'Richtig! {letter} wie {word}. Willkommen im Zoo!',
+    wrong: 'Hmm. Hör nochmal genau hin: {word}.',
+    level: 'Wie viele Buchstaben zur Auswahl?',
+    levels: [
+      { value: '3', label: '3 Buchstaben' },
+      { value: '4', label: '4 Buchstaben' },
+    ],
+    zoo: 'Dein Zoo:',
+  },
+  en: {
+    ask: 'Which letter does {word} start with?',
+    right: 'Yes! {letter} as in {word}. Welcome to the zoo!',
+    wrong: 'Hmm. Listen again: {word}.',
+    level: 'How many letters to choose from?',
+    levels: [
+      { value: '3', label: '3 letters' },
+      { value: '4', label: '4 letters' },
+    ],
+    zoo: 'Your zoo:',
+  },
+}[lang];
+---
+
+<QuizShell
+  lang={lang}
+  name="anlaut-zoo"
+  config={{ animals, text }}
+  levels={text.levels}
+  levelLabel={text.level}
+  collectionLabel={text.zoo}
+/>
+
+<script>
+  import { deck, readConfig, runQuiz, shuffle, type QuizStrings } from '../../games/quiz';
+
+  interface Animal {
+    letter: string;
+    word: string;
+    emoji: string;
+  }
+  interface Config {
+    animals: Animal[];
+    text: { ask: string; right: string; wrong: string };
+    strings: QuizStrings;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-quiz="anlaut-zoo"]');
+  if (root) {
+    const { animals, text, strings } = readConfig<Config>(root);
+    const f = (t: string, a: Animal) => t.replaceAll('{word}', a.word).replaceAll('{letter}', a.letter);
+    const next = deck(animals);
+    const letters = [...new Set(animals.map((a) => a.letter))];
+
+    runQuiz(root, {
+      rounds: 8,
+      strings,
+      makeRound(_, level) {
+        const a = next();
+        const others = shuffle(letters.filter((l) => l !== a.letter)).slice(0, Number(level || 3) - 1);
+        return {
+          stage: `<div class="qz-big">${a.emoji}</div><p class="qz-word" data-word>&nbsp;</p>`,
+          ask: f(text.ask, a),
+          right: f(text.right, a),
+          wrong: f(text.wrong, a),
+          reward: a.emoji,
+          options: shuffle([a.letter, ...others]).map((l) => ({
+            html: `<span class="qz-letter">${l}</span><span class="qz-small">${l.toLowerCase()}</span>`,
+            label: l,
+            correct: l === a.letter,
+          })),
+          afterAnswer(stage) {
+            const w = stage.querySelector('[data-word]');
+            if (w) w.innerHTML = `<mark>${a.word.slice(0, 1)}</mark>${a.word.slice(1)}`;
+          },
+        };
+      },
+    });
+  }
+</script>

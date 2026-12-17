@@ -1,0 +1,122 @@
+---
+/**
+ * Reim-Paare: Ein Wort wird vorgesprochen, das Kind findet unter drei Bildern das,
+ * was sich darauf reimt. Alles wird vorgelesen, Lesen ist nicht nötig.
+ */
+import type { Lang } from '../../i18n/ui';
+import QuizShell from './QuizShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Jedes Paar ist eine eigene Reimfamilie, damit Ablenker sich nie zufällig reimen.
+const pairs = {
+  de: [
+    [['🏠', 'Haus'], ['🐭', 'Maus']],
+    [['🐶', 'Hund'], ['👄', 'Mund']],
+    [['👖', 'Hose'], ['🌹', 'Rose']],
+    [['👃', 'Nase'], ['🐰', 'Hase']],
+    [['🐄', 'Kuh'], ['👟', 'Schuh']],
+    [['🐱', 'Katze'], ['🐾', 'Tatze']],
+    [['🥚', 'Ei'], ['🥣', 'Brei']],
+    [['🦷', 'Zahn'], ['🐓', 'Hahn']],
+    [['🐳', 'Wal'], ['🧣', 'Schal']],
+    [['🦟', 'Mücke'], ['🌉', 'Brücke']],
+    [['🦵', 'Bein'], ['🪨', 'Stein']],
+    [['🍞', 'Brot'], ['⛵', 'Boot']],
+  ],
+  en: [
+    [['🐱', 'cat'], ['🎩', 'hat']],
+    [['🐶', 'dog'], ['🐸', 'frog']],
+    [['🐝', 'bee'], ['🌳', 'tree']],
+    [['🌙', 'moon'], ['🥄', 'spoon']],
+    [['🚗', 'car'], ['⭐', 'star']],
+    [['🐻', 'bear'], ['🪑', 'chair']],
+    [['🐭', 'mouse'], ['🏠', 'house']],
+    [['🎂', 'cake'], ['🐍', 'snake']],
+    [['🐐', 'goat'], ['⛵', 'boat']],
+    [['👑', 'king'], ['💍', 'ring']],
+    [['🧦', 'sock'], ['🕰️', 'clock']],
+    [['🐟', 'fish'], ['🍽️', 'dish']],
+  ],
+}[lang].map((pair) => pair.map(([emoji, word]) => ({ emoji, word })));
+
+const text = {
+  de: {
+    ask: 'Was reimt sich auf {word}? {options}?',
+    right: 'Ja! {word} und {match}, das reimt sich!',
+    wrong: '{chosen} reimt sich nicht auf {word}. Probier ein anderes Bild!',
+    or: 'oder',
+    collection: 'Deine Reime:',
+  },
+  en: {
+    ask: 'What rhymes with {word}? {options}?',
+    right: 'Yes! {word} and {match}, they rhyme!',
+    wrong: '{chosen} does not rhyme with {word}. Try another picture!',
+    or: 'or',
+    collection: 'Your rhymes:',
+  },
+}[lang];
+---
+
+<QuizShell lang={lang} name="reim-paare" config={{ pairs, text }} collectionLabel={text.collection} />
+
+<script>
+  import { deck, pick, readConfig, runQuiz, shuffle, type QuizStrings } from '../../games/quiz';
+
+  interface Item {
+    emoji: string;
+    word: string;
+  }
+  interface Config {
+    pairs: Item[][];
+    text: Record<'ask' | 'right' | 'wrong' | 'or', string>;
+    strings: QuizStrings;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-quiz="reim-paare"]');
+  if (root) {
+    const { pairs, text, strings } = readConfig<Config>(root);
+    const next = deck(pairs.map((_, i) => i));
+    const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+    runQuiz(root, {
+      rounds: 8,
+      strings,
+      makeRound() {
+        const i = next();
+        // Mal ist das erste, mal das zweite Wort die Frage
+        const flip = Math.random() < 0.5;
+        const [target, match] = flip ? [pairs[i][1], pairs[i][0]] : pairs[i];
+        const distractors = shuffle(pairs.filter((_, k) => k !== i))
+          .slice(0, 2)
+          .map((p) => pick(p));
+        const options = shuffle([match, ...distractors]);
+        const spokenOptions =
+          options.slice(0, -1).map((o) => o.word).join(', ') + ` ${text.or} ${options[options.length - 1].word}`;
+        const fill = (t: string, chosen = '') =>
+          cap(
+            t
+              .replaceAll('{word}', target.word)
+              .replaceAll('{match}', match.word)
+              .replaceAll('{chosen}', chosen)
+              .replaceAll('{options}', spokenOptions),
+          );
+        return {
+          stage: `<div class="qz-big">${target.emoji}</div><p class="qz-word">${target.word}</p>`,
+          ask: fill(text.ask),
+          right: fill(text.right),
+          reward: `${target.emoji}${match.emoji}`,
+          options: options.map((o) => ({
+            html: `<span class="qz-emoji">${o.emoji}</span><span class="qz-small">${o.word}</span>`,
+            label: o.word,
+            correct: o === match,
+            feedback: o === match ? undefined : fill(text.wrong, o.word),
+          })),
+        };
+      },
+    });
+  }
+</script>

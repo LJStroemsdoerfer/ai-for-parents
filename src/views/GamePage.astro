@@ -6,12 +6,26 @@ import type { Game } from '../games/registry';
 import SortierRoboter from '../components/games/SortierRoboter.astro';
 import BuchstabenMemory from '../components/games/BuchstabenMemory.astro';
 import BuchstabenNachspuren from '../components/games/BuchstabenNachspuren.astro';
+import AnlautZoo from '../components/games/AnlautZoo.astro';
+import SilbenKlatschen from '../components/games/SilbenKlatschen.astro';
+import ReimPaare from '../components/games/ReimPaare.astro';
+import MengenZahlen from '../components/games/MengenZahlen.astro';
+import MusterFortsetzen from '../components/games/MusterFortsetzen.astro';
+import SchwimmtOderSinkt from '../components/games/SchwimmtOderSinkt.astro';
+import GefuehleErkennen from '../components/games/GefuehleErkennen.astro';
 
 // Slug -> Spielkomponente. Neue Spiele hier eintragen.
 const components = {
   'sortier-roboter': SortierRoboter,
   'buchstaben-memory': BuchstabenMemory,
   'buchstaben-nachspuren': BuchstabenNachspuren,
+  'anlaut-zoo': AnlautZoo,
+  'silben-klatschen': SilbenKlatschen,
+  'reim-paare': ReimPaare,
+  'mengen-zahlen': MengenZahlen,
+  'muster-fortsetzen': MusterFortsetzen,
+  'schwimmt-oder-sinkt': SchwimmtOderSinkt,
+  'gefuehle-erkennen': GefuehleErkennen,
 } as const;
 
 interface Props {

@@ -1,0 +1,175 @@
+---
+/**
+ * Gefühle erkennen: Gesichter und Alltagssituationen den fünf Grundgefühlen zuordnen.
+ * In den Situationen gibt es oft mehr als eine gute Antwort, das Spiel sagt dann
+ * „Das kann gut sein!“ statt „falsch“.
+ */
+import type { Lang } from '../../i18n/ui';
+import QuizShell from './QuizShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// id, Name, Symbol auf dem Knopf, weitere Gesichter für die Aufgabe, Tipp
+const feelings = {
+  de: [
+    ['happy', 'fröhlich', '😀', ['😄', '😊', '🥳', '😁', '😃'], 'Freude kann man teilen!'],
+    ['sad', 'traurig', '😢', ['😭', '😞', '☹️', '😔', '🥺'], 'Trösten und Kuscheln helfen.'],
+    ['angry', 'wütend', '😠', ['😡', '😤'], 'Tief durchatmen hilft, bis die Wut kleiner wird.'],
+    ['scared', 'ängstlich', '😨', ['😱', '😰', '😧'], 'Eine Hand zum Festhalten hilft.'],
+    ['surprised', 'überrascht', '😮', ['😲', '😯'], 'Überraschungen können schön oder erschreckend sein.'],
+  ],
+  en: [
+    ['happy', 'happy', '😀', ['😄', '😊', '🥳', '😁', '😃'], 'Happiness is great to share!'],
+    ['sad', 'sad', '😢', ['😭', '😞', '☹️', '😔', '🥺'], 'A hug and some comfort help.'],
+    ['angry', 'angry', '😠', ['😡', '😤'], 'Breathing deeply helps the anger shrink.'],
+    ['scared', 'scared', '😨', ['😱', '😰', '😧'], 'A hand to hold helps.'],
+    ['surprised', 'surprised', '😮', ['😲', '😯'], 'Surprises can be lovely or startling.'],
+  ],
+}[lang].map(([id, name, icon, faces, tip]) => ({ id, name, icon, faces, tip }));
+
+// Emoji, Situation, erwartetes Gefühl, auch gut passende Gefühle
+const situations = {
+  de: [
+    ['🍦', 'Dein Eis fällt auf den Boden.', 'sad', ['angry']],
+    ['🎁', 'Du bekommst ein Geschenk, mit dem du gar nicht gerechnet hast.', 'surprised', ['happy']],
+    ['🧱', 'Jemand macht deinen Turm kaputt, den du gerade gebaut hast.', 'angry', ['sad']],
+    ['⛈️', 'Draußen donnert es ganz laut, und es ist dunkel.', 'scared', ['surprised']],
+    ['🎂', 'Heute ist dein Geburtstag, und alle deine Freunde kommen.', 'happy', ['surprised']],
+    ['🧸', 'Dein Kuscheltier ist weg, und du findest es nirgends.', 'sad', ['scared']],
+    ['🎈', 'Dein Luftballon platzt plötzlich mit einem lauten Knall.', 'surprised', ['scared', 'sad']],
+    ['⚽', 'Ein anderes Kind nimmt dir einfach den Ball weg.', 'angry', ['sad']],
+    ['🏊', 'Du springst zum ersten Mal ins tiefe Wasser.', 'scared', ['happy', 'surprised']],
+    ['👵', 'Oma kommt dich nach langer Zeit endlich besuchen.', 'happy', ['surprised']],
+  ],
+  en: [
+    ['🍦', 'Your ice cream falls on the floor.', 'sad', ['angry']],
+    ['🎁', 'You get a present you were not expecting at all.', 'surprised', ['happy']],
+    ['🧱', 'Someone knocks down the tower you just built.', 'angry', ['sad']],
+    ['⛈️', 'There is loud thunder outside, and it is dark.', 'scared', ['surprised']],
+    ['🎂', 'It is your birthday, and all your friends are coming.', 'happy', ['surprised']],
+    ['🧸', 'Your teddy is gone, and you cannot find it anywhere.', 'sad', ['scared']],
+    ['🎈', 'Your balloon suddenly pops with a loud bang.', 'surprised', ['scared', 'sad']],
+    ['⚽', 'Another child just takes the ball away from you.', 'angry', ['sad']],
+    ['🏊', 'You jump into deep water for the very first time.', 'scared', ['happy', 'surprised']],
+    ['👵', 'Grandma finally comes to visit after a long time.', 'happy', ['surprised']],
+  ],
+}[lang].map(([emoji, story, feeling, also]) => ({ emoji, story, feeling, also }));
+
+const text = {
+  de: {
+    askFace: 'Wie fühlt sich dieses Gesicht? {options}?',
+    rightFace: 'Ja, das Gesicht ist {feeling}.',
+    wrongFace: 'Schau nochmal genau auf Augen und Mund.',
+    askStory: '{story} Wie würdest du dich fühlen? {options}?',
+    rightStory: 'Ja, da wären viele {feeling}. {tip}',
+    alsoStory: 'Das kann gut sein! Viele wären hier auch {feeling}.',
+    wrongStory: 'Hmm, eher nicht. Stell dir vor, es passiert dir wirklich.',
+    or: 'oder',
+    level: 'Was möchtest du üben?',
+    levels: [
+      { value: 'faces', label: '😀 Gesichter' },
+      { value: 'stories', label: '📖 Situationen' },
+    ],
+  },
+  en: {
+    askFace: 'How does this face feel? {options}?',
+    rightFace: 'Yes, this face is {feeling}.',
+    wrongFace: 'Look again at the eyes and the mouth.',
+    askStory: '{story} How would you feel? {options}?',
+    rightStory: 'Yes, lots of people would be {feeling}. {tip}',
+    alsoStory: 'That could be! Lots of people would also be {feeling}.',
+    wrongStory: 'Hmm, probably not. Imagine it really happens to you.',
+    or: 'or',
+    level: 'What do you want to practise?',
+    levels: [
+      { value: 'faces', label: '😀 Faces' },
+      { value: 'stories', label: '📖 Situations' },
+    ],
+  },
+}[lang];
+---
+
+<QuizShell
+  lang={lang}
+  name="gefuehle-erkennen"
+  config={{ feelings, situations, text }}
+  levels={text.levels}
+  levelLabel={text.level}
+/>
+
+<script>
+  import { deck, pick, readConfig, runQuiz, shuffle, type QuizStrings } from '../../games/quiz';
+
+  interface Feeling {
+    id: string;
+    name: string;
+    icon: string;
+    faces: string[];
+    tip: string;
+  }
+  interface Situation {
+    emoji: string;
+    story: string;
+    feeling: string;
+    also: string[];
+  }
+  interface Config {
+    feelings: Feeling[];
+    situations: Situation[];
+    text: Record<
+      'askFace' | 'rightFace' | 'wrongFace' | 'askStory' | 'rightStory' | 'alsoStory' | 'wrongStory' | 'or',
+      string
+    >;
+    strings: QuizStrings;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-quiz="gefuehle-erkennen"]');
+  if (root) {
+    const { feelings, situations, text, strings } = readConfig<Config>(root);
+    const byId = Object.fromEntries(feelings.map((f) => [f.id, f]));
+    const nextFeeling = deck(feelings);
+    const nextStory = deck(situations);
+    const listOptions = (opts: Feeling[]) =>
+      opts.slice(0, -1).map((f) => f.name).join(', ') + ` ${text.or} ${opts[opts.length - 1].name}`;
+    const button = (f: Feeling) => `<span class="qz-emoji">${f.icon}</span><span class="qz-small">${f.name}</span>`;
+
+    runQuiz(root, {
+      rounds: 8,
+      strings,
+      makeRound(_, level) {
+        if (level === 'stories') {
+          const s = nextStory();
+          const main = byId[s.feeling];
+          const opts = shuffle([main, ...shuffle(feelings.filter((f) => f !== main)).slice(0, 2)]);
+          return {
+            stage: `<div class="qz-big">${s.emoji}</div><p class="gf-story">${s.story}</p>`,
+            ask: text.askStory.replace('{story}', s.story).replace('{options}', listOptions(opts)),
+            right: text.rightStory.replace('{feeling}', main.name).replace('{tip}', main.tip),
+            wrong: text.wrongStory,
+            reward: main.icon,
+            options: opts.map((f) => ({
+              html: button(f),
+              label: f.name,
+              correct: f === main || s.also.includes(f.id),
+              feedback: f !== main && s.also.includes(f.id) ? text.alsoStory.replace('{feeling}', main.name) : undefined,
+            })),
+          };
+        }
+
+        const main = nextFeeling();
+        const opts = shuffle([main, ...shuffle(feelings.filter((f) => f !== main)).slice(0, 2)]);
+        return {
+          stage: `<div class="qz-big gf-face">${pick(main.faces)}</div>`,
+          ask: text.askFace.replace('{options}', listOptions(opts)),
+          right: text.rightFace.replace('{feeling}', main.name),
+          wrong: text.wrongFace,
+          reward: main.icon,
+          options: opts.map((f) => ({ html: button(f), label: f.name, correct: f === main })),
+        };
+      },
+    });
+  }
+</script>

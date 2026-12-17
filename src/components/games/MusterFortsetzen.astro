@@ -1,0 +1,131 @@
+---
+/**
+ * Muster fortsetzen: rot, blau, rot, blau, … was kommt als Nächstes?
+ * Leichte Stufe: AB und AAB. Schwere Stufe: ABB, ABC und AABB.
+ */
+import type { Lang } from '../../i18n/ui';
+import QuizShell from './QuizShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const themes = {
+  de: [
+    [['🔴', 'rot'], ['🔵', 'blau'], ['🟡', 'gelb'], ['🟢', 'grün'], ['🟣', 'lila']],
+    [['🍎', 'Apfel'], ['🍌', 'Banane'], ['🍇', 'Trauben'], ['🍓', 'Erdbeere'], ['🍐', 'Birne']],
+    [['🐶', 'Hund'], ['🐱', 'Katze'], ['🐭', 'Maus'], ['🐰', 'Hase'], ['🐸', 'Frosch']],
+    [['⭐', 'Stern'], ['🌙', 'Mond'], ['☀️', 'Sonne'], ['❤️', 'Herz'], ['☁️', 'Wolke']],
+    [['🟥', 'rotes Quadrat'], ['🔺', 'Dreieck'], ['⚪', 'Kreis'], ['🔷', 'Raute'], ['🟩', 'grünes Quadrat']],
+  ],
+  en: [
+    [['🔴', 'red'], ['🔵', 'blue'], ['🟡', 'yellow'], ['🟢', 'green'], ['🟣', 'purple']],
+    [['🍎', 'apple'], ['🍌', 'banana'], ['🍇', 'grapes'], ['🍓', 'strawberry'], ['🍐', 'pear']],
+    [['🐶', 'dog'], ['🐱', 'cat'], ['🐭', 'mouse'], ['🐰', 'rabbit'], ['🐸', 'frog']],
+    [['⭐', 'star'], ['🌙', 'moon'], ['☀️', 'sun'], ['❤️', 'heart'], ['☁️', 'cloud']],
+    [['🟥', 'red square'], ['🔺', 'triangle'], ['⚪', 'circle'], ['🔷', 'diamond'], ['🟩', 'green square']],
+  ],
+}[lang].map((theme) => theme.map(([emoji, name]) => ({ emoji, name })));
+
+const text = {
+  de: {
+    ask: 'Was kommt als Nächstes?',
+    right: 'Genau! {sequence}!',
+    wrong: 'Schau nochmal genau. Sprich das Muster laut mit!',
+    gap: 'Lücke',
+    level: 'Schwierigkeit',
+    levels: [
+      { value: 'easy', label: 'leicht' },
+      { value: 'hard', label: 'knifflig' },
+    ],
+  },
+  en: {
+    ask: 'What comes next?',
+    right: 'Yes! {sequence}!',
+    wrong: 'Look again. Say the pattern out loud!',
+    gap: 'gap',
+    level: 'Difficulty',
+    levels: [
+      { value: 'easy', label: 'easy' },
+      { value: 'hard', label: 'tricky' },
+    ],
+  },
+}[lang];
+---
+
+<QuizShell
+  lang={lang}
+  name="muster-fortsetzen"
+  config={{ themes, text }}
+  levels={text.levels}
+  levelLabel={text.level}
+/>
+
+<script>
+  import { deck, pick, readConfig, runQuiz, shuffle, type QuizStrings } from '../../games/quiz';
+
+  interface Item {
+    emoji: string;
+    name: string;
+  }
+  interface Config {
+    themes: Item[][];
+    text: Record<'ask' | 'right' | 'wrong' | 'gap', string>;
+    strings: QuizStrings;
+  }
+
+  // Muster als Positionen: 0 = A, 1 = B, 2 = C
+  const patterns = {
+    easy: [[0, 1], [0, 0, 1]],
+    hard: [[0, 1, 1], [0, 1, 2], [0, 0, 1, 1]],
+  } as const;
+
+  const root = document.querySelector<HTMLElement>('[data-quiz="muster-fortsetzen"]');
+  if (root) {
+    const { themes, text, strings } = readConfig<Config>(root);
+    const nextTheme = deck(themes);
+
+    runQuiz(root, {
+      rounds: 8,
+      strings,
+      makeRound(_, level) {
+        const unit = pick(patterns[level === 'hard' ? 'hard' : 'easy']);
+        const theme = nextTheme();
+        const items = shuffle(theme).slice(0, 3);
+        const seq = unit.map((p) => items[p]);
+        // Mindestens zwei ganze Durchläufe zeigen, dann irgendwo im dritten abbrechen
+        const shown = seq.length * 2 + Math.floor(Math.random() * seq.length);
+        const visible = Array.from({ length: shown }, (_, i) => seq[i % seq.length]);
+        const answer = seq[shown % seq.length];
+
+        const used = [...new Set(seq)];
+        const extras = shuffle(theme.filter((t) => !used.includes(t)));
+        const choices = shuffle([answer, ...shuffle([...used.filter((t) => t !== answer), ...extras]).slice(0, 2)]);
+
+        const spoken = [...visible, answer].map((t) => t.name).join(', ');
+        return {
+          stage: `<div class="mf-row">${visible
+            .map((t) => `<span class="mf-item" role="img" aria-label="${t.name}">${t.emoji}</span>`)
+            .join('')}<span class="mf-item mf-gap" data-gap role="img" aria-label="${text.gap}">?</span></div>`,
+          ask: text.ask,
+          right: text.right.replace('{sequence}', spoken.charAt(0).toUpperCase() + spoken.slice(1)),
+          wrong: text.wrong,
+          options: choices.map((t) => ({
+            html: `<span class="qz-emoji">${t.emoji}</span>`,
+            label: t.name,
+            correct: t === answer,
+          })),
+          afterAnswer(stage) {
+            const gap = stage.querySelector<HTMLElement>('[data-gap]');
+            if (gap) {
+              gap.textContent = answer.emoji;
+              gap.classList.add('is-filled');
+              gap.setAttribute('aria-label', answer.name);
+            }
+          },
+        };
+      },
+    });
+  }
+</script>

@@ -1,0 +1,149 @@
+---
+/**
+ * Mengen & Zahlen: Dinge zählen und die passende Zahl antippen.
+ * Antippen der Dinge zählt laut mit. Angeordnet in Fünferreihen wie im Zehnerfeld,
+ * damit Kinder Mengen auch „auf einen Blick“ erkennen lernen.
+ */
+import type { Lang } from '../../i18n/ui';
+import QuizShell from './QuizShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const things = {
+  de: [
+    ['🍎', 'ein Apfel', 'Äpfel'],
+    ['🐞', 'ein Marienkäfer', 'Marienkäfer'],
+    ['⭐', 'ein Stern', 'Sterne'],
+    ['🐟', 'ein Fisch', 'Fische'],
+    ['🎈', 'ein Luftballon', 'Luftballons'],
+    ['🚗', 'ein Auto', 'Autos'],
+    ['🍓', 'eine Erdbeere', 'Erdbeeren'],
+    ['🐥', 'ein Küken', 'Küken'],
+    ['🌸', 'eine Blume', 'Blumen'],
+    ['🦆', 'eine Ente', 'Enten'],
+  ],
+  en: [
+    ['🍎', 'one apple', 'apples'],
+    ['🐞', 'one ladybird', 'ladybirds'],
+    ['⭐', 'one star', 'stars'],
+    ['🐟', 'one fish', 'fish'],
+    ['🎈', 'one balloon', 'balloons'],
+    ['🚗', 'one car', 'cars'],
+    ['🍓', 'one strawberry', 'strawberries'],
+    ['🐥', 'one chick', 'chicks'],
+    ['🌸', 'one flower', 'flowers'],
+    ['🦆', 'one duck', 'ducks'],
+  ],
+}[lang].map(([emoji, one, many]) => ({ emoji, one, many }));
+
+const text = {
+  de: {
+    ask: 'Wie viele {many} siehst du?',
+    right: 'Richtig! Das sind {n} {many}.',
+    rightOne: 'Richtig! Das ist {one}.',
+    wrong: 'Zähl nochmal. Tipp jedes Bild einmal an!',
+    level: 'Zahlenraum',
+    levels: [
+      { value: '5', label: 'bis 5' },
+      { value: '10', label: 'bis 10' },
+    ],
+  },
+  en: {
+    ask: 'How many {many} can you see?',
+    right: 'Yes! There are {n} {many}.',
+    rightOne: 'Yes! There is {one}.',
+    wrong: 'Count again. Tap each picture once!',
+    level: 'Numbers',
+    levels: [
+      { value: '5', label: 'up to 5' },
+      { value: '10', label: 'up to 10' },
+    ],
+  },
+}[lang];
+---
+
+<QuizShell
+  lang={lang}
+  name="mengen-zahlen"
+  config={{ things, text }}
+  levels={text.levels}
+  levelLabel={text.level}
+/>
+
+<script>
+  import { deck, readConfig, runQuiz, shuffle, type QuizStrings } from '../../games/quiz';
+
+  interface Thing {
+    emoji: string;
+    one: string;
+    many: string;
+  }
+  interface Config {
+    things: Thing[];
+    text: Record<'ask' | 'right' | 'rightOne' | 'wrong', string>;
+    strings: QuizStrings;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-quiz="mengen-zahlen"]');
+  if (root) {
+    const { things, text, strings } = readConfig<Config>(root);
+    const nextThing = deck(things);
+    let last = 0;
+
+    runQuiz(root, {
+      rounds: 8,
+      strings,
+      makeRound(_, level) {
+        const max = Number(level || 5);
+        let n = 1 + Math.floor(Math.random() * max);
+        if (n === last) n = (n % max) + 1; // nicht zweimal dieselbe Zahl hintereinander
+        last = n;
+        const t = nextThing();
+
+        // Ablenker nah an der richtigen Zahl, damit Zählen sich lohnt
+        const near = [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= max);
+        const numbers = shuffle([n, ...shuffle(near).slice(0, 2)]);
+        const fill = (s: string) =>
+          s.replaceAll('{n}', String(n)).replaceAll('{one}', t.one).replaceAll('{many}', t.many);
+
+        const rows: string[] = [];
+        for (let r = 0; r < n; r += 5) {
+          const count = Math.min(5, n - r);
+          rows.push(
+            `<div class="mz-row">${Array.from(
+              { length: count },
+              () => `<button type="button" class="mz-thing" aria-label="${t.one}">${t.emoji}</button>`,
+            ).join('')}</div>`,
+          );
+        }
+
+        return {
+          stage: `<div class="mz-field">${rows.join('')}</div>`,
+          ask: fill(text.ask),
+          right: fill(n === 1 ? text.rightOne : text.right),
+          wrong: text.wrong,
+          options: numbers.map((k) => ({
+            html: `<span class="qz-letter">${k}</span>`,
+            label: String(k),
+            correct: k === n,
+          })),
+          mount(stage, api) {
+            let counted = 0;
+            stage.querySelectorAll<HTMLButtonElement>('.mz-thing').forEach((b) =>
+              b.addEventListener('click', () => {
+                if (b.dataset.n) return;
+                counted++;
+                b.dataset.n = String(counted);
+                b.classList.add('is-counted');
+                api.say(String(counted), { rate: 1 });
+              }),
+            );
+          },
+        };
+      },
+    });
+  }
+</script>

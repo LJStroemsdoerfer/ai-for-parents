@@ -1,0 +1,134 @@
+---
+/**
+ * Schwimmt oder sinkt? Erst raten, dann ins Wasser werfen und sehen.
+ * Jede Auflösung kommt mit einer kindgerechten Erklärung („schwer für seine Größe“).
+ */
+import type { Lang } from '../../i18n/ui';
+import QuizShell from './QuizShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// [Emoji, Name, schwimmt?, Ergebnis-Satz, Erklärung]
+const objects = {
+  de: [
+    ['🍎', 'der Apfel', true, 'Der Apfel schwimmt.', 'Im Apfel ist ganz viel Luft versteckt.'],
+    ['🪨', 'der Stein', false, 'Der Stein sinkt.', 'Er ist sehr schwer für seine Größe.'],
+    ['🪵', 'das Holz', true, 'Das Holz schwimmt.', 'Holz ist leichter als gleich viel Wasser.'],
+    ['🔑', 'der Schlüssel', false, 'Der Schlüssel sinkt.', 'Er ist aus Metall, und Metall ist schwerer als Wasser.'],
+    ['🪙', 'die Münze', false, 'Die Münze sinkt.', 'Sie ist klein, aber aus schwerem Metall.'],
+    ['🦆', 'die Gummiente', true, 'Die Gummiente schwimmt.', 'Sie ist innen hohl und voller Luft.'],
+    ['⚽', 'der Ball', true, 'Der Ball schwimmt.', 'Er ist mit Luft gefüllt.'],
+    ['🥄', 'der Löffel', false, 'Der Löffel sinkt.', 'Er ist aus Metall.'],
+    ['🍃', 'das Blatt', true, 'Das Blatt schwimmt.', 'Es ist ganz dünn und leicht.'],
+    ['🕯️', 'die Kerze', true, 'Die Kerze schwimmt.', 'Wachs ist ein kleines bisschen leichter als Wasser.'],
+    ['🥚', 'das Ei', false, 'Das Ei sinkt.', 'Ein frisches Ei ist schwerer als Wasser. In ganz salzigem Wasser schwimmt es aber!'],
+    ['🍊', 'die Orange', true, 'Die Orange schwimmt.', 'Ihre Schale ist voller winziger Luftbläschen. Ohne Schale geht sie unter!'],
+    ['⛵', 'das Schiff', true, 'Das Schiff schwimmt.', 'Es ist innen hohl und schiebt viel Wasser zur Seite. Deshalb schwimmen sogar Schiffe aus Eisen.'],
+    ['🍌', 'die Banane', true, 'Die Banane schwimmt.', 'Sie ist etwas leichter als gleich viel Wasser.'],
+    ['🧊', 'der Eiswürfel', true, 'Der Eiswürfel schwimmt.', 'Gefrorenes Wasser ist leichter als flüssiges Wasser.'],
+    ['🔩', 'die Schraube', false, 'Die Schraube sinkt.', 'Sie ist aus Metall.'],
+    ['🪶', 'die Feder', true, 'Die Feder schwimmt.', 'Sie ist sehr leicht und voller Luft.'],
+    ['🥔', 'die Kartoffel', false, 'Die Kartoffel sinkt.', 'Sie ist ein kleines bisschen schwerer als Wasser.'],
+  ],
+  en: [
+    ['🍎', 'the apple', true, 'The apple floats.', 'There is lots of air hidden inside an apple.'],
+    ['🪨', 'the stone', false, 'The stone sinks.', 'It is very heavy for its size.'],
+    ['🪵', 'the wood', true, 'The wood floats.', 'Wood is lighter than the same amount of water.'],
+    ['🔑', 'the key', false, 'The key sinks.', 'It is made of metal, and metal is heavier than water.'],
+    ['🪙', 'the coin', false, 'The coin sinks.', 'It is small, but made of heavy metal.'],
+    ['🦆', 'the rubber duck', true, 'The rubber duck floats.', 'It is hollow and full of air.'],
+    ['⚽', 'the ball', true, 'The ball floats.', 'It is filled with air.'],
+    ['🥄', 'the spoon', false, 'The spoon sinks.', 'It is made of metal.'],
+    ['🍃', 'the leaf', true, 'The leaf floats.', 'It is very thin and light.'],
+    ['🕯️', 'the candle', true, 'The candle floats.', 'Wax is a tiny bit lighter than water.'],
+    ['🥚', 'the egg', false, 'The egg sinks.', 'A fresh egg is heavier than water. But in very salty water it floats!'],
+    ['🍊', 'the orange', true, 'The orange floats.', 'Its peel is full of tiny air bubbles. Without the peel it sinks!'],
+    ['⛵', 'the boat', true, 'The boat floats.', 'It is hollow and pushes lots of water aside. That is why even iron ships float.'],
+    ['🍌', 'the banana', true, 'The banana floats.', 'It is a bit lighter than the same amount of water.'],
+    ['🧊', 'the ice cube', true, 'The ice cube floats.', 'Frozen water is lighter than liquid water.'],
+    ['🔩', 'the screw', false, 'The screw sinks.', 'It is made of metal.'],
+    ['🪶', 'the feather', true, 'The feather floats.', 'It is very light and full of air.'],
+    ['🥔', 'the potato', false, 'The potato sinks.', 'It is a tiny bit heavier than water.'],
+  ],
+}[lang].map(([emoji, name, floats, result, why]) => ({ emoji, name, floats, result, why }));
+
+const text = {
+  de: {
+    ask: 'Was meinst du: Schwimmt {name}, oder sinkt {pronoun}?',
+    floats: 'schwimmt',
+    sinks: 'sinkt',
+    right: 'Gut geraten!',
+    surprise: 'Überraschung!',
+    collection: 'Richtig geraten:',
+  },
+  en: {
+    ask: 'What do you think: does {name} float or sink?',
+    floats: 'floats',
+    sinks: 'sinks',
+    right: 'Good guess!',
+    surprise: 'Surprise!',
+    collection: 'Guessed right:',
+  },
+}[lang];
+---
+
+<QuizShell lang={lang} name="schwimmt-oder-sinkt" config={{ objects, text }} collectionLabel={text.collection} />
+
+<script>
+  import { deck, readConfig, runQuiz, type QuizStrings } from '../../games/quiz';
+
+  interface Obj {
+    emoji: string;
+    name: string;
+    floats: boolean;
+    result: string;
+    why: string;
+  }
+  interface Config {
+    objects: Obj[];
+    text: Record<'ask' | 'floats' | 'sinks' | 'right' | 'surprise', string>;
+    strings: QuizStrings;
+  }
+
+  const pronouns: Record<string, string> = { der: 'er', die: 'sie', das: 'es' };
+  const root = document.querySelector<HTMLElement>('[data-quiz="schwimmt-oder-sinkt"]');
+  if (root) {
+    const { objects, text, strings } = readConfig<Config>(root);
+    const next = deck(objects);
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    runQuiz(root, {
+      rounds: 8,
+      strings,
+      makeRound() {
+        const o = next();
+        const article = o.name.split(' ')[0];
+        const pronoun = pronouns[article] ?? 'es';
+        const reveal = `${o.result} ${o.why}`;
+        return {
+          stage: `<div class="ss-tank" data-tank>
+              <span class="ss-obj" data-obj>${o.emoji}</span>
+              <span class="ss-water" aria-hidden="true"></span>
+            </div>`,
+          ask: text.ask.replace('{name}', o.name).replace('{pronoun}', pronoun),
+          right: `${text.right} ${reveal}`,
+          wrong: `${text.surprise} ${reveal}`,
+          retry: false,
+          waitForNext: true,
+          reward: o.emoji,
+          options: [
+            { html: `<span class="qz-emoji">🛟</span><span class="qz-small">${text.floats}</span>`, label: text.floats, correct: o.floats },
+            { html: `<span class="qz-emoji">⚓</span><span class="qz-small">${text.sinks}</span>`, label: text.sinks, correct: !o.floats },
+          ],
+          async afterAnswer(stage) {
+            stage.querySelector('[data-tank]')?.classList.add(o.floats ? 'is-float' : 'is-sink');
+            await wait(1400);
+          },
+        };
+      },
+    });
+  }
+</script>
