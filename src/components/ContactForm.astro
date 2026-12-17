@@ -1,0 +1,133 @@
+---
+/**
+ * Kontaktformular. Versand über Formspree, die Nachricht landet als E-Mail im Postfach.
+ * Es wird kein fremdes Skript geladen: Das Formular schickt die Daten per fetch() direkt an Formspree.
+ * Ohne JavaScript funktioniert es als normales Formular (Formspree zeigt dann seine eigene Bestätigungsseite).
+ */
+import type { Lang } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
+import { contactEmail, formspreeId } from '../data/contact';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const l = {
+  de: {
+    name: 'Name',
+    email: 'E-Mail-Adresse',
+    message: 'Nachricht',
+    privacyBefore: 'Deine Angaben werden über den Dienst Formspree an mich weitergeleitet und nur genutzt, um deine Nachricht zu beantworten. Mehr dazu in der ',
+    privacyLink: 'Datenschutzerklärung',
+    privacyAfter: '.',
+    send: 'Nachricht senden',
+    sending: 'Wird gesendet …',
+    success: 'Danke! Deine Nachricht ist angekommen. Ich melde mich so bald wie möglich.',
+    error: 'Das hat leider nicht geklappt. Versuch es bitte noch einmal oder schreib mir direkt an ',
+    fallback: 'Das Kontaktformular ist gleich da. Bis dahin erreichst du mich per E-Mail an ',
+    subject: 'Neue Nachricht über AI for Parents',
+  },
+  en: {
+    name: 'Name',
+    email: 'Email address',
+    message: 'Message',
+    privacyBefore: 'Your details are forwarded to me via the Formspree service and only used to reply to your message. More in the ',
+    privacyLink: 'privacy policy',
+    privacyAfter: '.',
+    send: 'Send message',
+    sending: 'Sending …',
+    success: 'Thank you! Your message has arrived. I will get back to you as soon as I can.',
+    error: 'Sorry, that did not work. Please try again or email me directly at ',
+    fallback: 'The contact form is coming soon. Until then, you can reach me by email at ',
+    subject: 'New message via AI for Parents',
+  },
+}[lang];
+
+const action = formspreeId ? `https://formspree.io/f/${formspreeId}` : '';
+---
+
+{
+  action ? (
+    <form class="contact-form" method="POST" action={action} data-contact-form>
+      <input type="hidden" name="_subject" value={l.subject} />
+      <input type="hidden" name="_language" value={lang} />
+      <div class="contact-honeypot" aria-hidden="true">
+        <label>
+          Bitte leer lassen
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span>{l.name}</span>
+          <input type="text" name="name" autocomplete="name" required maxlength="120" />
+        </label>
+        <label class="field">
+          <span>{l.email}</span>
+          <input type="email" name="email" autocomplete="email" required maxlength="200" />
+        </label>
+      </div>
+      <label class="field">
+        <span>{l.message}</span>
+        <textarea name="message" rows="7" required maxlength="5000" />
+      </label>
+
+      <p class="contact-note">
+        {l.privacyBefore}
+        <a href={localizePath(lang, 'privacy')}>{l.privacyLink}</a>
+        {l.privacyAfter}
+      </p>
+
+      <div class="contact-actions">
+        <button class="btn" type="submit" data-label={l.send} data-sending={l.sending}>
+          {l.send}
+        </button>
+        <p class="contact-status" role="status" aria-live="polite" hidden data-success={l.success} />
+        <p class="contact-status contact-status-error" role="alert" hidden>
+          {l.error}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+      </div>
+    </form>
+  ) : (
+    <p class="contact-fallback">
+      {l.fallback}
+      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+    </p>
+  )
+}
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-form]')) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const ok = form.querySelector<HTMLElement>('.contact-status:not(.contact-status-error)')!;
+    const fail = form.querySelector<HTMLElement>('.contact-status-error')!;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      ok.hidden = true;
+      fail.hidden = true;
+      button.disabled = true;
+      button.textContent = button.dataset.sending ?? '';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        ok.textContent = ok.dataset.success ?? '';
+        ok.hidden = false;
+      } catch {
+        fail.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = button.dataset.label ?? '';
+      }
+    });
+  }
+</script>

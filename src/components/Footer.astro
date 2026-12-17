@@ -14,6 +14,7 @@ const year = new Date().getFullYear();
   <div class="container footer-inner">
     <p>© {year} AI for Parents · {t('footer.made')}</p>
     <ul>
+      <li><a href={localizePath(lang, 'contact')}>{t('footer.contact')}</a></li>
       <li><a href={localizePath(lang, 'support')}>{t('footer.support')}</a></li>
       <li><a href={localizePath(lang, 'imprint')}>{t('footer.imprint')}</a></li>
       <li><a href={localizePath(lang, 'privacy')}>{t('footer.privacy')}</a></li>
