@@ -1,0 +1,431 @@
+---
+/** Keynotes: Vortragsthemen, gegliedert nach Zielgruppe (Reiter mit Deep-Links, z. B. /keynotes/#eltern). */
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, otherLang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+type Talk = { title: string; text: string; takeaways: string[]; format: string; duration: string };
+type Audience = { id: string; icon: string; label: string; intro: string; talks: Talk[] };
+
+const c: {
+  title: string;
+  intro: string;
+  tabsLabel: string;
+  takeawaysLabel: string;
+  formatLabel: string;
+  durationLabel: string;
+  audiences: Audience[];
+  howTitle: string;
+  how: [string, string, string][];
+  ctaTitle: string;
+  cta: string;
+  ctaBtn: string;
+  aboutBtn: string;
+} = {
+  de: {
+    title: 'Keynotes und Vorträge',
+    intro:
+      'Ich spreche über eine Frage, die Familien, Schulen und Unternehmen gleichermaßen betrifft: Wie bereiten wir Menschen aufs Zeitalter mit KI vor? Wähle deine Zielgruppe und sieh dir die passenden Themen an.',
+    tabsLabel: 'Zielgruppe wählen',
+    takeawaysLabel: 'Das nehmt ihr mit',
+    formatLabel: 'Format',
+    durationLabel: 'Dauer',
+    audiences: [
+      {
+        id: 'schueler',
+        icon: '🎒',
+        label: 'Schülerinnen & Schüler',
+        intro: 'Für Projekttage, Unterrichtsbesuche und Berufsorientierung. Interaktiv, mit Live-Demos und viel Raum für Fragen.',
+        talks: [
+          {
+            title: 'Wie denkt eine KI? Ein Blick unter die Haube',
+            text: 'Wir bringen gemeinsam live einer KI etwas bei und schauen zu, wie sie lernt, wo sie danebenliegt und warum. KI ohne Magie und ohne Angst.',
+            takeaways: ['Wie Maschinen aus Beispielen lernen', 'Warum KI sich irrt und erfindet', 'Eigenes Mini-Experiment'],
+            format: 'Interaktiver Vortrag, Klasse 5 bis 10',
+            duration: '45 bis 90 Min.',
+          },
+          {
+            title: 'Gut fragen, kritisch prüfen: KI als Lernpartner',
+            text: 'Wie man KI so nutzt, dass man selbst schlauer wird, statt sich die Hausaufgaben abnehmen zu lassen. Mit vielen Beispielen zum Ausprobieren.',
+            takeaways: ['Klare Prompts formulieren', 'Antworten checken und Quellen prüfen', 'Fair und ehrlich mit KI arbeiten'],
+            format: 'Workshop, Klasse 7 bis 13',
+            duration: '90 Min.',
+          },
+          {
+            title: 'Deine Zukunft mit KI: Welche Fähigkeiten zählen?',
+            text: 'Was KI in Berufen schon heute verändert und welche Fähigkeiten in Zukunft den Unterschied machen. Ein ehrlicher Blick aus der Praxis.',
+            takeaways: ['Wie sich Arbeit gerade verändert', 'Fähigkeiten, die KI nicht ersetzt', 'Erste Schritte für die eigene Orientierung'],
+            format: 'Vortrag mit Diskussion, Oberstufe',
+            duration: '60 Min.',
+          },
+        ],
+      },
+      {
+        id: 'eltern',
+        icon: '👨‍👩‍👧',
+        label: 'Eltern',
+        intro: 'Für Elternabende, Fördervereine, Kitas und Familienbildung. Praktisch, ohne Fachjargon und mit konkreten Ideen für zu Hause.',
+        talks: [
+          {
+            title: 'Kinder fit fürs Zeitalter mit KI: Was Eltern jetzt tun können',
+            text: 'Warum der Umgang mit KI zur Schlüsselfähigkeit wird, was Kinder in welchem Alter lernen sollten und wie wir sie dabei begleiten, ohne Panik und ohne blinden Jubel.',
+            takeaways: ['Was KI ist und was nicht', 'Vier Fähigkeiten, die Kinder brauchen', 'Konkrete Ideen für den Familienalltag'],
+            format: 'Vortrag für Elternabende',
+            duration: '60 bis 90 Min.',
+          },
+          {
+            title: 'KI-Tools für Kinder: Was passt in welchem Alter?',
+            text: 'Ein Überblick über Tools, die Kinder heute schon nutzen, mit Altersangaben, Chancen und Risiken. Dazu eine einfache Guideline, mit der Eltern selbst gute Entscheidungen treffen.',
+            takeaways: ['Tool-Überblick nach Alter', 'Datenschutz und Sicherheit', 'Regeln, die wirklich funktionieren'],
+            format: 'Vortrag mit Fragerunde',
+            duration: '60 Min.',
+          },
+          {
+            title: 'Gemeinsam statt allein: KI-Projekte am Küchentisch',
+            text: 'Eltern und Kinder bauen zusammen ein kleines KI-Projekt. So erleben beide, wie KI funktioniert, und haben danach eine Idee, wie es zu Hause weitergeht.',
+            takeaways: ['Ein fertiges Projekt zum Mitnehmen', 'Gespräche über KI anstoßen', 'Bauanleitungen für zu Hause'],
+            format: 'Workshop für Eltern mit Kindern',
+            duration: '90 bis 120 Min.',
+          },
+        ],
+      },
+      {
+        id: 'lehrkraefte',
+        icon: '🍎',
+        label: 'Lehrkräfte',
+        intro: 'Für pädagogische Tage, Fortbildungen und Fachkonferenzen. Mit Praxisbeispielen und Ideen, die sich direkt im Unterricht umsetzen lassen.',
+        talks: [
+          {
+            title: 'KI im Unterricht: verstehen, einordnen, ausprobieren',
+            text: 'Wie Sprachmodelle funktionieren, was sie können und wo ihre Grenzen liegen. Dazu Ideen, wie KI-Kompetenz in verschiedenen Fächern ihren Platz findet.',
+            takeaways: ['Technisches Grundverständnis', 'Unterrichtsideen für mehrere Fächer', 'Chancen und Risiken realistisch einschätzen'],
+            format: 'Fortbildung oder pädagogischer Tag',
+            duration: '90 Min. bis halbtags',
+          },
+          {
+            title: 'Lernen und Prüfen, wenn KI mitschreibt',
+            text: 'Wenn KI Aufsätze schreiben kann, ändern sich Aufgaben und Prüfungen. Wir schauen auf Formate, die Denken sichtbar machen, statt KI nur zu verbieten.',
+            takeaways: ['KI-feste Aufgabenformate', 'Transparente Regeln für die Klasse', 'KI als Feedback-Werkzeug nutzen'],
+            format: 'Vortrag mit Workshop-Teil',
+            duration: '90 Min.',
+          },
+        ],
+      },
+      {
+        id: 'unternehmen',
+        icon: '🏢',
+        label: 'Unternehmen',
+        intro: 'Für Konferenzen, Führungskreise, Team-Events und Mitarbeitenden-Programme. Aus der Praxis von jemandem, der KI jeden Tag in Unternehmen bringt.',
+        talks: [
+          {
+            title: 'Effizienz mit KI: vom Hype zur echten Wirkung',
+            text: 'Warum der Unterschied selten am Tool liegt und fast immer an der Fähigkeit, mit KI zu arbeiten. Mit Beispielen, wie Aufgaben von Tagen auf Stunden schrumpfen, und was es dafür braucht.',
+            takeaways: ['Wo KI heute wirklich hilft', 'Was erfolgreiche Teams anders machen', 'Erste Schritte für die eigene Organisation'],
+            format: 'Keynote',
+            duration: '30 bis 45 Min.',
+          },
+          {
+            title: 'KI-Kompetenz im Team aufbauen',
+            text: 'Wie Teams lernen, KI sinnvoll und verantwortungsvoll in ihre Arbeit zu holen: gut fragen, Ergebnisse kritisch prüfen und Abläufe neu denken.',
+            takeaways: ['Gute Prompts für den Arbeitsalltag', 'Qualität und Risiken im Blick', 'Konkrete Anwendungsfälle aus dem Team'],
+            format: 'Workshop',
+            duration: 'halbtags',
+          },
+          {
+            title: 'Eltern im Unternehmen: Kinder gut durchs KI-Zeitalter begleiten',
+            text: 'Ein Angebot für Mitarbeitende, die Eltern sind. Was Kinder über KI lernen sollten und wie Familien das zu Hause angehen. Ein Baustein für familienfreundliche Arbeitgeber.',
+            takeaways: ['Orientierung für Eltern', 'Ideen für den Familienalltag', 'Raum für Fragen und Austausch'],
+            format: 'Lunch & Learn, vor Ort oder online',
+            duration: '45 bis 60 Min.',
+          },
+        ],
+      },
+    ],
+    howTitle: 'So läuft eine Anfrage',
+    how: [
+      ['✉️', 'Anfragen', 'Schreib mir, wer ihr seid, welches Thema euch interessiert und welcher Termin passt.'],
+      ['🧩', 'Zuschneiden', 'Wir stimmen Inhalt, Länge und Format auf eure Gruppe ab. Themen lassen sich auch kombinieren.'],
+      ['🎤', 'Loslegen', 'Vor Ort oder online, als Vortrag, Keynote oder Workshop mit Praxisteil.'],
+    ],
+    ctaTitle: 'Interesse an einem Vortrag?',
+    cta: 'Ich freue mich über eure Anfrage. Schreib mir gern, die Kontaktdaten stehen im Impressum.',
+    ctaBtn: 'Vortrag anfragen',
+    aboutBtn: 'Mehr über mich',
+  },
+  en: {
+    title: 'Keynotes and talks',
+    intro:
+      'I speak about a question that matters to families, schools and companies alike: How do we prepare people for the age of AI? Choose your audience to see the matching topics.',
+    tabsLabel: 'Choose your audience',
+    takeawaysLabel: 'What you take away',
+    formatLabel: 'Format',
+    durationLabel: 'Duration',
+    audiences: [
+      {
+        id: 'students',
+        icon: '🎒',
+        label: 'Students',
+        intro: 'For project days, class visits and career orientation. Interactive, with live demos and plenty of room for questions.',
+        talks: [
+          {
+            title: 'How does an AI think? A look under the hood',
+            text: 'Together we teach an AI something live and watch how it learns, where it gets things wrong and why. AI without magic and without fear.',
+            takeaways: ['How machines learn from examples', 'Why AI makes mistakes and makes things up', 'A small experiment of your own'],
+            format: 'Interactive talk, ages 10 to 16',
+            duration: '45 to 90 min',
+          },
+          {
+            title: 'Ask well, check critically: AI as a learning partner',
+            text: 'How to use AI so that you get smarter yourself instead of letting it do your homework. With lots of examples to try.',
+            takeaways: ['Write clear prompts', 'Check answers and sources', 'Work with AI fairly and honestly'],
+            format: 'Workshop, ages 12 to 18',
+            duration: '90 min',
+          },
+          {
+            title: 'Your future with AI: which skills matter?',
+            text: 'What AI is already changing in jobs today and which skills will make the difference. An honest look from practice.',
+            takeaways: ['How work is changing right now', 'Skills AI does not replace', 'First steps for your own orientation'],
+            format: 'Talk with discussion, upper secondary',
+            duration: '60 min',
+          },
+        ],
+      },
+      {
+        id: 'parents',
+        icon: '👨‍👩‍👧',
+        label: 'Parents',
+        intro: 'For parent evenings, school associations, daycare centres and family education. Practical, jargon-free and full of concrete ideas for home.',
+        talks: [
+          {
+            title: 'Preparing kids for the age of AI: what parents can do now',
+            text: 'Why working with AI is becoming a key skill, what kids should learn at which age and how we can guide them, without panic and without blind enthusiasm.',
+            takeaways: ['What AI is and what it isn’t', 'Four skills kids need', 'Concrete ideas for family life'],
+            format: 'Talk for parent evenings',
+            duration: '60 to 90 min',
+          },
+          {
+            title: 'AI tools for kids: what fits which age?',
+            text: 'An overview of tools kids already use today, with age guidance, opportunities and risks. Plus a simple guideline that helps parents make good choices on their own.',
+            takeaways: ['Tool overview by age', 'Privacy and safety', 'Rules that actually work'],
+            format: 'Talk with Q&A',
+            duration: '60 min',
+          },
+          {
+            title: 'Together, not alone: AI projects at the kitchen table',
+            text: 'Parents and kids build a small AI project together. Both experience how AI works and leave with an idea of how to continue at home.',
+            takeaways: ['A finished project to take home', 'Start conversations about AI', 'Guides for building at home'],
+            format: 'Workshop for parents with kids',
+            duration: '90 to 120 min',
+          },
+        ],
+      },
+      {
+        id: 'teachers',
+        icon: '🍎',
+        label: 'Teachers',
+        intro: 'For in-service days, training sessions and staff conferences. With practical examples and ideas you can use in class right away.',
+        talks: [
+          {
+            title: 'AI in the classroom: understand, assess, try it out',
+            text: 'How language models work, what they can do and where their limits are. Plus ideas for how AI literacy can find its place in different subjects.',
+            takeaways: ['A basic technical understanding', 'Lesson ideas for several subjects', 'A realistic view of opportunities and risks'],
+            format: 'Training or in-service day',
+            duration: '90 min to half a day',
+          },
+          {
+            title: 'Learning and assessment when AI writes along',
+            text: 'When AI can write essays, assignments and exams change. We look at formats that make thinking visible instead of simply banning AI.',
+            takeaways: ['AI-resilient assignment formats', 'Transparent rules for the class', 'Using AI as a feedback tool'],
+            format: 'Talk with workshop part',
+            duration: '90 min',
+          },
+        ],
+      },
+      {
+        id: 'companies',
+        icon: '🏢',
+        label: 'Companies',
+        intro: 'For conferences, leadership circles, team events and employee programmes. From someone who brings AI into companies every day.',
+        talks: [
+          {
+            title: 'Effective with AI: from hype to real impact',
+            text: 'Why the difference is rarely the tool and almost always the skill to work with AI. With examples of tasks shrinking from days to hours, and what it takes to get there.',
+            takeaways: ['Where AI really helps today', 'What successful teams do differently', 'First steps for your organisation'],
+            format: 'Keynote',
+            duration: '30 to 45 min',
+          },
+          {
+            title: 'Building AI skills in your team',
+            text: 'How teams learn to bring AI into their work sensibly and responsibly: ask well, check results critically and rethink workflows.',
+            takeaways: ['Good prompts for everyday work', 'Keeping quality and risks in view', 'Concrete use cases from your team'],
+            format: 'Workshop',
+            duration: 'half a day',
+          },
+          {
+            title: 'Working parents: guiding kids through the age of AI',
+            text: 'An offer for employees who are parents. What kids should learn about AI and how families can approach it at home. A building block for family-friendly employers.',
+            takeaways: ['Orientation for parents', 'Ideas for family life', 'Room for questions and exchange'],
+            format: 'Lunch & learn, on site or online',
+            duration: '45 to 60 min',
+          },
+        ],
+      },
+    ],
+    howTitle: 'How a booking works',
+    how: [
+      ['✉️', 'Ask', 'Tell me who you are, which topic interests you and which date works.'],
+      ['🧩', 'Tailor', 'We adapt content, length and format to your group. Topics can also be combined.'],
+      ['🎤', 'Go', 'On site or online, as a talk, keynote or workshop with a hands-on part.'],
+    ],
+    ctaTitle: 'Interested in a talk?',
+    cta: 'I look forward to hearing from you. Get in touch, the contact details are in the imprint.',
+    ctaBtn: 'Request a talk',
+    aboutBtn: 'More about me',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={c.title} description={c.intro} alternate={localizePath(otherLang(lang), 'keynotes')}>
+  <section class="page-intro container">
+    <h1>{c.title}</h1>
+    <p class="lead">{c.intro}</p>
+  </section>
+
+  <section class="container section keynotes" data-keynotes>
+    <div class="audience-tabs" role="tablist" aria-label={c.tabsLabel}>
+      {
+        c.audiences.map((a, i) => (
+          <a
+            class="audience-tab"
+            href={`#${a.id}`}
+            id={`tab-${a.id}`}
+            role="tab"
+            aria-controls={a.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-tab={a.id}
+          >
+            <span aria-hidden="true">{a.icon}</span>
+            {a.label}
+          </a>
+        ))
+      }
+    </div>
+
+    {
+      c.audiences.map((a) => (
+        <div class="audience-panel" id={a.id} role="tabpanel" aria-labelledby={`tab-${a.id}`} data-panel={a.id}>
+          <h2 class="audience-title">
+            <span aria-hidden="true">{a.icon}</span> {a.label}
+          </h2>
+          <p class="audience-intro">{a.intro}</p>
+          <div class="talks">
+            {a.talks.map((talk) => (
+              <article class="card card-static talk">
+                <h3>{talk.title}</h3>
+                <p>{talk.text}</p>
+                <p class="talk-label">{c.takeawaysLabel}</p>
+                <ul class="talk-takeaways">
+                  {talk.takeaways.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <dl class="talk-meta">
+                  <div>
+                    <dt>{c.formatLabel}</dt>
+                    <dd>{talk.format}</dd>
+                  </div>
+                  <div>
+                    <dt>{c.durationLabel}</dt>
+                    <dd>{talk.duration}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="container section">
+    <h2>{c.howTitle}</h2>
+    <div class="grid grid-fit">
+      {
+        c.how.map(([icon, title, text]) => (
+          <div class="card card-static">
+            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section closing">
+    <h2>{c.ctaTitle}</h2>
+    <p>{c.cta}</p>
+    <div class="btn-row">
+      <a class="btn" href={localizePath(lang, 'imprint')}>{c.ctaBtn}</a>
+      <a class="btn btn-ghost" href={localizePath(lang, 'about')}>{c.aboutBtn}</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Ohne JavaScript sind alle Zielgruppen untereinander sichtbar. Mit JavaScript werden sie zu Reitern,
+  // und der Anker in der URL (z. B. #eltern) wählt den passenden Reiter, praktisch für Links in Anfragen.
+  const root = document.querySelector<HTMLElement>('[data-keynotes]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    root.classList.add('is-tabbed');
+
+    const select = (id: string, focus = false) => {
+      const target = tabs.find((t) => t.dataset.tab === id) ?? tabs[0];
+      tabs.forEach((t) => {
+        const active = t === target;
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+        if (active && focus) t.focus();
+      });
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== target.dataset.tab));
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', (e) => {
+        e.preventDefault();
+        select(tab.dataset.tab!);
+        history.replaceState(null, '', `#${tab.dataset.tab}`);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next.dataset.tab!, true);
+        history.replaceState(null, '', `#${next.dataset.tab}`);
+      });
+    });
+
+    // Bei einem Deep-Link die Reiterleiste (nicht nur das Panel) unter den Sticky-Header scrollen.
+    const showTabs = () => {
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const top = root.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 0) - 16;
+      window.scrollTo({ top });
+    };
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      select(id);
+      if (tabs.some((t) => t.dataset.tab === id)) requestAnimationFrame(showTabs);
+    };
+
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+</script>
