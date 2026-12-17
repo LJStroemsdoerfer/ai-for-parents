@@ -1090,6 +1090,7 @@ h1 {
     justify-content: center;
     padding-inline: 0.6rem;
   }
+}
 
 /* ---------- Kontaktformular ---------- */
 .contact-form {
@@ -1124,6 +1125,14 @@ h1 {
   width: 100%;
   box-sizing: border-box;
 }
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #9a8f82;
+}
+.field input:hover,
+.field textarea:hover {
+  border-color: #e4cfb5;
+}
 .field textarea {
   resize: vertical;
   min-height: 9rem;
@@ -1133,6 +1142,7 @@ h1 {
   outline: none;
   border-color: var(--accent);
   background: var(--surface);
+  box-shadow: 0 0 0 4px rgb(255 122 89 / 0.18);
 }
 .contact-honeypot {
   position: absolute;
