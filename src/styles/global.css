@@ -957,6 +957,14 @@ h1 {
   border-radius: 50%;
   box-shadow: var(--shadow), 0 0 0 8px var(--sun);
 }
+.avatar-photo {
+  height: auto;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.teach-cta {
+  margin-top: 1.5rem;
+}
 .story {
   margin-bottom: 1.5rem;
 }
