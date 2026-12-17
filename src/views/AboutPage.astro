@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../i18n/ui';
 import { localizePath, otherLang, withBase } from '../i18n/utils';
+import { LINKEDIN_URL } from '../data/social';
 
 interface Props {
   lang: Lang;
@@ -62,6 +63,8 @@ const c = {
     ],
     contactTitle: 'Lass uns austauschen',
     contact: 'Fragen, Ideen oder eigene Erfahrungen mit KI in der Familie? Schreib mir gern, die Kontaktdaten stehen im Impressum. Die Seite ist kostenlos und werbefrei. Wenn sie dir hilft, freue ich mich über Unterstützung.',
+    linkedin: 'Neue Artikel, Bauanleitungen und Spiele teile ich auch auf LinkedIn. Folge AI for Parents dort, dann verpasst du nichts.',
+    linkedinBtn: 'Auf LinkedIn folgen',
     contactBtn: 'Kontakt',
     supportBtn: 'Unterstützen',
   },
@@ -117,6 +120,8 @@ const c = {
     ],
     contactTitle: "Let's talk",
     contact: 'Questions, ideas or your own experiences with AI in the family? Feel free to write to me, the contact details are in the imprint. The site is free and ad-free. If it helps you, I appreciate your support.',
+    linkedin: 'I also share new articles, projects and games on LinkedIn. Follow AI for Parents there so you don’t miss anything.',
+    linkedinBtn: 'Follow on LinkedIn',
     contactBtn: 'Contact',
     supportBtn: 'Support',
   },
@@ -215,8 +220,10 @@ const c = {
   <section class="container section closing">
     <h2>{c.contactTitle}</h2>
     <p>{c.contact}</p>
+    <p>{c.linkedin}</p>
     <div class="btn-row">
-      <a class="btn" href={localizePath(lang, 'imprint')}>{c.contactBtn}</a>
+      <a class="btn" href={LINKEDIN_URL} target="_blank" rel="noopener me">{c.linkedinBtn}</a>
+      <a class="btn btn-ghost" href={localizePath(lang, 'imprint')}>{c.contactBtn}</a>
       <a class="btn btn-ghost" href={localizePath(lang, 'support')}>{c.supportBtn}</a>
     </div>
   </section>
