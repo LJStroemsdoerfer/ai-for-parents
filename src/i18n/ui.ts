@@ -47,6 +47,7 @@ export const ui = {
     'games.fullscreen': 'Vollbild',
     'games.newTab': 'In neuem Tab öffnen',
     'games.languageNote': 'Dieses Spiel gibt es bisher nur auf Deutsch.',
+    'games.guide': 'So baut ihr dieses Spiel selbst: zur Bauanleitung',
 
     'meta.age': 'Alter',
     'meta.duration': 'Dauer',
@@ -89,6 +90,7 @@ export const ui = {
     'games.fullscreen': 'Fullscreen',
     'games.newTab': 'Open in new tab',
     'games.languageNote': 'This game is currently available in German only.',
+    'games.guide': 'Build this game yourself: read the guide',
 
     'meta.age': 'Age',
     'meta.duration': 'Duration',

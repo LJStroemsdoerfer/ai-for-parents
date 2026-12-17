@@ -638,6 +638,133 @@ h1 {
   margin: 0.5rem 0 0;
 }
 
+.game-guide {
+  margin-top: 1.2rem;
+  font-weight: 700;
+}
+
+/* Buchstaben nachspuren */
+.bn-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem auto 0;
+}
+.bn-word {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+.bn-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.bn-svg {
+  width: min(100%, 22rem);
+  height: auto;
+  background: var(--bg);
+  border-radius: calc(var(--radius) * 1.3);
+  border: 3px solid var(--line);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+.bn-svg path,
+.bn-svg circle {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bn-road {
+  stroke: #fff;
+  stroke-width: 18;
+}
+.bn-dots {
+  stroke: #c9bba8;
+  stroke-width: 2.6;
+  stroke-dasharray: 0 6;
+}
+.bn-dots.is-active {
+  stroke: var(--ink-soft);
+}
+.bn-done {
+  stroke: var(--teal);
+  stroke-width: 12;
+}
+.bn-ink {
+  stroke: var(--accent);
+  stroke-width: 12;
+}
+.bn-arrow {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.bn-start circle {
+  fill: #dcd2c4;
+  stroke: none;
+}
+.bn-start text {
+  fill: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+.bn-start.is-active circle {
+  fill: #22a06b;
+}
+.bn-start.is-hint {
+  animation: bn-pulse 0.7s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes bn-pulse {
+  40% {
+    transform: scale(1.6);
+  }
+}
+.bn-pen {
+  fill: var(--sun) !important;
+  stroke: var(--accent-ink) !important;
+  stroke-width: 2;
+  opacity: 0;
+}
+.bn-pen.is-visible {
+  opacity: 1;
+}
+.buchstaben-nachspuren.is-done .bn-svg {
+  border-color: var(--teal);
+}
+.bn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.bn-picker {
+  margin-top: 1rem;
+}
+.bn-picker summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+.bn-letter-chip {
+  min-width: 2.6rem;
+  font-size: 1.1rem;
+}
+.bn-collected {
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--teal);
+}
+
 @media (max-width: 760px) {
   .hero-inner {
     grid-template-columns: 1fr;
