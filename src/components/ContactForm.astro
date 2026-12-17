@@ -18,6 +18,9 @@ const l = {
     name: 'Name',
     email: 'E-Mail-Adresse',
     message: 'Nachricht',
+    phName: 'Vor- und Nachname',
+    phEmail: 'name@beispiel.de',
+    phMessage: 'Worum geht es? Fragen, Ideen, eine Vortragsanfrage …',
     privacyBefore: 'Deine Angaben werden über den Dienst Formspree an mich weitergeleitet und nur genutzt, um deine Nachricht zu beantworten. Mehr dazu in der ',
     privacyLink: 'Datenschutzerklärung',
     privacyAfter: '.',
@@ -32,6 +35,9 @@ const l = {
     name: 'Name',
     email: 'Email address',
     message: 'Message',
+    phName: 'First and last name',
+    phEmail: 'name@example.com',
+    phMessage: 'What is it about? Questions, ideas, a talk request …',
     privacyBefore: 'Your details are forwarded to me via the Formspree service and only used to reply to your message. More in the ',
     privacyLink: 'privacy policy',
     privacyAfter: '.',
@@ -62,16 +68,16 @@ const action = formspreeId ? `https://formspree.io/f/${formspreeId}` : '';
       <div class="field-row">
         <label class="field">
           <span>{l.name}</span>
-          <input type="text" name="name" autocomplete="name" required maxlength="120" />
+          <input type="text" name="name" autocomplete="name" placeholder={l.phName} required maxlength="120" />
         </label>
         <label class="field">
           <span>{l.email}</span>
-          <input type="email" name="email" autocomplete="email" required maxlength="200" />
+          <input type="email" name="email" autocomplete="email" placeholder={l.phEmail} required maxlength="200" />
         </label>
       </div>
       <label class="field">
         <span>{l.message}</span>
-        <textarea name="message" rows="7" required maxlength="5000" />
+        <textarea name="message" rows="7" placeholder={l.phMessage} required maxlength="5000" />
       </label>
 
       <p class="contact-note">
