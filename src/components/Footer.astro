@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../i18n/ui';
 import { localizePath, useTranslations } from '../i18n/utils';
+import { LINKEDIN_URL } from '../data/social';
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,9 @@ const year = new Date().getFullYear();
     <p>© {year} AI for Parents · {t('footer.made')}</p>
     <ul>
       <li><a href={localizePath(lang, 'contact')}>{t('footer.contact')}</a></li>
+      <li>
+        <a href={LINKEDIN_URL} target="_blank" rel="noopener me">{t('footer.linkedin')}</a>
+      </li>
       <li><a href={localizePath(lang, 'support')}>{t('footer.support')}</a></li>
       <li><a href={localizePath(lang, 'imprint')}>{t('footer.imprint')}</a></li>
       <li><a href={localizePath(lang, 'privacy')}>{t('footer.privacy')}</a></li>

@@ -15,6 +15,7 @@ export const sections = {
   blog: { de: 'blog', en: 'blog' },
   projects: { de: 'bauanleitungen', en: 'projects' },
   games: { de: 'games4kids', en: 'games4kids' },
+  keynotes: { de: 'keynotes', en: 'keynotes' },
   about: { de: 'ueber', en: 'about' },
   imprint: { de: 'impressum', en: 'imprint' },
   privacy: { de: 'datenschutz', en: 'privacy' },
@@ -32,6 +33,7 @@ export const ui = {
     'nav.blog': 'Gedanken',
     'nav.projects': 'Bauanleitungen',
     'nav.games': 'Games4Kids',
+    'nav.keynotes': 'Keynotes',
     'nav.about': 'Über mich',
     'nav.skip': 'Zum Inhalt springen',
     'lang.switch': 'Sprache',
@@ -48,6 +50,7 @@ export const ui = {
     'games.fullscreen': 'Vollbild',
     'games.newTab': 'In neuem Tab öffnen',
     'games.languageNote': 'Dieses Spiel gibt es bisher nur auf Deutsch.',
+    'games.guide': 'So baut ihr dieses Spiel selbst: zur Bauanleitung',
 
     'meta.age': 'Alter',
     'meta.duration': 'Dauer',
@@ -60,6 +63,7 @@ export const ui = {
     'post.back': 'Zurück zur Übersicht',
     'empty': 'Hier entsteht gerade etwas. Schau bald wieder vorbei!',
 
+    'footer.linkedin': 'LinkedIn',
     'footer.imprint': 'Impressum',
     'footer.privacy': 'Datenschutz',
     'footer.support': 'Unterstützen',
@@ -75,6 +79,7 @@ export const ui = {
     'nav.blog': 'Thoughts',
     'nav.projects': 'Projects',
     'nav.games': 'Games4Kids',
+    'nav.keynotes': 'Keynotes',
     'nav.about': 'About me',
     'nav.skip': 'Skip to content',
     'lang.switch': 'Language',
@@ -91,6 +96,7 @@ export const ui = {
     'games.fullscreen': 'Fullscreen',
     'games.newTab': 'Open in new tab',
     'games.languageNote': 'This game is currently available in German only.',
+    'games.guide': 'Build this game yourself: read the guide',
 
     'meta.age': 'Age',
     'meta.duration': 'Duration',
@@ -103,6 +109,7 @@ export const ui = {
     'post.back': 'Back to overview',
     'empty': 'Something is being built here. Check back soon!',
 
+    'footer.linkedin': 'LinkedIn',
     'footer.imprint': 'Imprint',
     'footer.privacy': 'Privacy',
     'footer.support': 'Support',

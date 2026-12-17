@@ -1,0 +1,294 @@
+---
+/**
+ * Buchstaben-Memory: Paare aus Buchstabe und Bild finden (B + Banane).
+ * Für Kinder, die noch nicht lesen können: Jede Karte wird vorgesprochen
+ * (Web Speech API, läuft lokal im Browser, keine Daten gehen raus).
+ */
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const strings = {
+  de: {
+    speechLang: 'de-DE',
+    pairs: 'Paare',
+    level: 'Wie viele Paare?',
+    sound: 'Ton',
+    on: 'an',
+    off: 'aus',
+    found: 'Gefunden:',
+    tries: 'Versuche:',
+    letter: 'Buchstabe',
+    card: 'Karte',
+    hidden: 'verdeckt',
+    as: 'wie',
+    win: 'Super! Du hast alle Paare gefunden!',
+    again: 'Nochmal spielen',
+    start: 'Finde den Buchstaben und das passende Bild!',
+    noSpeech: 'Dein Browser kann leider nicht vorlesen. Lies die Karten gemeinsam mit deinem Kind vor.',
+  },
+  en: {
+    speechLang: 'en-GB',
+    pairs: 'pairs',
+    level: 'How many pairs?',
+    sound: 'Sound',
+    on: 'on',
+    off: 'off',
+    found: 'Found:',
+    tries: 'Tries:',
+    letter: 'Letter',
+    card: 'Card',
+    hidden: 'face down',
+    as: 'as in',
+    win: 'Great! You found all the pairs!',
+    again: 'Play again',
+    start: 'Find the letter and the matching picture!',
+    noSpeech: 'Your browser cannot read aloud. Read the cards out together with your child.',
+  },
+}[lang];
+
+// Wörter, deren Anfangsbuchstabe auch klar als Anlaut zu hören ist.
+const words = {
+  de: [
+    ['A', 'Affe', '🐒'],
+    ['B', 'Banane', '🍌'],
+    ['D', 'Dino', '🦕'],
+    ['E', 'Elefant', '🐘'],
+    ['F', 'Fisch', '🐟'],
+    ['H', 'Hund', '🐶'],
+    ['I', 'Igel', '🦔'],
+    ['K', 'Katze', '🐱'],
+    ['L', 'Löwe', '🦁'],
+    ['M', 'Maus', '🐭'],
+    ['N', 'Nase', '👃'],
+    ['O', 'Ohr', '👂'],
+    ['P', 'Pinguin', '🐧'],
+    ['R', 'Rakete', '🚀'],
+    ['S', 'Sonne', '☀️'],
+    ['T', 'Tomate', '🍅'],
+    ['W', 'Wal', '🐳'],
+    ['Z', 'Zebra', '🦓'],
+  ],
+  en: [
+    ['A', 'Apple', '🍎'],
+    ['B', 'Bear', '🐻'],
+    ['C', 'Cat', '🐱'],
+    ['D', 'Dog', '🐶'],
+    ['E', 'Egg', '🥚'],
+    ['F', 'Fish', '🐟'],
+    ['G', 'Goat', '🐐'],
+    ['H', 'Hat', '🎩'],
+    ['K', 'Kite', '🪁'],
+    ['L', 'Lion', '🦁'],
+    ['M', 'Moon', '🌙'],
+    ['N', 'Nose', '👃'],
+    ['O', 'Octopus', '🐙'],
+    ['P', 'Pig', '🐷'],
+    ['R', 'Rocket', '🚀'],
+    ['S', 'Sun', '☀️'],
+    ['T', 'Tomato', '🍅'],
+    ['U', 'Umbrella', '☂️'],
+    ['W', 'Whale', '🐳'],
+    ['Z', 'Zebra', '🦓'],
+  ],
+}[lang].map(([letter, word, emoji]) => ({ letter, word, emoji }));
+
+const levels = [3, 4, 6, 8];
+---
+
+<div class="game buchstaben-memory" data-memory>
+  <div class="bm-controls">
+    <div class="bm-levels" role="group" aria-label={strings.level}>
+      {
+        levels.map((n) => (
+          <button type="button" class="bm-chip" data-pairs={n} aria-pressed={n === 4 ? 'true' : 'false'}>
+            {n} {strings.pairs}
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="bm-chip" data-sound aria-pressed="true">🔊 {strings.sound}</button>
+  </div>
+
+  <p class="game-prompt" data-prompt>{strings.start}</p>
+  <p class="bm-hint" data-nospeech hidden>{strings.noSpeech}</p>
+
+  <div class="bm-grid" data-grid></div>
+
+  <p class="game-progress" aria-live="polite">
+    <span data-found></span> · <span data-tries></span>
+  </p>
+
+  <div class="bm-win" data-win hidden>
+    <p class="bm-win-icons" data-win-icons aria-hidden="true"></p>
+    <p class="game-score">🎉 {strings.win}</p>
+    <button type="button" class="btn" data-restart>{strings.again}</button>
+  </div>
+</div>
+
+<script define:vars={{ strings, words }}>
+  const root = document.querySelector('[data-memory]');
+  const grid = root.querySelector('[data-grid]');
+  const foundEl = root.querySelector('[data-found]');
+  const triesEl = root.querySelector('[data-tries]');
+  const promptEl = root.querySelector('[data-prompt]');
+  const winEl = root.querySelector('[data-win]');
+  const winIcons = root.querySelector('[data-win-icons]');
+  const soundBtn = root.querySelector('[data-sound]');
+
+  const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  if (!synth) {
+    root.querySelector('[data-nospeech]').hidden = false;
+    soundBtn.hidden = true;
+  }
+
+  let pairs = 4;
+  let soundOn = true;
+  let open = [];
+  let found = [];
+  let tries = 0;
+  let locked = false;
+
+  function voice() {
+    const all = synth ? synth.getVoices() : [];
+    const base = strings.speechLang.slice(0, 2);
+    return all.find((v) => v.lang === strings.speechLang) || all.find((v) => v.lang.startsWith(base));
+  }
+
+  function say(text) {
+    if (!synth || !soundOn) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = strings.speechLang;
+    const v = voice();
+    if (v) u.voice = v;
+    u.rate = 0.85;
+    u.pitch = 1.1;
+    synth.speak(u);
+  }
+
+  const shuffle = (list) => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  function updateStatus() {
+    foundEl.textContent = `${strings.found} ${found.length} / ${pairs}`;
+    triesEl.textContent = `${strings.tries} ${tries}`;
+  }
+
+  function label(card) {
+    const { item, kind } = card.dataset;
+    const w = words[item];
+    if (card.classList.contains('is-open')) {
+      return kind === 'letter' ? `${strings.letter} ${w.letter}` : w.word;
+    }
+    return `${strings.card}, ${strings.hidden}`;
+  }
+
+  function setOpen(card, isOpen) {
+    card.classList.toggle('is-open', isOpen);
+    card.setAttribute('aria-label', label(card));
+  }
+
+  function makeCard(index, kind) {
+    const w = words[index];
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `bm-card bm-${kind}`;
+    card.dataset.item = String(index);
+    card.dataset.kind = kind;
+    const face =
+      kind === 'letter'
+        ? `<span class="bm-big">${w.letter}</span><span class="bm-small">${w.letter.toLowerCase()}</span>`
+        : `<span class="bm-emoji">${w.emoji}</span><span class="bm-word">${w.word}</span>`;
+    card.innerHTML = `<span class="bm-inner"><span class="bm-back" aria-hidden="true">?</span><span class="bm-face" aria-hidden="true">${face}</span></span>`;
+    card.addEventListener('click', () => flip(card));
+    setOpen(card, false);
+    return card;
+  }
+
+  function flip(card) {
+    if (locked || card.classList.contains('is-open')) return;
+    const w = words[card.dataset.item];
+    setOpen(card, true);
+    open.push(card);
+
+    if (open.length === 1) {
+      say(card.dataset.kind === 'letter' ? w.letter : w.word);
+      return;
+    }
+
+    tries++;
+    const [a, b] = open;
+    open = [];
+    const match = a.dataset.item === b.dataset.item && a.dataset.kind !== b.dataset.kind;
+
+    if (match) {
+      a.classList.add('is-found');
+      b.classList.add('is-found');
+      a.disabled = b.disabled = true;
+      found.push(w);
+      say(`${w.letter} ${strings.as} ${w.word}!`);
+      updateStatus();
+      if (found.length === pairs) setTimeout(win, 1400);
+      return;
+    }
+
+    say(b.dataset.kind === 'letter' ? w.letter : w.word);
+    updateStatus();
+    locked = true;
+    setTimeout(() => {
+      setOpen(a, false);
+      setOpen(b, false);
+      locked = false;
+    }, 1500);
+  }
+
+  function win() {
+    winIcons.textContent = found.map((w) => w.emoji).join(' ');
+    winEl.hidden = false;
+    promptEl.hidden = true;
+    say(strings.win);
+  }
+
+  function start() {
+    open = [];
+    found = [];
+    tries = 0;
+    locked = false;
+    winEl.hidden = true;
+    promptEl.hidden = false;
+    const chosen = shuffle(words.map((_, i) => i)).slice(0, pairs);
+    const cards = shuffle(chosen.flatMap((i) => [makeCard(i, 'letter'), makeCard(i, 'picture')]));
+    grid.replaceChildren(...cards);
+    grid.dataset.count = String(cards.length);
+    updateStatus();
+  }
+
+  root.querySelectorAll('[data-pairs]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      pairs = Number(btn.dataset.pairs);
+      root.querySelectorAll('[data-pairs]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      start();
+    }),
+  );
+
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.textContent = `${soundOn ? '🔊' : '🔇'} ${strings.sound}`;
+    if (!soundOn && synth) synth.cancel();
+  });
+
+  root.querySelector('[data-restart]').addEventListener('click', start);
+
+  start();
+</script>

@@ -2,7 +2,8 @@
 /** Über mich: Profil, Beruf, Motivation, Fähigkeiten, Ansatz, Kontakt. */
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../i18n/ui';
-import { localizePath, otherLang } from '../i18n/utils';
+import { localizePath, otherLang, withBase } from '../i18n/utils';
+import { LINKEDIN_URL } from '../data/social';
 
 interface Props {
   lang: Lang;
@@ -12,11 +13,11 @@ const { lang } = Astro.props;
 const c = {
   de: {
     title: 'Über mich',
-    intro: 'Warum ich als Vater und KI-Praktiker diese Seite mache.',
+    intro: 'Warum ich als Papa und KI-Praktiker diese Seite mache.',
     name: 'Hi, ich bin Lukas.',
-    role: 'Vater · KI-Praktiker · Wiesbaden',
+    role: 'Papa · KI-Praktiker · Wiesbaden',
     hello:
-      'Ich bin Vater und beschäftige mich beruflich jeden Tag mit Künstlicher Intelligenz. Auf dieser Seite bringe ich beides zusammen und gehe einer Frage nach, die mich nicht mehr loslässt: Wie bereiten wir als Eltern unsere Kinder aufs Zeitalter mit KI vor?',
+      'Ich bin Papa und beschäftige mich beruflich jeden Tag mit Künstlicher Intelligenz. Auf dieser Seite bringe ich beides zusammen und gehe einer Frage nach, die mich nicht mehr loslässt: Wie bereiten wir als Eltern unsere Kinder aufs Zeitalter mit KI vor?',
     jobTitle: 'Was ich beruflich mache',
     job: [
       'Ich arbeite seit vielen Jahren mit Daten und KI. Mein Job ist es, KI aus der Theorie in die Praxis zu bringen: dort, wo sie Menschen wirklich Arbeit abnimmt und bessere Entscheidungen möglich macht.',
@@ -27,6 +28,18 @@ const c = {
       ['🧭', 'Einordnen', 'Ich bewerte, wo KI wirklich hilft, wo sie Grenzen hat und welche Risiken man im Blick haben muss.'],
       ['🤝', 'Befähigen', 'Ich begleite Teams dabei, KI sinnvoll und verantwortungsvoll in ihre Arbeit zu holen.'],
     ],
+    teachTitle: 'Lehre, Keynotes und Vorträge',
+    teach: [
+      'Wissen weiterzugeben macht mir genauso viel Freude wie KI zu bauen. Ich habe schon viel unterrichtet: an der Uni und an der DHBW, in Vorlesungen, Seminaren und Workshops rund um Daten und KI.',
+      'Gerne komme ich auch zu euch: als Keynote-Speaker auf Konferenzen und Firmenevents oder mit einem Vortrag für Elternabende, Schulen und Vereine. Die Themen reichen von KI in der Praxis bis zur Frage, wie wir Kinder gut aufs Zeitalter mit KI vorbereiten.',
+    ],
+    teachCards: [
+      ['🎓', 'Uni & DHBW', 'Lehre an Hochschulen: verständlich, praxisnah und mit vielen Beispielen aus dem Berufsalltag.'],
+      ['🎤', 'Keynotes', 'Impulsvorträge für Konferenzen, Unternehmen und Teams, die verstehen wollen, was KI verändert.'],
+      ['👨‍👩‍👧', 'Vorträge für Eltern', 'Für Elternabende, Schulen und Vereine: KI verstehen und Kinder gut begleiten.'],
+    ],
+    teachCta: 'Alle Themen, sortiert nach Zielgruppe, findest du unter Keynotes.',
+    teachBtn: 'Zu den Keynotes',
     whyTitle: 'Warum mir das Thema so wichtig ist',
     quote: 'Ein riesiger Erfolgsfaktor für unsere Kinder wird sein, mit KI effizient zu sein. Dafür müssen sie wissen, wie man mit KI interagiert.',
     why: [
@@ -50,6 +63,8 @@ const c = {
     ],
     contactTitle: 'Lass uns austauschen',
     contact: 'Fragen, Ideen oder eigene Erfahrungen mit KI in der Familie? Schreib mir gern über das Kontaktformular. Die Seite ist kostenlos und werbefrei. Wenn sie dir hilft, freue ich mich über Unterstützung.',
+    linkedin: 'Neue Artikel, Bauanleitungen und Spiele teile ich auch auf LinkedIn. Folge AI for Parents dort, dann verpasst du nichts.',
+    linkedinBtn: 'Auf LinkedIn folgen',
     contactBtn: 'Kontakt',
     supportBtn: 'Unterstützen',
   },
@@ -70,6 +85,18 @@ const c = {
       ['🧭', 'Assess', 'I evaluate where AI really helps, where its limits are and which risks to keep in mind.'],
       ['🤝', 'Enable', 'I help teams bring AI into their work sensibly and responsibly.'],
     ],
+    teachTitle: 'Teaching, keynotes and talks',
+    teach: [
+      'Sharing knowledge is as much fun for me as building AI. I have taught a lot: at university and at DHBW (Baden-Wuerttemberg Cooperative State University), in lectures, seminars and workshops on data and AI.',
+      'I am also happy to come to you: as a keynote speaker at conferences and company events, or with a talk for parent evenings, schools and clubs. Topics range from AI in practice to how we can prepare our kids well for the age of AI.',
+    ],
+    teachCards: [
+      ['🎓', 'University & DHBW', 'Teaching at universities: clear, practical and full of examples from real work.'],
+      ['🎤', 'Keynotes', 'Talks for conferences, companies and teams who want to understand what AI is changing.'],
+      ['👨‍👩‍👧', 'Talks for parents', 'For parent evenings, schools and clubs: understand AI and guide kids well.'],
+    ],
+    teachCta: 'You can find all topics, sorted by audience, under Keynotes.',
+    teachBtn: 'See the keynotes',
     whyTitle: 'Why this matters so much to me',
     quote: 'Being effective with AI will be a huge success factor for our kids. For that, they need to know how to interact with AI.',
     why: [
@@ -93,6 +120,8 @@ const c = {
     ],
     contactTitle: "Let's talk",
     contact: 'Questions, ideas or your own experiences with AI in the family? Feel free to write to me using the contact form. The site is free and ad-free. If it helps you, I appreciate your support.',
+    linkedin: 'I also share new articles, projects and games on LinkedIn. Follow AI for Parents there so you don’t miss anything.',
+    linkedinBtn: 'Follow on LinkedIn',
     contactBtn: 'Contact',
     supportBtn: 'Support',
   },
@@ -102,7 +131,13 @@ const c = {
 <Base lang={lang} title={c.title} description={c.intro} alternate={localizePath(otherLang(lang), 'about')}>
   <section class="hero about-hero">
     <div class="container about-head">
-      <div class="avatar" aria-hidden="true">👨‍💻</div>
+      <img
+        class="avatar avatar-photo"
+        src={withBase('/images/lukas.jpg')}
+        alt={lang === 'de' ? 'Foto von Lukas' : 'Photo of Lukas'}
+        width="480"
+        height="480"
+      />
       <div>
         <p class="eyebrow">{c.role}</p>
         <h1>{c.name}</h1>
@@ -124,6 +159,26 @@ const c = {
           </div>
         ))
       }
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.teachTitle}</h2>
+    <div class="story">{c.teach.map((p) => <p>{p}</p>)}</div>
+    <div class="grid grid-fit">
+      {
+        c.teachCards.map(([icon, title, text]) => (
+          <div class="card card-static">
+            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="teach-cta">{c.teachCta}</p>
+    <div class="btn-row">
+      <a class="btn" href={localizePath(lang, 'keynotes')}>{c.teachBtn}</a>
     </div>
   </section>
 
@@ -165,8 +220,10 @@ const c = {
   <section class="container section closing">
     <h2>{c.contactTitle}</h2>
     <p>{c.contact}</p>
+    <p>{c.linkedin}</p>
     <div class="btn-row">
-      <a class="btn" href={localizePath(lang, 'contact')}>{c.contactBtn}</a>
+      <a class="btn" href={LINKEDIN_URL} target="_blank" rel="noopener me">{c.linkedinBtn}</a>
+      <a class="btn btn-ghost" href={localizePath(lang, 'contact')}>{c.contactBtn}</a>
       <a class="btn btn-ghost" href={localizePath(lang, 'support')}>{c.supportBtn}</a>
     </div>
   </section>
