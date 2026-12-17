@@ -363,6 +363,33 @@ h1 {
   font-family: var(--font-serif);
   font-size: 1.2rem;
 }
+.prose table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.prose th,
+.prose td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.prose th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.prose tr:last-child td {
+  border-bottom: 0;
+}
 .prose code {
   background: var(--line);
   padding: 0.1em 0.35em;
