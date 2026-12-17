@@ -1,35 +1,112 @@
 ---
+/**
+ * Startseite: eine einzige, durchgehend scrollbare Seite, die die Leitfrage erzählt.
+ * Navigation in die Bereiche läuft über die Reiter im Header. Hier gibt es bewusst
+ * keine Übersichtskarten oder "Neueste"-Listen mehr, damit sich nichts doppelt.
+ */
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
 import type { Lang } from '../i18n/ui';
-import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/utils';
-import { getEntries, slugOf } from '../lib/content';
-import { games } from '../games/registry';
+import { localizePath, otherLang } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const posts = (await getEntries('blog', lang)).slice(0, 3);
-const projects = (await getEntries('projects', lang)).slice(0, 3);
-const firstProject = projects[0];
+
+const copy = {
+  de: {
+    kicker: 'Die Leitfrage dieser Seite',
+    title: 'Wie bereiten wir als Eltern unsere Kinder aufs Zeitalter mit KI vor?',
+    lead:
+      'KI wird für unsere Kinder so selbstverständlich sein wie für uns Strom und Internet. Die Frage ist nicht mehr, ob sie ihr begegnen, sondern ob sie gelernt haben, gut mit ihr umzugehen. Das fängt zu Hause an.',
+    cta: 'Zu den Bauanleitungen',
+    whyTitle: 'Warum das jetzt wichtig ist',
+    why: [
+      {
+        icon: '🌍',
+        title: 'KI ist überall',
+        text: 'In der Suchmaschine, im Sprachassistenten, in der Lern-App, bald in jedem Schulheft. Unsere Kinder wachsen nicht in eine Welt mit KI hinein, sie wachsen schon darin auf.',
+      },
+      {
+        icon: '🚀',
+        title: 'Effizienz mit KI wird zum Erfolgsfaktor',
+        text: 'Wer mit KI schnell und gut zu Ergebnissen kommt, hat in Schule, Studium und Beruf einen enormen Vorsprung. Das ist eine Fähigkeit wie Lesen oder Rechnen.',
+      },
+      {
+        icon: '🗣️',
+        title: 'Dafür braucht es Übung',
+        text: 'Gute Ergebnisse kommen nicht von allein. Kinder müssen lernen, wie man mit KI interagiert: klar fragen, nachhaken, prüfen und selbst entscheiden.',
+      },
+    ],
+    skillsTitle: 'Was Kinder dafür lernen sollten',
+    skillsIntro: 'Vier Fähigkeiten ziehen sich durch alles, was ich hier schreibe, baue und spiele:',
+    skills: [
+      ['Verstehen', 'Was KI ist, wie sie lernt und warum sie sich manchmal irrt. Ohne Magie, ohne Angst.'],
+      ['Gut fragen', 'Klar beschreiben, was man will, Beispiele geben, nachschärfen. Das ist der Kern im Umgang mit KI.'],
+      ['Kritisch prüfen', 'Antworten hinterfragen, Fakten checken, die eigene Meinung behalten.'],
+      ['Selbst gestalten', 'KI als Werkzeug nutzen, um eigene Ideen umzusetzen, statt nur zu konsumieren.'],
+    ],
+    approachTitle: 'Mein Ansatz: gemeinsam, praktisch, neugierig',
+    approach: [
+      'Ich glaube nicht, dass man Kinder vor KI fernhalten sollte. Ich glaube auch nicht, dass man sie damit allein lassen sollte. Am meisten lernen Kinder, wenn wir als Eltern danebensitzen, mitmachen und Fragen stellen.',
+      'Darum findest du hier vor allem Praktisches: Bauanleitungen für kleine KI-Projekte am Küchentisch, Lernspiele für zwischendurch und Gedanken dazu, was das alles für uns als Familie bedeutet.',
+    ],
+    closingTitle: 'Am besten fängt man einfach an',
+    closingText: 'Eine Bauanleitung dauert meist nicht länger als ein Nachmittag und braucht kaum Material.',
+  },
+  en: {
+    kicker: 'The question behind this site',
+    title: 'How do we, as parents, prepare our kids for the age of AI?',
+    lead:
+      'AI will be as natural to our kids as electricity and the internet are to us. The question is no longer whether they will meet it, but whether they have learned to use it well. That starts at home.',
+    cta: 'Go to the projects',
+    whyTitle: 'Why this matters now',
+    why: [
+      {
+        icon: '🌍',
+        title: 'AI is everywhere',
+        text: 'In search engines, voice assistants, learning apps and soon in every school notebook. Our kids are not growing into a world with AI, they are already growing up in it.',
+      },
+      {
+        icon: '🚀',
+        title: 'Being effective with AI is a success factor',
+        text: 'Kids who get good results with AI quickly will have a huge head start in school, university and work. It is a skill like reading or maths.',
+      },
+      {
+        icon: '🗣️',
+        title: 'It takes practice',
+        text: 'Good results do not come by themselves. Kids need to learn how to interact with AI: ask clearly, follow up, check and decide for themselves.',
+      },
+    ],
+    skillsTitle: 'What kids should learn',
+    skillsIntro: 'Four skills run through everything I write, build and play here:',
+    skills: [
+      ['Understand', 'What AI is, how it learns and why it is sometimes wrong. No magic, no fear.'],
+      ['Ask well', 'Describe clearly what you want, give examples, refine. That is the core of working with AI.'],
+      ['Think critically', 'Question answers, check facts, keep your own opinion.'],
+      ['Create', 'Use AI as a tool to bring your own ideas to life instead of just consuming.'],
+    ],
+    approachTitle: 'My approach: together, hands-on, curious',
+    approach: [
+      'I do not think we should keep kids away from AI. I also do not think we should leave them alone with it. Kids learn most when we as parents sit next to them, join in and ask questions.',
+      'That is why this site is mostly practical: step-by-step projects for the kitchen table, learning games for in between and thoughts on what all of this means for us as a family.',
+    ],
+    closingTitle: 'The best way is to just start',
+    closingText: 'A project usually takes no more than an afternoon and needs hardly any materials.',
+  },
+}[lang];
+
+const projectsHref = localizePath(lang, 'projects');
 ---
 
 <Base lang={lang} alternate={localizePath(otherLang(lang))}>
   <section class="hero">
     <div class="container hero-inner">
       <div>
-        <p class="eyebrow">{t('home.hero.kicker')}</p>
-        <h1>{t('home.hero.title')}</h1>
-        <p class="lead">{t('home.hero.text')}</p>
-        {
-          firstProject && (
-            <a class="btn" href={localizePath(lang, 'projects', slugOf(firstProject))}>
-              {t('home.hero.cta')} →
-            </a>
-          )
-        }
+        <p class="eyebrow">{copy.kicker}</p>
+        <h1>{copy.title}</h1>
+        <p class="lead">{copy.lead}</p>
+        <a class="btn" href={projectsHref}>{copy.cta} →</a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span>💡</span><span>🤖</span><span>🧩</span>
@@ -38,60 +115,43 @@ const firstProject = projects[0];
   </section>
 
   <section class="container section">
-    <h2>{t('home.pillars.title')}</h2>
-    <div class="grid grid-3">
-      <Card icon="💭" href={localizePath(lang, 'blog')} title={t('nav.blog')} description={t('home.pillar.blog.text')} />
-      <Card icon="🛠️" href={localizePath(lang, 'projects')} title={t('nav.projects')} description={t('home.pillar.projects.text')} />
-      <Card icon="🎮" href={localizePath(lang, 'games')} title={t('nav.games')} description={t('home.pillar.games.text')} />
-    </div>
-  </section>
-
-  <section class="container section">
-    <div class="section-head">
-      <h2>{t('home.latest.blog')}</h2>
-      <a href={localizePath(lang, 'blog')}>{t('home.all')} →</a>
-    </div>
+    <h2>{copy.whyTitle}</h2>
     <div class="grid grid-3">
       {
-        posts.map((p) => (
-          <Card
-            href={localizePath(lang, 'blog', slugOf(p))}
-            title={p.data.title}
-            description={p.data.description}
-            eyebrow={formatDate(p.data.pubDate, lang)}
-          />
+        copy.why.map((w) => (
+          <div class="card card-static">
+            <div class="card-icon" aria-hidden="true">{w.icon}</div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
         ))
       }
     </div>
   </section>
 
   <section class="container section">
-    <div class="section-head">
-      <h2>{t('home.latest.projects')}</h2>
-      <a href={localizePath(lang, 'projects')}>{t('home.all')} →</a>
-    </div>
-    <div class="grid grid-3">
+    <h2>{copy.skillsTitle}</h2>
+    <p class="lead">{copy.skillsIntro}</p>
+    <ol class="skills">
       {
-        projects.map((p) => (
-          <Card
-            href={localizePath(lang, 'projects', slugOf(p))}
-            title={p.data.title}
-            description={p.data.description}
-            meta={[`${t('meta.age')} ${p.data.age}`, p.data.duration]}
-          />
+        copy.skills.map(([title, text]) => (
+          <li>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </li>
         ))
       }
-      {
-        games.slice(0, 1).map((g) => (
-          <Card
-            icon={g.icon}
-            href={localizePath(lang, 'games', g.slug)}
-            eyebrow={t('nav.games')}
-            title={g.title[lang]}
-            description={g.description[lang]}
-          />
-        ))
-      }
-    </div>
+    </ol>
+  </section>
+
+  <section class="container section story">
+    <h2>{copy.approachTitle}</h2>
+    {copy.approach.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section class="container section closing">
+    <h2>{copy.closingTitle}</h2>
+    <p>{copy.closingText}</p>
+    <a class="btn" href={projectsHref}>{copy.cta} →</a>
   </section>
 </Base>

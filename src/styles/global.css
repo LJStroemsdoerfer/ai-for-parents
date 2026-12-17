@@ -572,3 +572,62 @@ h1 {
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
+
+/* ---------- Startseite: Storyline ---------- */
+.card-static:hover {
+  transform: none;
+}
+.card-static h3 {
+  font-size: 1.15rem;
+}
+.skills {
+  list-style: none;
+  counter-reset: skill;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.skills li {
+  counter-increment: skill;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.2rem 1.2rem 1.2rem 3.6rem;
+  position: relative;
+  border-left: 4px solid var(--sun);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.skills li::before {
+  content: counter(skill);
+  position: absolute;
+  left: 1.1rem;
+  top: 1.05rem;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+.skills span {
+  color: var(--ink-soft);
+}
+.story > * {
+  max-width: 760px;
+}
+.story p {
+  font-size: 1.125rem;
+}
+.closing {
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem 1.5rem;
+}
+.closing p {
+  color: var(--ink-soft);
+  margin: 0 auto 1.5rem;
+  max-width: 50ch;
+}

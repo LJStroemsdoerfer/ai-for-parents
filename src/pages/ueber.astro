@@ -3,22 +3,65 @@ import TextPage from '../views/TextPage.astro';
 import { withBase } from '../i18n/utils';
 ---
 
-<TextPage lang="de" title="Über AI for Parents" intro="Wer hier schreibt und warum." alternate="/en/about/">
+<TextPage
+  lang="de"
+  title="Über mich"
+  intro="Warum ich als Vater und KI-Praktiker diese Seite mache."
+  alternate="/en/about/"
+>
   <p>
-    <!-- TODO: eigenen Text schreiben -->
-    Ich habe Kinder und arbeite beruflich mit Künstlicher Intelligenz. Auf dieser Seite teile ich, wie ich als
-    Elternteil über KI nachdenke, welche Projekte ich mit meinen Kindern baue und welche Lernspiele
-    dabei entstehen.
+    Hi, ich bin Lukas. Ich bin Vater, lebe in Wiesbaden und beschäftige mich beruflich jeden Tag mit Künstlicher
+    Intelligenz. Auf dieser Seite verbinde ich beides und gehe einer Frage nach, die mich nicht mehr loslässt: <strong>Wie bereiten wir als Eltern unsere Kinder aufs Zeitalter mit KI vor?</strong>
   </p>
-  <h2>Die drei Bereiche</h2>
-  <ul>
-    <li><a href={withBase('/blog/')}>Gedanken</a>: Essays zu Parenting in Zeiten von KI.</li>
-    <li><a href={withBase('/bauanleitungen/')}>Bauanleitungen</a>: KI-Projekte für Eltern und Kinder.</li>
-    <li><a href={withBase('/games4kids/')}>Games4Kids</a>: kleine Lernspiele im Browser.</li>
-  </ul>
+
+  <h2>Was ich beruflich mache</h2>
+  <p>
+    Ich arbeite seit vielen Jahren mit Daten und KI. Mein Job ist es, KI aus der Theorie in die Praxis zu bringen:
+    Ich entwickle KI-Lösungen, bewerte, wo sie wirklich einen Unterschied macht, und begleite Teams dabei, die
+    Technologie sinnvoll und verantwortungsvoll einzusetzen.
+  </p>
+  <p>
+    Dabei sehe ich jeden Tag zwei Dinge. Erstens, wie schnell sich die Arbeit gerade verändert. Aufgaben, die gestern
+    noch Tage gedauert haben, sind mit KI heute in Stunden erledigt. Zweitens, wie groß der Unterschied zwischen
+    Menschen ist, die gelernt haben, mit KI zu arbeiten, und denen, die es nicht gelernt haben. Es ist selten eine
+    Frage des Tools, fast immer eine Frage der Fähigkeit: Wer gut fragt, gut prüft und weiß, was KI kann und was
+    nicht, holt ein Vielfaches heraus.
+  </p>
+
+  <h2>Warum mir das Thema so wichtig ist</h2>
+  <p>
+    KI ist schon heute allgegenwärtig, und für unsere Kinder wird sie es noch viel mehr sein. Sie werden mit KI
+    lernen, mit KI arbeiten und mit KI Probleme lösen, die wir uns heute noch gar nicht vorstellen können. Für sie
+    wird KI so selbstverständlich sein wie für uns das Internet.
+  </p>
+  <p>
+    Ich bin überzeugt: Ein riesiger Erfolgsfaktor für unsere Kinder wird sein, mit KI effizient zu sein. Nicht im
+    Sinne von „die Maschine macht die Hausaufgaben“, sondern im Sinne von: eigene Ideen schneller und besser umsetzen,
+    Fragen klar formulieren, Ergebnisse kritisch prüfen und am Ende selbst entscheiden.
+  </p>
+  <p>
+    Dafür müssen Kinder aber wissen, wie man mit KI interagiert. Das bringt ihnen niemand automatisch bei. Die Schule
+    wird nachziehen, aber langsamer, als die Technik sich entwickelt. Deshalb sehe ich uns Eltern in der Pflicht, und
+    zugleich in einer großartigen Rolle: Wir können mit unseren Kindern gemeinsam neugierig sein, ausprobieren, Fehler
+    machen und darüber reden.
+  </p>
+  <p>
+    Mir ist dabei wichtig, weder Panik noch blinden Jubel zu verbreiten. KI hat Grenzen und Risiken, und Kinder
+    brauchen Schutz, echte Freundschaften und genug analoge Kindheit. Aber Wegschauen ist für mich keine Lösung.
+    Kinder, die KI verstehen, können sie besser nutzen und sind ihr weniger ausgeliefert.
+  </p>
+
+  <h2>Was du hier findest</h2>
+  <p>
+    Unter <a href={withBase('/blog/')}>Gedanken</a> ordne ich ein, was KI für Familie und Kindheit bedeutet. Die <a href={withBase('/bauanleitungen/')}>Bauanleitungen</a> sind kleine KI-Projekte, die ich mit meinen Kindern
+    ausprobiert habe und die ihr am Küchentisch nachbauen könnt. Bei <a href={withBase('/games4kids/')}>Games4Kids</a> gibt es Lernspiele, mit denen Kinder spielerisch verstehen, wie Maschinen lernen.
+  </p>
+  <p>
+    Fragen, Ideen oder eigene Erfahrungen? Schreib mir gern, die Kontaktdaten stehen im <a href={withBase('/impressum/')}>Impressum</a>.
+  </p>
+
   <h2>Unterstützen</h2>
   <p>
-    Die Seite ist kostenlos und werbefrei. Wenn sie dir hilft, kannst du sie
-    <a href={withBase('/unterstuetzen/')}>mit einer Spende unterstützen</a>.
+    Die Seite ist kostenlos und werbefrei. Wenn sie dir hilft, kannst du sie <a href={withBase('/unterstuetzen/')}>mit einer Spende unterstützen</a>.
   </p>
 </TextPage>
