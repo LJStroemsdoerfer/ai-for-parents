@@ -5,11 +5,13 @@ import { localizePath, otherLang, useTranslations, withBase } from '../i18n/util
 import type { Game } from '../games/registry';
 import SortierRoboter from '../components/games/SortierRoboter.astro';
 import BuchstabenMemory from '../components/games/BuchstabenMemory.astro';
+import BuchstabenNachspuren from '../components/games/BuchstabenNachspuren.astro';
 
 // Slug -> Spielkomponente. Neue Spiele hier eintragen.
 const components = {
   'sortier-roboter': SortierRoboter,
   'buchstaben-memory': BuchstabenMemory,
+  'buchstaben-nachspuren': BuchstabenNachspuren,
 } as const;
 
 interface Props {
@@ -57,6 +59,13 @@ const GameComponent = components[game.slug as keyof typeof components];
       )
     }
     <aside class="note">💡 {game.learning[lang]}</aside>
+    {
+      game.guide && (
+        <p class="game-guide">
+          <a href={localizePath(lang, 'projects', game.guide[lang])}>🛠️ {t('games.guide')} →</a>
+        </p>
+      )
+    }
   </article>
 </Base>
 
