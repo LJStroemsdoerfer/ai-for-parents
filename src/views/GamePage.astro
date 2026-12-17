@@ -4,10 +4,12 @@ import type { Lang } from '../i18n/ui';
 import { localizePath, otherLang, useTranslations, withBase } from '../i18n/utils';
 import type { Game } from '../games/registry';
 import SortierRoboter from '../components/games/SortierRoboter.astro';
+import BuchstabenMemory from '../components/games/BuchstabenMemory.astro';
 
 // Slug -> Spielkomponente. Neue Spiele hier eintragen.
 const components = {
   'sortier-roboter': SortierRoboter,
+  'buchstaben-memory': BuchstabenMemory,
 } as const;
 
 interface Props {

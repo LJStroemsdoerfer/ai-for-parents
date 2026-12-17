@@ -39,6 +39,20 @@ export const games: Game[] = [
     },
   },
   {
+    slug: 'buchstaben-memory',
+    icon: '🔤',
+    age: '3–6',
+    title: { de: 'Buchstaben-Memory', en: 'Letter Memory' },
+    description: {
+      de: 'Finde die Paare: Welcher Buchstabe gehört zu welchem Bild? B wie Banane, M wie Maus. Jede Karte wird vorgelesen.',
+      en: 'Find the pairs: which letter goes with which picture? B as in bear, M as in moon. Every card is read aloud.',
+    },
+    learning: {
+      de: 'Trainiert Anlaute und Buchstabenformen, ganz ohne Lesen. Die Sprachausgabe läuft lokal im Browser. Tipp: Sprecht den Laut gemeinsam nach („Mmm wie Maus“), das hilft mehr als der Buchstabenname.',
+      en: 'Practises initial sounds and letter shapes, no reading required. Speech runs locally in the browser. Tip: say the sound together (“mmm as in moon”), that helps more than the letter name.',
+    },
+  },
+  {
     slug: 'sortier-roboter',
     icon: '🤖',
     age: '5–9',
