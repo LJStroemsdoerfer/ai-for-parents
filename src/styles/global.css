@@ -631,3 +631,77 @@ h1 {
   margin: 0 auto 1.5rem;
   max-width: 50ch;
 }
+
+/* ---------- Startseite schlank ---------- */
+.hero-full {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+}
+.points {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---------- Über mich ---------- */
+.about-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+.avatar {
+  width: clamp(120px, 18vw, 190px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  background: var(--surface);
+  border-radius: 50%;
+  box-shadow: var(--shadow), 0 0 0 8px var(--sun);
+}
+.story {
+  margin-bottom: 1.5rem;
+}
+.pullquote {
+  margin: 1.5rem 0 2rem;
+  padding: 1.5rem 1.8rem;
+  max-width: 820px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  line-height: 1.4;
+  background: var(--surface);
+  border-left: 6px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow);
+}
+.btn-row {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .about-head {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+.grid-fit {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
