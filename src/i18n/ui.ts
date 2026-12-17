@@ -20,6 +20,7 @@ export const sections = {
   imprint: { de: 'impressum', en: 'imprint' },
   privacy: { de: 'datenschutz', en: 'privacy' },
   support: { de: 'unterstuetzen', en: 'support' },
+  contact: { de: 'kontakt', en: 'contact' },
 } as const;
 
 export type Section = keyof typeof sections;
@@ -66,6 +67,7 @@ export const ui = {
     'footer.imprint': 'Impressum',
     'footer.privacy': 'Datenschutz',
     'footer.support': 'Unterstützen',
+    'footer.contact': 'Kontakt',
     'footer.made': 'Mit Neugier gebaut.',
     '404.title': 'Seite nicht gefunden',
     '404.text': 'Diese Seite gibt es (noch) nicht.',
@@ -111,6 +113,7 @@ export const ui = {
     'footer.imprint': 'Imprint',
     'footer.privacy': 'Privacy',
     'footer.support': 'Support',
+    'footer.contact': 'Contact',
     'footer.made': 'Built with curiosity.',
     '404.title': 'Page not found',
     '404.text': 'This page does not exist (yet).',
