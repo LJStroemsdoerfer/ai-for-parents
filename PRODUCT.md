@@ -24,7 +24,7 @@ Geschrieben von einem Elternteil, das beruflich mit KI arbeitet: nicht Ratgeber-
 
 ## Operating Context
 
-Statische Astro-Seite, gehostet auf GitHub Pages (Basispfad /ai-for-parents/). Keine Anmeldung, kein Tracking, keine Daten an Dritte (Schriften und Skripte werden selbst gehostet). Spiele laufen eingebettet per iframe oder als Astro-Komponente.
+Statische Astro-Seite, gehostet auf GitHub Pages unter der eigenen Domain ai4parents.de. Keine Anmeldung, kein Tracking, keine Daten an Dritte (Schriften und Skripte werden selbst gehostet). Spiele laufen eingebettet per iframe oder als Astro-Komponente.
 
 ## Capabilities and Constraints
 
