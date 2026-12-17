@@ -62,6 +62,7 @@ export const ui = {
     'post.back': 'Zurück zur Übersicht',
     'empty': 'Hier entsteht gerade etwas. Schau bald wieder vorbei!',
 
+    'footer.linkedin': 'LinkedIn',
     'footer.imprint': 'Impressum',
     'footer.privacy': 'Datenschutz',
     'footer.support': 'Unterstützen',
@@ -106,6 +107,7 @@ export const ui = {
     'post.back': 'Back to overview',
     'empty': 'Something is being built here. Check back soon!',
 
+    'footer.linkedin': 'LinkedIn',
     'footer.imprint': 'Imprint',
     'footer.privacy': 'Privacy',
     'footer.support': 'Support',
