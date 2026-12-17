@@ -35,6 +35,5 @@ export function formatDate(date: Date, lang: Lang): string {
   return date.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric',
   });
 }
