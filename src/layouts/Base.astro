@@ -49,6 +49,16 @@ const author = {
   url: new URL(withBase('/ueber/'), Astro.site).href,
 };
 const jsonLd: Record<string, unknown>[] = [];
+const aboutUrl = new URL(localizePath(lang, 'about'), Astro.site);
+if (canonical.href === aboutUrl.href) {
+  jsonLd.push({
+    ...author,
+    jobTitle: lang === 'de' ? 'KI-Praktiker' : 'AI practitioner',
+    description: desc,
+    homeLocation: { '@type': 'Place', name: 'Wiesbaden' },
+    knowsAbout: ['Künstliche Intelligenz', 'KI für Kinder', 'Medienkompetenz', 'Data Science'],
+  });
+}
 if (isHome) {
   jsonLd.push(publisher, {
     '@type': 'WebSite',
