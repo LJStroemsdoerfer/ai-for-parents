@@ -1,0 +1,10 @@
+import type { APIRoute } from 'astro';
+
+// robots.txt mit Verweis auf die Sitemap. Die statische Kopie der Lernwelt unter /spiele/
+// wird über /games4kids/lernwelt/ eingebunden und soll nicht doppelt im Index landen.
+export const GET: APIRoute = ({ site }) => {
+  const sitemap = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/sitemap-index.xml`, site);
+  return new Response(`User-agent: *\nAllow: /\nDisallow: ${import.meta.env.BASE_URL.replace(/\/$/, '')}/spiele/\n\nSitemap: ${sitemap}\n`, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};
