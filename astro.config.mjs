@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -10,6 +11,13 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   output: 'static',
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'de', locales: { de: 'de-DE', en: 'en-US' } },
+      // Fehlerseite gehört nicht in die Sitemap
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
   i18n: {
     defaultLocale: 'de',
     locales: ['de', 'en'],

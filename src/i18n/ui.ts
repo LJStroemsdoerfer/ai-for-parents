@@ -29,6 +29,7 @@ export const ui = {
   de: {
     'site.title': 'AI for Parents',
     'site.tagline': 'Wie bereiten wir als Eltern unsere Kinder aufs Zeitalter mit KI vor? Gedanken, Bauanleitungen und Lernspiele für Familien.',
+    'site.seoTitle': 'KI für Kinder: Tipps, Projekte & Lernspiele',
     'nav.home': 'Start',
     'nav.blog': 'Gedanken',
     'nav.projects': 'Bauanleitungen',
@@ -75,6 +76,7 @@ export const ui = {
   en: {
     'site.title': 'AI for Parents',
     'site.tagline': 'How do we, as parents, prepare our kids for the age of AI? Thoughts, hands-on projects and learning games for families.',
+    'site.seoTitle': 'AI for kids: tips, projects & learning games',
     'nav.home': 'Home',
     'nav.blog': 'Thoughts',
     'nav.projects': 'Projects',

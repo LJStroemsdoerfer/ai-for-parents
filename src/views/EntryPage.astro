@@ -22,7 +22,14 @@ const alternate = translation
 const project = entry.collection === 'projects' ? entry.data : undefined;
 ---
 
-<Base lang={lang} title={entry.data.title} description={entry.data.description} alternate={alternate}>
+<Base
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.description}
+  alternate={alternate}
+  hasAlternate={Boolean(translation)}
+  article={{ published: entry.data.pubDate, modified: entry.data.updatedDate }}
+>
   <article class="container prose-wrap">
     <a class="back" href={localizePath(lang, section)}>← {t('post.back')}</a>
     <header class="entry-head">
