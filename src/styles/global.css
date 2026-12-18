@@ -1497,3 +1497,15 @@ h1 {
 .contact-status-error {
   color: var(--accent-ink);
 }
+
+/* ---------- Startseite: Storyline unter dem ersten Bildschirm ---------- */
+.home-story .story {
+  margin-bottom: 3rem;
+}
+.home-story .story h2 {
+  max-width: 760px;
+}
+.home-story .faq h3 {
+  font-size: 1.15rem;
+  margin: 1.6rem 0 0.4rem;
+}

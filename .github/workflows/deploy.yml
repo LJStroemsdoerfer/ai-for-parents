@@ -52,3 +52,13 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Suchmaschinen (Bing, und damit ChatGPT- und Copilot-Suche, Yandex, Seznam) per IndexNow
+      # über neue und geänderte Seiten informieren. Nur mit eigener Domain, Fehler brechen nichts ab.
+      - name: IndexNow
+        if: ${{ startsWith(steps.deployment.outputs.page_url, 'https://ai4parents.de') }}
+        continue-on-error: true
+        run: |
+          urls=$(curl -fsS https://ai4parents.de/sitemap-0.xml | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's#</loc>##' | jq -R . | jq -s .)
+          jq -n --argjson urls "$urls" '{host: "ai4parents.de", key: "e922aad71aee4cb79051edd6fccb1373", keyLocation: "https://ai4parents.de/e922aad71aee4cb79051edd6fccb1373.txt", urlList: $urls}' \
+            | curl -sS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data-binary @- -w 'HTTP %{http_code}\n'
