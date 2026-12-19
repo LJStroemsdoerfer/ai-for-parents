@@ -47,6 +47,17 @@ const firstProject = projects[0];
   </section>
 
   <section class="container section">
+    <div class="cta-band">
+      <div>
+        <p class="eyebrow">🏫 {t('home.schools.kicker')}</p>
+        <h2>{t('home.schools.title')}</h2>
+        <p>{t('home.schools.text')}</p>
+      </div>
+      <a class="btn" href={localizePath(lang, 'schools')}>{t('home.schools.cta')} →</a>
+    </div>
+  </section>
+
+  <section class="container section">
     <div class="section-head">
       <h2>{t('home.latest.blog')}</h2>
       <a href={localizePath(lang, 'blog')}>{t('home.all')} →</a>
