@@ -1,0 +1,97 @@
+---
+/**
+ * Gemeinsames Gerüst für die Quiz-Spiele (siehe src/games/quiz.ts).
+ * Das Spiel selbst bringt nur seine Daten (config) und ein <script> mit,
+ * das runQuiz() mit einer makeRound-Funktion aufruft.
+ */
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** CSS-Klasse und Erkennungsmerkmal des Spiels, z. B. "anlaut-zoo" */
+  name: string;
+  /** Spieldaten, landen als JSON im data-config-Attribut */
+  config: unknown;
+  levels?: { value: string; label: string }[];
+  defaultLevel?: string;
+  levelLabel?: string;
+  /** Überschrift der Sammel-Leiste (z. B. „Dein Zoo:“), ohne = keine Leiste */
+  collectionLabel?: string;
+}
+const { lang, name, config, levels = [], defaultLevel, levelLabel, collectionLabel } = Astro.props;
+
+const strings = {
+  de: {
+    speechLang: 'de-DE',
+    tryAgain: 'Hmm, nicht ganz. Probier es nochmal!',
+    round: 'Runde {n} von {total}',
+    win: 'Geschafft! Du hast {stars} von {total} Sternen gesammelt.',
+    again: 'Nochmal spielen',
+    next: 'Weiter',
+    hear: 'Nochmal hören',
+    sound: 'Ton',
+    noSpeech: 'Dein Browser kann leider nicht vorlesen. Lest die Aufgaben gemeinsam vor.',
+  },
+  en: {
+    speechLang: 'en-GB',
+    tryAgain: 'Hmm, not quite. Try again!',
+    round: 'Round {n} of {total}',
+    win: 'Well done! You collected {stars} of {total} stars.',
+    again: 'Play again',
+    next: 'Next',
+    hear: 'Hear it again',
+    sound: 'Sound',
+    noSpeech: 'Your browser cannot read aloud. Read the questions out together.',
+  },
+}[lang];
+
+const data = JSON.stringify({ ...(config as object), strings });
+---
+
+<div class={`game quiz ${name}`} data-quiz={name} data-config={data}>
+  <div class="bm-controls">
+    {
+      levels.length > 0 && (
+        <div class="bm-levels" role="group" aria-label={levelLabel}>
+          {levels.map((l) => (
+            <button
+              type="button"
+              class="bm-chip"
+              data-level={l.value}
+              aria-pressed={l.value === (defaultLevel ?? levels[0].value) ? 'true' : 'false'}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      )
+    }
+    <button type="button" class="bm-chip" data-hear>🔁 {strings.hear}</button>
+    <button type="button" class="bm-chip" data-sound aria-pressed="true">🔊 {strings.sound}</button>
+  </div>
+  <p class="bm-hint" data-nospeech hidden>{strings.noSpeech}</p>
+
+  <div data-play>
+    <div class="qz-stars" data-stars aria-hidden="true"></div>
+    <p class="qz-round" data-round aria-live="polite"></p>
+    <div class="qz-stage" data-stage></div>
+    <div class="qz-options" data-options></div>
+    <p class="qz-feedback" data-feedback aria-live="polite"></p>
+    <button type="button" class="btn" data-next hidden>{strings.next} →</button>
+    {
+      collectionLabel && (
+        <p class="qz-collection-wrap">
+          <span class="qz-collection-label">{collectionLabel}</span>
+          <span class="qz-collection" data-collection />
+        </p>
+      )
+    }
+  </div>
+
+  <div class="bm-win" data-win hidden>
+    <p class="bm-win-icons" data-win-icons aria-hidden="true"></p>
+    <p class="game-score" data-win-text></p>
+    <button type="button" class="btn" data-restart>{strings.again}</button>
+  </div>
+  <p data-prompt hidden></p>
+</div>

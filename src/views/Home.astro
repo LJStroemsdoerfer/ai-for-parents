@@ -1,35 +1,149 @@
 ---
+/**
+ * Startseite: Der erste Bildschirm bleibt bewusst schlank (Leitfrage, kurzer Absatz,
+ * drei Kernpunkte). Darunter folgt die Storyline als Fließtext mit Zwischenüberschriften,
+ * damit Google versteht, worum es geht. Keine Karten oder Neueste-Listen, nur Text mit Links.
+ */
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
 import type { Lang } from '../i18n/ui';
-import { formatDate, localizePath, otherLang, useTranslations } from '../i18n/utils';
-import { getEntries, slugOf } from '../lib/content';
-import { games } from '../games/registry';
+import { localizePath, otherLang } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = useTranslations(lang);
-const posts = (await getEntries('blog', lang)).slice(0, 3);
-const projects = (await getEntries('projects', lang)).slice(0, 3);
-const firstProject = projects[0];
+
+const L = (section: Parameters<typeof localizePath>[1], slug?: string) => localizePath(lang, section, slug);
+const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+
+const copy = {
+  de: {
+    kicker: 'AI for Parents',
+    title: 'Wie bereiten wir als Eltern unsere Kinder aufs Zeitalter mit KI vor?',
+    lead: 'KI wird für unsere Kinder so selbstverständlich wie für uns das Internet. Ob sie gut damit umgehen können, lernen sie am besten zu Hause, gemeinsam mit uns.',
+    cta: 'Zu den Bauanleitungen',
+    points: [
+      ['🌍', 'KI ist überall'],
+      ['🚀', 'Effizienz mit KI wird zum Erfolgsfaktor'],
+      ['🗣️', 'Kinder müssen lernen, mit KI zu interagieren'],
+    ],
+    story: [
+      {
+        h: 'KI für Kinder: Warum wir Eltern jetzt gefragt sind',
+        p: [
+          'Kinder fragen heute einen Sprachassistenten, bevor sie uns fragen. Sie sehen KI-Bilder in Videos, nutzen Lern-Apps mit Chatbot und bald KI-Werkzeuge in der Schule. Ob wir wollen oder nicht: KI gehört zu ihrem Alltag.',
+          'Ich glaube, die wichtigste Frage ist nicht, ob Kinder KI nutzen, sondern wie. Wer früh lernt, klar zu fragen, Antworten zu prüfen und selbst zu entscheiden, hat später in Schule und Beruf einen echten Vorsprung. Die ersten Schritte gehören dabei immer zu den Eltern: gemeinsam, nie allein.',
+        ],
+      },
+      {
+        h: 'KI-Projekte mit Kindern: gemeinsam am Küchentisch bauen',
+        p: [
+          `Am besten verstehen Kinder KI, wenn sie selbst etwas damit bauen. In den ${a(L('projects'), 'Bauanleitungen')} findet ihr Schritt-für-Schritt-Projekte mit Altersangabe, Dauer und Materialliste, zum Beispiel ${a(L('projects', 'bilderkenner-mit-teachable-machine'), 'einen eigenen Bilderkenner mit Teachable Machine')}, ${a(L('projects', 'sortier-roboter-bauen'), 'einen Sortier-Roboter')} oder ${a(L('projects', 'lernspiel-mit-ki-bauen'), 'ein eigenes Lernspiel, das ihr mit KI programmiert')}.`,
+          'Programmierkenntnisse braucht ihr dafür nicht. Bei den kleinen Lernspielen bauen die Eltern und das Kind testet, bei den größeren Projekten sitzt ihr gemeinsam davor.',
+        ],
+      },
+      {
+        h: 'Lernspiele für Kinder: kostenlos, ohne Werbung, ohne Anmeldung',
+        p: [
+          `In ${a(L('games'), 'Games4Kids')} gibt es Lernspiele für Kinder von 3 bis 8 Jahren, die direkt im Browser laufen: ${a(L('games', 'buchstaben-memory'), 'Buchstaben-Memory')}, ${a(L('games', 'silben-klatschen'), 'Silben klatschen')}, ${a(L('games', 'reim-paare'), 'Reime finden')}, ${a(L('games', 'mengen-zahlen'), 'Mengen und Zahlen')} und mehr. Sie üben, was Kinder in Kita, Vorschule und Grundschule brauchen, ganz ohne Tracking.`,
+          'Jedes Spiel ist selbst mit KI gebaut, und zu jedem gibt es eine Bauanleitung. So wird aus dem Spielen ein Projekt, das ihr nachbauen und verändern könnt.',
+        ],
+      },
+      {
+        h: 'KI-Tools für Kinder richtig einordnen',
+        p: [
+          `Welche KI-Tools sind für Kinder geeignet, ab welchem Alter, und worauf sollten Eltern achten? In den ${a(L('blog'), 'Gedanken')} ordne ich Studien und Empfehlungen ein, etwa von UNICEF, Common Sense Media und der NSPCC, und schreibe, was ich daraus für unsere Familie mitnehme. Ein guter Einstieg ist ${a(L('blog', 'ki-tools-fuer-kinder'), 'die Übersicht zu KI-Tools für Kinder')}.`,
+        ],
+      },
+      {
+        h: 'Vortrag über KI für Elternabend, Schule und Unternehmen',
+        p: [
+          `Ich spreche auf Elternabenden, an Schulen und in Unternehmen darüber, wie Kinder und Familien gut mit KI umgehen. Themen und Formate findet ihr unter ${a(L('keynotes'), 'Keynotes')}, eine Anfrage geht direkt über das ${a(L('contact'), 'Kontaktformular')}. Für Schulen gibt es außerdem die Fortbildung mit Zertifikat ${a(L('schools'), '„KI spielend lehren“')}.`,
+        ],
+      },
+    ],
+    faqTitle: 'Häufige Fragen von Eltern',
+    faq: [
+      ['Ab welchem Alter können Kinder mit KI anfangen?', 'Schon Kinder ab 3 Jahren können mit einfachen Lernspielen spielen, die ihre Eltern mit KI gebaut haben. Eigene kleine KI-Projekte, etwa einen Bilderkenner, schaffen Kinder ab etwa 6 Jahren gemeinsam mit einem Erwachsenen.'],
+      ['Ist ChatGPT für Kinder geeignet?', 'Die großen Chatbots sind für Erwachsene gemacht und haben meist ein Mindestalter. Für die ersten Schritte empfehle ich, KI immer gemeinsam zu nutzen und die Antworten zusammen zu besprechen, statt Kinder allein damit zu lassen.'],
+      ['Brauche ich Programmierkenntnisse?', 'Nein. Die Bauanleitungen erklären jeden Schritt, und die KI schreibt den Code. Ihr beschreibt, was ihr wollt, und prüft, ob das Ergebnis passt. Genau das ist die Fähigkeit, um die es geht.'],
+      ['Kostet das etwas?', 'Nein. Alle Inhalte, Lernspiele und Bauanleitungen sind kostenlos und ohne Werbung. Wer die Seite unterstützen möchte, kann das freiwillig tun.'],
+    ],
+  },
+  en: {
+    kicker: 'AI for Parents',
+    title: 'How do we, as parents, prepare our kids for the age of AI?',
+    lead: 'AI will be as natural to our kids as the internet is to us. Whether they use it well is something they learn best at home, together with us.',
+    cta: 'Go to the projects',
+    points: [
+      ['🌍', 'AI is everywhere'],
+      ['🚀', 'Being effective with AI is a success factor'],
+      ['🗣️', 'Kids need to learn how to interact with AI'],
+    ],
+    story: [
+      {
+        h: 'AI for kids: why parents matter now',
+        p: [
+          'Kids today ask a voice assistant before they ask us. They see AI images in videos, use learning apps with chatbots and will soon use AI tools at school. Whether we like it or not, AI is part of their everyday life.',
+          'I believe the key question is not whether kids use AI, but how. Kids who learn early to ask clearly, check answers and decide for themselves will have a real head start at school and work. Their first steps always belong with their parents: together, never alone.',
+        ],
+      },
+      {
+        h: 'AI projects for kids: build together at the kitchen table',
+        p: [
+          `Kids understand AI best when they build something with it. The ${a(L('projects'), 'projects')} section has step-by-step guides with age, duration and materials, for example ${a(L('projects', 'plush-toy-classifier'), 'an image classifier with Teachable Machine')}, ${a(L('projects', 'build-a-sorting-robot'), 'a sorting robot')} or ${a(L('projects', 'build-a-learning-game-with-ai'), 'your own learning game, coded with AI')}.`,
+          'You do not need to know how to code. For the small learning games, parents build and the child tests. For the bigger projects you sit down together.',
+        ],
+      },
+      {
+        h: 'Learning games for kids: free, no ads, no sign-up',
+        p: [
+          `${a(L('games'), 'Games4Kids')} has learning games for children aged 3 to 8 that run right in the browser: ${a(L('games', 'buchstaben-memory'), 'letter memory')}, ${a(L('games', 'silben-klatschen'), 'clap the syllables')}, ${a(L('games', 'reim-paare'), 'rhyme pairs')}, ${a(L('games', 'mengen-zahlen'), 'count and match')} and more. They practise what kids need in preschool and primary school, without any tracking.`,
+          'Every game was built with AI, and each one comes with a guide. So playing turns into a project you can rebuild and change.',
+        ],
+      },
+      {
+        h: 'Making sense of AI tools for kids',
+        p: [
+          `Which AI tools suit kids, from what age, and what should parents look out for? In ${a(L('blog'), 'Thoughts')} I put studies and guidance from UNICEF, Common Sense Media and the NSPCC into context and share what I take away for our family. A good place to start is ${a(L('blog', 'ai-tools-for-kids'), 'the overview of AI tools for kids')}.`,
+        ],
+      },
+      {
+        h: 'Talks about AI for parents, schools and companies',
+        p: [
+          `I speak at parents' evenings, schools and companies about how kids and families can handle AI well. Topics and formats are under ${a(L('keynotes'), 'Keynotes')}, and you can send a request through the ${a(L('contact'), 'contact form')}. For schools there is also the training with certificate ${a(L('schools'), '“Teaching AI through play”')}.`,
+        ],
+      },
+    ],
+    faqTitle: 'Questions parents often ask',
+    faq: [
+      ['At what age can kids start with AI?', 'Even 3-year-olds can play simple learning games that their parents built with AI. Kids from about 6 can manage their own small AI projects, such as an image classifier, together with an adult.'],
+      ['Is ChatGPT suitable for kids?', 'The big chatbots are made for adults and usually have a minimum age. For the first steps I recommend always using AI together and talking about the answers, rather than leaving kids alone with it.'],
+      ['Do I need to know how to code?', 'No. The guides explain every step and the AI writes the code. You describe what you want and check whether the result fits. That is exactly the skill that matters.'],
+      ['Does it cost anything?', 'No. All content, games and guides are free and ad-free. If you want to support the site, you can do so voluntarily.'],
+    ],
+  },
+}[lang];
 ---
 
 <Base lang={lang} alternate={localizePath(otherLang(lang))}>
-  <section class="hero">
+  <section class="hero hero-full">
     <div class="container hero-inner">
       <div>
-        <p class="eyebrow">{t('home.hero.kicker')}</p>
-        <h1>{t('home.hero.title')}</h1>
-        <p class="lead">{t('home.hero.text')}</p>
-        {
-          firstProject && (
-            <a class="btn" href={localizePath(lang, 'projects', slugOf(firstProject))}>
-              {t('home.hero.cta')} →
-            </a>
-          )
-        }
+        <p class="eyebrow">{copy.kicker}</p>
+        <h1>{copy.title}</h1>
+        <p class="lead">{copy.lead}</p>
+        <a class="btn" href={localizePath(lang, 'projects')}>{copy.cta} →</a>
+        <ul class="points">
+          {
+            copy.points.map(([icon, text]) => (
+              <li>
+                <span aria-hidden="true">{icon}</span>
+                {text}
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span>💡</span><span>🤖</span><span>🧩</span>
@@ -37,72 +151,25 @@ const firstProject = projects[0];
     </div>
   </section>
 
-  <section class="container section">
-    <h2>{t('home.pillars.title')}</h2>
-    <div class="grid grid-3">
-      <Card icon="💭" href={localizePath(lang, 'blog')} title={t('nav.blog')} description={t('home.pillar.blog.text')} />
-      <Card icon="🛠️" href={localizePath(lang, 'projects')} title={t('nav.projects')} description={t('home.pillar.projects.text')} />
-      <Card icon="🎮" href={localizePath(lang, 'games')} title={t('nav.games')} description={t('home.pillar.games.text')} />
-    </div>
-  </section>
-
-  <section class="container section">
-    <div class="cta-band">
-      <div>
-        <p class="eyebrow">🏫 {t('home.schools.kicker')}</p>
-        <h2>{t('home.schools.title')}</h2>
-        <p>{t('home.schools.text')}</p>
-      </div>
-      <a class="btn" href={localizePath(lang, 'schools')}>{t('home.schools.cta')} →</a>
-    </div>
-  </section>
-
-  <section class="container section">
-    <div class="section-head">
-      <h2>{t('home.latest.blog')}</h2>
-      <a href={localizePath(lang, 'blog')}>{t('home.all')} →</a>
-    </div>
-    <div class="grid grid-3">
+  <div class="container section home-story">
+    {
+      copy.story.map((s) => (
+        <section class="story">
+          <h2>{s.h}</h2>
+          {s.p.map((text) => <p set:html={text} />)}
+        </section>
+      ))
+    }
+    <section class="story faq">
+      <h2>{copy.faqTitle}</h2>
       {
-        posts.map((p) => (
-          <Card
-            href={localizePath(lang, 'blog', slugOf(p))}
-            title={p.data.title}
-            description={p.data.description}
-            eyebrow={formatDate(p.data.pubDate, lang)}
-          />
+        copy.faq.map(([q, ans]) => (
+          <>
+            <h3>{q}</h3>
+            <p>{ans}</p>
+          </>
         ))
       }
-    </div>
-  </section>
-
-  <section class="container section">
-    <div class="section-head">
-      <h2>{t('home.latest.projects')}</h2>
-      <a href={localizePath(lang, 'projects')}>{t('home.all')} →</a>
-    </div>
-    <div class="grid grid-3">
-      {
-        projects.map((p) => (
-          <Card
-            href={localizePath(lang, 'projects', slugOf(p))}
-            title={p.data.title}
-            description={p.data.description}
-            meta={[`${t('meta.age')} ${p.data.age}`, p.data.duration]}
-          />
-        ))
-      }
-      {
-        games.slice(0, 1).map((g) => (
-          <Card
-            icon={g.icon}
-            href={localizePath(lang, 'games', g.slug)}
-            eyebrow={t('nav.games')}
-            title={g.title[lang]}
-            description={g.description[lang]}
-          />
-        ))
-      }
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>

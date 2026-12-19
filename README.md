@@ -65,14 +65,22 @@ Manuell anstoßen geht unter **Actions → Deploy to GitHub Pages → Run workfl
 Einmalige Einrichtung: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 Steht die Quelle auf „Deploy from a branch“, baut GitHub zusätzlich mit Jekyll und dieser Lauf schlägt fehl.
 
-- Ohne eigene Domain: https://ljstroemsdoerfer.github.io/ai-for-parents/
-- Eigene Domain: unter **Settings → Pages → Custom domain** eintragen und beim Registrar DNS setzen
-  (A-Records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` als CNAME auf `ljstroemsdoerfer.github.io`).
-  Adresse und Basispfad passen sich beim nächsten Deployment automatisch an.
+- Eigene Domain: **https://ai4parents.de** (registriert bei checkdomain). In **Settings → Pages → Custom domain**
+  steht `ai4parents.de`, „Enforce HTTPS“ ist an. `public/CNAME` hält die Domain zusätzlich im Repo fest.
+  DNS bei checkdomain: A-Records für `@` auf `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  (optional AAAA auf `2606:50c0:8000::153` bis `2606:50c0:8003::153`), `www` als CNAME auf `ljstroemsdoerfer.github.io`.
+- Adresse und Basispfad kommen beim Build aus den Pages-Einstellungen. Ohne verbundene Domain läuft die Seite
+  weiter unter https://ljstroemsdoerfer.github.io/ai-for-parents/. Nach einer Domain-Änderung einmal neu deployen.
 - Interne Links immer über `localizePath()` oder `withBase()` aus `src/i18n/utils.ts` bauen, damit sie auch unter dem Unterpfad funktionieren.
 
 ## Vor dem Livegang
 
 - [ ] Impressum und Datenschutz mit echten Angaben füllen (`src/pages/impressum.astro`, `src/pages/datenschutz.astro`)
-- [ ] Eigene Domain in den Pages-Einstellungen verbinden
+- [ ] Eigene Domain in den Pages-Einstellungen verbinden (ai4parents.de)
 - [ ] Beispielinhalte ersetzen
+
+## Design
+
+Das Design ist in `DESIGN.md` beschrieben, die Produktgrundlagen in `PRODUCT.md`.
+Der Design-Skill [Impeccable](https://github.com/pbakaus/impeccable) liegt unter `.claude/skills/impeccable/`
+und steht damit in jeder Claude-Code-Sitzung in diesem Repo als `/impeccable` zur Verfügung.

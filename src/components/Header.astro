@@ -11,9 +11,11 @@ const t = useTranslations(lang);
 const other: Lang = lang === 'de' ? 'en' : 'de';
 
 const nav: { section: Section; label: string }[] = [
+  { section: 'home', label: t('nav.home') },
   { section: 'blog', label: t('nav.blog') },
   { section: 'projects', label: t('nav.projects') },
   { section: 'games', label: t('nav.games') },
+  { section: 'keynotes', label: t('nav.keynotes') },
   { section: 'schools', label: t('nav.schools') },
   { section: 'about', label: t('nav.about') },
 ];
@@ -31,9 +33,10 @@ const path = Astro.url.pathname;
         {
           nav.map(({ section, label }) => {
             const href = localizePath(lang, section);
+            const current = section === 'home' ? path === href || path === href.replace(/\/$/, '') : path.startsWith(href);
             return (
               <li>
-                <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+                <a href={href} aria-current={current ? 'page' : undefined}>
                   {label}
                 </a>
               </li>

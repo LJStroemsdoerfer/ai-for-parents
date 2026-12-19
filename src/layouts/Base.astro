@@ -3,7 +3,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Lang } from '../i18n/ui';
-import { useTranslations, withBase } from '../i18n/utils';
+import { localizePath, useTranslations, withBase } from '../i18n/utils';
+import { LINKEDIN_URL } from '../data/social';
 
 interface Props {
   lang: Lang;
@@ -11,15 +12,77 @@ interface Props {
   description?: string;
   /** URL der gleichen Seite in der anderen Sprache (für Umschalter und hreflang) */
   alternate: string;
+  /** false, wenn es keine echte Übersetzung gibt (dann kein hreflang auf eine fremde Seite) */
+  hasAlternate?: boolean;
+  /** Artikel (Gedanken, Bauanleitungen) bekommen og:type=article und BlogPosting-Daten */
+  article?: { published: Date; modified?: Date };
 }
 
-const { lang, title, description, alternate } = Astro.props;
+const { lang, title, description, alternate, hasAlternate = true, article } = Astro.props;
 const t = useTranslations(lang);
-const fullTitle = title ? `${title} · ${t('site.title')}` : `${t('site.title')} · ${t('home.hero.kicker')}`;
+const brand = t('site.title');
+// Marke nur anhängen, wenn der Titel dann noch in die Google-Anzeige passt (~60 Zeichen)
+const fullTitle = title
+  ? (title.length + brand.length + 3 <= 60 ? `${title} · ${brand}` : title)
+  : `${brand} · ${t('site.seoTitle')}`;
 const desc = description ?? t('site.tagline');
 const otherLang = lang === 'de' ? 'en' : 'de';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alternateUrl = new URL(withBase(alternate), Astro.site);
+const deUrl = lang === 'de' ? canonical : alternateUrl;
+const ogImage = new URL(withBase('/og-image.png'), Astro.site);
+const homeUrl = new URL(localizePath(lang), Astro.site);
+const isHome = canonical.href === homeUrl.href;
+
+const publisher = {
+  '@type': 'Organization',
+  '@id': new URL(withBase('/#organization'), Astro.site).href,
+  name: brand,
+  url: new URL(withBase('/'), Astro.site).href,
+  logo: ogImage.href,
+  sameAs: [LINKEDIN_URL],
+};
+const author = {
+  '@type': 'Person',
+  '@id': new URL(withBase('/ueber/#person'), Astro.site).href,
+  name: 'Lukas Jan Stroemsdoerfer',
+  url: new URL(withBase('/ueber/'), Astro.site).href,
+};
+const jsonLd: Record<string, unknown>[] = [];
+const aboutUrl = new URL(localizePath(lang, 'about'), Astro.site);
+if (canonical.href === aboutUrl.href) {
+  jsonLd.push({
+    ...author,
+    jobTitle: lang === 'de' ? 'KI-Praktiker' : 'AI practitioner',
+    description: desc,
+    homeLocation: { '@type': 'Place', name: 'Wiesbaden' },
+    knowsAbout: ['Künstliche Intelligenz', 'KI für Kinder', 'Medienkompetenz', 'Data Science'],
+  });
+}
+if (isHome) {
+  jsonLd.push(publisher, {
+    '@type': 'WebSite',
+    name: brand,
+    url: homeUrl.href,
+    inLanguage: lang,
+    description: desc,
+    publisher: { '@id': publisher['@id'] },
+  });
+}
+if (article) {
+  jsonLd.push({
+    '@type': 'BlogPosting',
+    headline: title,
+    description: desc,
+    url: canonical.href,
+    inLanguage: lang,
+    image: ogImage.href,
+    datePublished: article.published.toISOString(),
+    dateModified: (article.modified ?? article.published).toISOString(),
+    author,
+    publisher,
+  });
+}
 ---
 
 <!doctype html>
@@ -31,11 +94,34 @@ const alternateUrl = new URL(withBase(alternate), Astro.site);
     <meta name="description" content={desc} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" hreflang={otherLang} href={alternateUrl} />
+    {
+      hasAlternate && (
+        <>
+          <link rel="alternate" hreflang={lang} href={canonical} />
+          <link rel="alternate" hreflang={otherLang} href={alternateUrl} />
+          <link rel="alternate" hreflang="x-default" href={deUrl} />
+        </>
+      )
+    }
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    {
+      jsonLd.length > 0 && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })}
+        />
+      )
+    }
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

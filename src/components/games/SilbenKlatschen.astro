@@ -1,0 +1,141 @@
+---
+/**
+ * Silben klatschen: Ein Wort wird vorgesprochen, das Kind klatscht mit
+ * und tippt an, wie oft es geklatscht hat. Danach wird das Wort in Silben gezeigt.
+ */
+import type { Lang } from '../../i18n/ui';
+import QuizShell from './QuizShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// Silben mit Bindestrich getrennt. Höchstens 4 Silben, damit es für Kita-Kinder machbar bleibt.
+const words = {
+  de: [
+    ['🐶', 'Hund'],
+    ['🐭', 'Maus'],
+    ['🐟', 'Fisch'],
+    ['⭐', 'Stern'],
+    ['🌳', 'Baum'],
+    ['🚗', 'Au-to'],
+    ['🍎', 'Ap-fel'],
+    ['🐱', 'Kat-ze'],
+    ['☀️', 'Son-ne'],
+    ['🐰', 'Ha-se'],
+    ['🍌', 'Ba-na-ne'],
+    ['🍅', 'To-ma-te'],
+    ['🚀', 'Ra-ke-te'],
+    ['🦒', 'Gi-raf-fe'],
+    ['🐘', 'E-le-fant'],
+    ['🐊', 'Kro-ko-dil'],
+    ['🍍', 'A-na-nas'],
+    ['🦋', 'Schmet-ter-ling'],
+    ['🧸', 'Ted-dy-bär'],
+    ['🐧', 'Pin-gu-in'],
+    ['🍫', 'Scho-ko-la-de'],
+    ['🌈', 'Re-gen-bo-gen'],
+    ['🥑', 'A-vo-ca-do'],
+  ],
+  en: [
+    ['🐶', 'Dog'],
+    ['☀️', 'Sun'],
+    ['🐟', 'Fish'],
+    ['⭐', 'Star'],
+    ['🦆', 'Duck'],
+    ['🍎', 'Ap-ple'],
+    ['🐯', 'Ti-ger'],
+    ['🚀', 'Rock-et'],
+    ['🐰', 'Rab-bit'],
+    ['🍕', 'Piz-za'],
+    ['🍌', 'Ba-na-na'],
+    ['🐘', 'El-e-phant'],
+    ['🦕', 'Di-no-saur'],
+    ['🦋', 'But-ter-fly'],
+    ['🦘', 'Kan-ga-roo'],
+    ['🥑', 'Av-o-ca-do'],
+    ['🍉', 'Wa-ter-mel-on'],
+    ['🐛', 'Cat-er-pil-lar'],
+    ['🚁', 'Hel-i-cop-ter'],
+  ],
+}[lang].map(([emoji, parts]) => ({ emoji, syllables: (parts as string).split('-') }));
+
+const text = {
+  de: {
+    ask: 'Klatsch mit: {word}. Wie oft hast du geklatscht?',
+    right: '{slow}. {n} Silben!',
+    rightOne: '{word}. Nur eine Silbe!',
+    wrong: 'Klatsch nochmal mit, ganz langsam: {slow}.',
+    clap: 'Mal klatschen',
+    slow: 'Langsam vorsprechen',
+  },
+  en: {
+    ask: 'Clap along: {word}. How many claps?',
+    right: '{slow}. {n} syllables!',
+    rightOne: '{word}. Just one syllable!',
+    wrong: 'Clap again, really slowly: {slow}.',
+    clap: 'claps',
+    slow: 'Say it slowly',
+  },
+}[lang];
+---
+
+<QuizShell lang={lang} name="silben-klatschen" config={{ words, text }} />
+
+<script>
+  import { deck, readConfig, runQuiz, type QuizStrings } from '../../games/quiz';
+
+  interface Word {
+    emoji: string;
+    syllables: string[];
+  }
+  interface Config {
+    words: Word[];
+    text: Record<'ask' | 'right' | 'rightOne' | 'wrong' | 'clap' | 'slow', string>;
+    strings: QuizStrings;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-quiz="silben-klatschen"]');
+  if (root) {
+    const { words, text, strings } = readConfig<Config>(root);
+    const next = deck(words);
+
+    runQuiz(root, {
+      rounds: 8,
+      strings,
+      makeRound() {
+        const w = next();
+        const n = w.syllables.length;
+        const word = w.syllables.join('');
+        // Mit Komma getrennt spricht die Sprachausgabe die Silben mit kleiner Pause.
+        const slow = w.syllables.map((s) => s.toLowerCase()).join(', ');
+        const fill = (t: string) =>
+          t.replaceAll('{word}', word).replaceAll('{slow}', slow).replaceAll('{n}', String(n));
+        return {
+          stage: `<div class="qz-big">${w.emoji}</div>
+            <p class="qz-word" data-word>${word}</p>
+            <button type="button" class="bm-chip" data-slow>🐢 ${text.slow}</button>`,
+          ask: fill(text.ask),
+          right: fill(n === 1 ? text.rightOne : text.right),
+          wrong: fill(text.wrong),
+          options: [1, 2, 3, 4].map((k) => ({
+            html: `<span class="qz-claps" aria-hidden="true">${'👏'.repeat(k)}</span><span class="qz-small">${k}</span>`,
+            label: `${k} ${text.clap}`,
+            correct: k === n,
+          })),
+          mount(stage, api) {
+            stage.querySelector('[data-slow]')?.addEventListener('click', () => api.say(slow, { rate: 0.6 }));
+          },
+          afterAnswer(stage) {
+            const el = stage.querySelector('[data-word]');
+            if (el)
+              el.innerHTML = w.syllables
+                .map((s, i) => `<span class="qz-syl qz-syl-${i % 4}">${s}</span>`)
+                .join('<span class="qz-dot">·</span>');
+          },
+        };
+      },
+    });
+  }
+</script>

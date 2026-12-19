@@ -1,0 +1,230 @@
+---
+/** Über mich: Profil, Beruf, Motivation, Fähigkeiten, Ansatz, Kontakt. */
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+import { localizePath, otherLang, withBase } from '../i18n/utils';
+import { LINKEDIN_URL } from '../data/social';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const c = {
+  de: {
+    title: 'Über mich',
+    intro: 'Warum ich als Papa und KI-Praktiker diese Seite mache.',
+    name: 'Hi, ich bin Lukas.',
+    role: 'Papa · KI-Praktiker · Wiesbaden',
+    hello:
+      'Ich bin Papa und beschäftige mich beruflich jeden Tag mit Künstlicher Intelligenz. Auf dieser Seite bringe ich beides zusammen und gehe einer Frage nach, die mich nicht mehr loslässt: Wie bereiten wir als Eltern unsere Kinder aufs Zeitalter mit KI vor?',
+    jobTitle: 'Was ich beruflich mache',
+    job: [
+      'Ich arbeite seit vielen Jahren mit Daten und KI. Mein Job ist es, KI aus der Theorie in die Praxis zu bringen: dort, wo sie Menschen wirklich Arbeit abnimmt und bessere Entscheidungen möglich macht.',
+      'Dabei sehe ich jeden Tag zwei Dinge. Wie schnell sich Arbeit gerade verändert: Aufgaben, die gestern noch Tage gedauert haben, sind mit KI heute in Stunden erledigt. Und wie groß der Unterschied zwischen Menschen ist, die gelernt haben, mit KI zu arbeiten, und denen, die es nicht gelernt haben. Es ist selten eine Frage des Tools, fast immer eine Frage der Fähigkeit.',
+    ],
+    jobCards: [
+      ['🛠️', 'Entwickeln', 'Ich baue KI-Lösungen, vom ersten Prototyp bis zum Einsatz im Alltag.'],
+      ['🧭', 'Einordnen', 'Ich bewerte, wo KI wirklich hilft, wo sie Grenzen hat und welche Risiken man im Blick haben muss.'],
+      ['🤝', 'Befähigen', 'Ich begleite Teams dabei, KI sinnvoll und verantwortungsvoll in ihre Arbeit zu holen.'],
+    ],
+    teachTitle: 'Lehre, Keynotes und Vorträge',
+    teach: [
+      'Wissen weiterzugeben macht mir genauso viel Freude wie KI zu bauen. Ich habe schon viel unterrichtet: an der Uni und an der DHBW, in Vorlesungen, Seminaren und Workshops rund um Daten und KI.',
+      'Gerne komme ich auch zu euch: als Keynote-Speaker auf Konferenzen und Firmenevents oder mit einem Vortrag für Elternabende, Schulen und Vereine. Die Themen reichen von KI in der Praxis bis zur Frage, wie wir Kinder gut aufs Zeitalter mit KI vorbereiten.',
+    ],
+    teachCards: [
+      ['🎓', 'Uni & DHBW', 'Lehre an Hochschulen: verständlich, praxisnah und mit vielen Beispielen aus dem Berufsalltag.'],
+      ['🎤', 'Keynotes', 'Impulsvorträge für Konferenzen, Unternehmen und Teams, die verstehen wollen, was KI verändert.'],
+      ['👨‍👩‍👧', 'Vorträge für Eltern', 'Für Elternabende, Schulen und Vereine: KI verstehen und Kinder gut begleiten.'],
+    ],
+    teachCta: 'Alle Themen, sortiert nach Zielgruppe, findest du unter Keynotes.',
+    teachBtn: 'Zu den Keynotes',
+    whyTitle: 'Warum mir das Thema so wichtig ist',
+    quote: 'Ein riesiger Erfolgsfaktor für unsere Kinder wird sein, mit KI effizient zu sein. Dafür müssen sie wissen, wie man mit KI interagiert.',
+    why: [
+      'KI ist schon heute allgegenwärtig, und für unsere Kinder wird sie es noch viel mehr sein. Sie werden mit KI lernen, mit KI arbeiten und mit KI Probleme lösen, die wir uns heute noch gar nicht vorstellen können.',
+      'Effizient mit KI zu sein heißt dabei nicht, dass die Maschine die Hausaufgaben macht. Es heißt, eigene Ideen schneller und besser umzusetzen, Fragen klar zu formulieren, Ergebnisse kritisch zu prüfen und am Ende selbst zu entscheiden.',
+      'Das bringt Kindern niemand automatisch bei. Die Schule wird nachziehen, aber langsamer, als sich die Technik entwickelt. Deshalb sehe ich uns Eltern in der Pflicht, und zugleich in einer großartigen Rolle: Wir können mit unseren Kindern gemeinsam neugierig sein, ausprobieren, Fehler machen und darüber reden.',
+      'Mir ist dabei wichtig, weder Panik noch blinden Jubel zu verbreiten. KI hat Grenzen und Risiken, und Kinder brauchen Schutz, echte Freundschaften und genug analoge Kindheit. Aber Wegschauen ist keine Lösung. Kinder, die KI verstehen, können sie besser nutzen und sind ihr weniger ausgeliefert.',
+    ],
+    skillsTitle: 'Was Kinder aus meiner Sicht lernen sollten',
+    skills: [
+      ['Verstehen', 'Was KI ist, wie sie lernt und warum sie sich manchmal irrt. Ohne Magie, ohne Angst.'],
+      ['Gut fragen', 'Klar beschreiben, was man will, Beispiele geben, nachschärfen. Der Kern im Umgang mit KI.'],
+      ['Kritisch prüfen', 'Antworten hinterfragen, Fakten checken, die eigene Meinung behalten.'],
+      ['Selbst gestalten', 'KI als Werkzeug nutzen, um eigene Ideen umzusetzen, statt nur zu konsumieren.'],
+    ],
+    approachTitle: 'Mein Ansatz',
+    approach: [
+      ['👨‍👧', 'Gemeinsam', 'Kinder nicht von KI fernhalten, aber auch nicht damit allein lassen. Am meisten lernen sie, wenn wir danebensitzen und mitmachen.'],
+      ['✂️', 'Praktisch', 'Lieber einen Nachmittag lang etwas bauen als zehn Regeln aufstellen. Darum gibt es hier vor allem Bauanleitungen und Spiele.'],
+      ['🔍', 'Neugierig', 'Fragen stellen, ausprobieren, staunen und auch mal scheitern. Genau so funktioniert gutes Lernen mit KI.'],
+    ],
+    contactTitle: 'Lass uns austauschen',
+    contact: 'Fragen, Ideen oder eigene Erfahrungen mit KI in der Familie? Schreib mir gern über das Kontaktformular. Die Seite ist kostenlos und werbefrei. Wenn sie dir hilft, freue ich mich über Unterstützung.',
+    linkedin: 'Neue Artikel, Bauanleitungen und Spiele teile ich auch auf LinkedIn. Folge AI for Parents dort, dann verpasst du nichts.',
+    linkedinBtn: 'Auf LinkedIn folgen',
+    contactBtn: 'Kontakt',
+    supportBtn: 'Unterstützen',
+  },
+  en: {
+    title: 'About me',
+    intro: 'Why I run this site as a dad and an AI practitioner.',
+    name: "Hi, I'm Lukas.",
+    role: 'Dad · AI practitioner · Wiesbaden, Germany',
+    hello:
+      "I'm a dad and I work with artificial intelligence every day. On this site I bring both together and follow a question I can't let go of: How do we, as parents, prepare our kids for the age of AI?",
+    jobTitle: 'What I do for a living',
+    job: [
+      'I have worked with data and AI for many years. My job is to take AI from theory into practice: to the places where it really takes work off people’s hands and enables better decisions.',
+      'Every day I see two things. How fast work is changing: tasks that took days yesterday get done in hours with AI today. And how big the gap is between people who have learned to work with AI and those who haven’t. It is rarely about the tool and almost always about the skill.',
+    ],
+    jobCards: [
+      ['🛠️', 'Build', 'I build AI solutions, from the first prototype to everyday use.'],
+      ['🧭', 'Assess', 'I evaluate where AI really helps, where its limits are and which risks to keep in mind.'],
+      ['🤝', 'Enable', 'I help teams bring AI into their work sensibly and responsibly.'],
+    ],
+    teachTitle: 'Teaching, keynotes and talks',
+    teach: [
+      'Sharing knowledge is as much fun for me as building AI. I have taught a lot: at university and at DHBW (Baden-Wuerttemberg Cooperative State University), in lectures, seminars and workshops on data and AI.',
+      'I am also happy to come to you: as a keynote speaker at conferences and company events, or with a talk for parent evenings, schools and clubs. Topics range from AI in practice to how we can prepare our kids well for the age of AI.',
+    ],
+    teachCards: [
+      ['🎓', 'University & DHBW', 'Teaching at universities: clear, practical and full of examples from real work.'],
+      ['🎤', 'Keynotes', 'Talks for conferences, companies and teams who want to understand what AI is changing.'],
+      ['👨‍👩‍👧', 'Talks for parents', 'For parent evenings, schools and clubs: understand AI and guide kids well.'],
+    ],
+    teachCta: 'You can find all topics, sorted by audience, under Keynotes.',
+    teachBtn: 'See the keynotes',
+    whyTitle: 'Why this matters so much to me',
+    quote: 'Being effective with AI will be a huge success factor for our kids. For that, they need to know how to interact with AI.',
+    why: [
+      'AI is already everywhere, and for our kids it will be even more so. They will learn with AI, work with AI and use it to solve problems we can’t even imagine yet.',
+      'Being effective with AI does not mean the machine does the homework. It means turning your own ideas into reality faster and better, asking clear questions, checking results critically and making your own decisions in the end.',
+      'Nobody teaches kids that automatically. Schools will catch up, but more slowly than the technology moves. That is why I think we parents have a duty here, and a wonderful role too: we can be curious together with our kids, try things out, make mistakes and talk about them.',
+      'I don’t want to spread panic or blind enthusiasm. AI has limits and risks, and kids need protection, real friendships and plenty of offline childhood. But looking away is no solution. Kids who understand AI can use it better and are less at its mercy.',
+    ],
+    skillsTitle: 'What I think kids should learn',
+    skills: [
+      ['Understand', 'What AI is, how it learns and why it is sometimes wrong. No magic, no fear.'],
+      ['Ask well', 'Describe clearly what you want, give examples, refine. The core of working with AI.'],
+      ['Think critically', 'Question answers, check facts, keep your own opinion.'],
+      ['Create', 'Use AI as a tool to bring your own ideas to life instead of just consuming.'],
+    ],
+    approachTitle: 'My approach',
+    approach: [
+      ['👨‍👧', 'Together', 'Don’t keep kids away from AI, but don’t leave them alone with it either. They learn most when we sit next to them and join in.'],
+      ['✂️', 'Hands-on', 'Better to build something for an afternoon than to set up ten rules. That is why this site is mostly projects and games.'],
+      ['🔍', 'Curious', 'Ask questions, try things, be amazed and fail sometimes. That is exactly how good learning with AI works.'],
+    ],
+    contactTitle: "Let's talk",
+    contact: 'Questions, ideas or your own experiences with AI in the family? Feel free to write to me using the contact form. The site is free and ad-free. If it helps you, I appreciate your support.',
+    linkedin: 'I also share new articles, projects and games on LinkedIn. Follow AI for Parents there so you don’t miss anything.',
+    linkedinBtn: 'Follow on LinkedIn',
+    contactBtn: 'Contact',
+    supportBtn: 'Support',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={c.title} description={c.intro} alternate={localizePath(otherLang(lang), 'about')}>
+  <section class="hero about-hero">
+    <div class="container about-head">
+      <img
+        class="avatar avatar-photo"
+        src={withBase('/images/lukas.jpg')}
+        alt={lang === 'de' ? 'Foto von Lukas' : 'Photo of Lukas'}
+        width="480"
+        height="480"
+      />
+      <div>
+        <p class="eyebrow">{c.role}</p>
+        <h1>{c.name}</h1>
+        <p class="lead">{c.hello}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.jobTitle}</h2>
+    <div class="story">{c.job.map((p) => <p>{p}</p>)}</div>
+    <div class="grid grid-fit">
+      {
+        c.jobCards.map(([icon, title, text]) => (
+          <div class="card card-static">
+            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.teachTitle}</h2>
+    <div class="story">{c.teach.map((p) => <p>{p}</p>)}</div>
+    <div class="grid grid-fit">
+      {
+        c.teachCards.map(([icon, title, text]) => (
+          <div class="card card-static">
+            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="teach-cta">{c.teachCta}</p>
+    <div class="btn-row">
+      <a class="btn" href={localizePath(lang, 'keynotes')}>{c.teachBtn}</a>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.whyTitle}</h2>
+    <blockquote class="pullquote">{c.quote}</blockquote>
+    <div class="story">{c.why.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.skillsTitle}</h2>
+    <ol class="skills">
+      {
+        c.skills.map(([title, text]) => (
+          <li>
+            <strong>{title}</strong>
+            <span>{text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container section">
+    <h2>{c.approachTitle}</h2>
+    <div class="grid grid-fit">
+      {
+        c.approach.map(([icon, title, text]) => (
+          <div class="card card-static">
+            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section closing">
+    <h2>{c.contactTitle}</h2>
+    <p>{c.contact}</p>
+    <p>{c.linkedin}</p>
+    <div class="btn-row">
+      <a class="btn" href={LINKEDIN_URL} target="_blank" rel="noopener me">{c.linkedinBtn}</a>
+      <a class="btn btn-ghost" href={localizePath(lang, 'contact')}>{c.contactBtn}</a>
+      <a class="btn btn-ghost" href={localizePath(lang, 'support')}>{c.supportBtn}</a>
+    </div>
+  </section>
+</Base>
