@@ -1509,3 +1509,57 @@ h1 {
   font-size: 1.15rem;
   margin: 1.6rem 0 0.4rem;
 }
+/* ---------- Für Schulen ---------- */
+.hero-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+.grid-4 {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.facts dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.sub-head {
+  margin-top: 2rem;
+}
+.level-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+}
+.level-pills li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  box-shadow: var(--shadow);
+}
+.cta-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: calc(var(--radius) * 1.5);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.cta-band h2 {
+  margin: 0.2rem 0 0;
+}
+.cta-band p {
+  margin: 0.3rem 0 0;
+  opacity: 0.9;
+  max-width: 60ch;
+}
+.cta-band .eyebrow {
+  color: var(--sun);
+  opacity: 1;
+}

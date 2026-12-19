@@ -31,6 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Über die Seite',
     `- [Über mich](${url(localizePath('de', 'about'))})`,
     `- [Keynotes und Vorträge](${url(localizePath('de', 'keynotes'))}): Vorträge über KI für Elternabende, Schulen, Lehrkräfte und Unternehmen`,
+    `- [Für Schulen: Zertifikat „KI spielend lehren“](${url(localizePath('de', 'schools'))}): Online-Fortbildung für Lehrkräfte mit vier Modulen, angepasst an Klasse 1 bis Oberstufe`,
     `- [Kontakt](${url(localizePath('de', 'contact'))})`,
     '',
     '## Optional',
