@@ -54,6 +54,9 @@ const c = {
     ],
     forTitle: 'Für wen?',
     forText: 'Lehrkräfte aller Fächer, ohne Programmierkenntnisse, dazu Medienbeauftragte und Schulleitungen. Meist bucht die Schule für ihr Kollegium, auf Wunsch mit dem Kick-off als Pädagogischem Tag vor Ort.',
+    talksTitle: 'Vorträge und Elternabende',
+    talksText: 'Auch ohne Fortbildung möglich: ein Vortrag oder Elternabend dazu, wie Kinder und Familien gut mit KI umgehen, online oder vor Ort.',
+    talksLink: 'Über das Kontaktformular anfragen',
     askTitle: 'Interesse für eure Schule?',
     askText: 'Schreibt uns über das Kontaktformular, wie viele Lehrkräfte teilnehmen möchten und welche Klassenstufen ihr unterrichtet. Wir melden uns mit einem passenden Angebot.',
   },
@@ -95,6 +98,9 @@ const c = {
     ],
     forTitle: 'Who is it for?',
     forText: 'Teachers of all subjects, no coding skills needed, plus media coordinators and school leaders. Usually the school books it for its staff, optionally with the kick-off as an on-site training day. The course is currently held in German.',
+    talksTitle: 'Talks and parents’ evenings',
+    talksText: 'Also available without the training: a talk or parents’ evening on how children and families can handle AI well, online or on site.',
+    talksLink: 'Ask through the contact form',
     askTitle: 'Interested for your school?',
     askText: 'Send us a note through the contact form on how many teachers would like to join and which grades you teach. We will get back to you with a suitable offer.',
   },
@@ -183,6 +189,13 @@ const contact = localizePath(lang, 'contact');
   <section class="container section">
     <h2>{c.forTitle}</h2>
     <p class="lead">{c.forText}</p>
+  </section>
+
+  <section class="container section">
+    <h2>{c.talksTitle}</h2>
+    <p class="lead">
+      {c.talksText} <a href={contact}>{c.talksLink}</a>
+    </p>
   </section>
 
   <section class="container section">

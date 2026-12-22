@@ -28,18 +28,16 @@ const c = {
       ['🧭', 'Einordnen', 'Ich bewerte, wo KI wirklich hilft, wo sie Grenzen hat und welche Risiken man im Blick haben muss.'],
       ['🤝', 'Befähigen', 'Ich begleite Teams dabei, KI sinnvoll und verantwortungsvoll in ihre Arbeit zu holen.'],
     ],
-    teachTitle: 'Lehre, Keynotes und Vorträge',
+    teachTitle: 'Lehre und Vorträge',
     teach: [
       'Wissen weiterzugeben macht mir genauso viel Freude wie KI zu bauen. Ich habe schon viel unterrichtet: an der Uni und an der DHBW, in Vorlesungen, Seminaren und Workshops rund um Daten und KI.',
-      'Gerne komme ich auch zu euch: als Keynote-Speaker auf Konferenzen und Firmenevents oder mit einem Vortrag für Elternabende, Schulen und Vereine. Die Themen reichen von KI in der Praxis bis zur Frage, wie wir Kinder gut aufs Zeitalter mit KI vorbereiten.',
+      'Auf Anfrage halte ich auch Vorträge für Elternabende und Schulen. Im Mittelpunkt steht die Frage, wie wir Kinder gut aufs Zeitalter mit KI vorbereiten.',
     ],
     teachCards: [
       ['🎓', 'Uni & DHBW', 'Lehre an Hochschulen: verständlich, praxisnah und mit vielen Beispielen aus dem Berufsalltag.'],
-      ['🎤', 'Keynotes', 'Impulsvorträge für Konferenzen, Unternehmen und Teams, die verstehen wollen, was KI verändert.'],
-      ['👨‍👩‍👧', 'Vorträge für Eltern', 'Für Elternabende, Schulen und Vereine: KI verstehen und Kinder gut begleiten.'],
+      ['👨‍👩‍👧', 'Vorträge für Eltern', 'Für Elternabende und Schulen: KI verstehen und Kinder gut begleiten.'],
     ],
-    teachCta: 'Alle Themen, sortiert nach Zielgruppe, findest du unter Keynotes.',
-    teachBtn: 'Zu den Keynotes',
+    teachBtn: 'Vortrag anfragen',
     whyTitle: 'Warum mir das Thema so wichtig ist',
     quote: 'Ein riesiger Erfolgsfaktor für unsere Kinder wird sein, mit KI effizient zu sein. Dafür müssen sie wissen, wie man mit KI interagiert.',
     why: [
@@ -85,18 +83,16 @@ const c = {
       ['🧭', 'Assess', 'I evaluate where AI really helps, where its limits are and which risks to keep in mind.'],
       ['🤝', 'Enable', 'I help teams bring AI into their work sensibly and responsibly.'],
     ],
-    teachTitle: 'Teaching, keynotes and talks',
+    teachTitle: 'Teaching and talks',
     teach: [
       'Sharing knowledge is as much fun for me as building AI. I have taught a lot: at university and at DHBW (Baden-Wuerttemberg Cooperative State University), in lectures, seminars and workshops on data and AI.',
-      'I am also happy to come to you: as a keynote speaker at conferences and company events, or with a talk for parent evenings, schools and clubs. Topics range from AI in practice to how we can prepare our kids well for the age of AI.',
+      'On request I also give talks for parents’ evenings and schools. They focus on how we can prepare our kids well for the age of AI.',
     ],
     teachCards: [
       ['🎓', 'University & DHBW', 'Teaching at universities: clear, practical and full of examples from real work.'],
-      ['🎤', 'Keynotes', 'Talks for conferences, companies and teams who want to understand what AI is changing.'],
-      ['👨‍👩‍👧', 'Talks for parents', 'For parent evenings, schools and clubs: understand AI and guide kids well.'],
+      ['👨‍👩‍👧', 'Talks for parents', 'For parents’ evenings and schools: understand AI and guide kids well.'],
     ],
-    teachCta: 'You can find all topics, sorted by audience, under Keynotes.',
-    teachBtn: 'See the keynotes',
+    teachBtn: 'Request a talk',
     whyTitle: 'Why this matters so much to me',
     quote: 'Being effective with AI will be a huge success factor for our kids. For that, they need to know how to interact with AI.',
     why: [
@@ -176,9 +172,8 @@ const c = {
         ))
       }
     </div>
-    <p class="teach-cta">{c.teachCta}</p>
-    <div class="btn-row">
-      <a class="btn" href={localizePath(lang, 'keynotes')}>{c.teachBtn}</a>
+    <div class="btn-row teach-cta">
+      <a class="btn" href={localizePath(lang, 'contact')}>{c.teachBtn}</a>
     </div>
   </section>
 
