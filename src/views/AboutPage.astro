@@ -1,6 +1,8 @@
 ---
 /** Über mich: Profil, Beruf, Motivation, Fähigkeiten, Ansatz, Kontakt. */
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../lib/icons';
 import type { Lang } from '../i18n/ui';
 import { localizePath, otherLang, withBase } from '../i18n/utils';
 import { LINKEDIN_URL } from '../data/social';
@@ -24,9 +26,9 @@ const c = {
       'Dabei sehe ich jeden Tag zwei Dinge. Wie schnell sich Arbeit gerade verändert: Aufgaben, die gestern noch Tage gedauert haben, sind mit KI heute in Stunden erledigt. Und wie groß der Unterschied zwischen Menschen ist, die gelernt haben, mit KI zu arbeiten, und denen, die es nicht gelernt haben. Es ist selten eine Frage des Tools, fast immer eine Frage der Fähigkeit.',
     ],
     jobCards: [
-      ['🛠️', 'Entwickeln', 'Ich baue KI-Lösungen, vom ersten Prototyp bis zum Einsatz im Alltag.'],
-      ['🧭', 'Einordnen', 'Ich bewerte, wo KI wirklich hilft, wo sie Grenzen hat und welche Risiken man im Blick haben muss.'],
-      ['🤝', 'Befähigen', 'Ich begleite Teams dabei, KI sinnvoll und verantwortungsvoll in ihre Arbeit zu holen.'],
+      ['wrench', 'Entwickeln', 'Ich baue KI-Lösungen, vom ersten Prototyp bis zum Einsatz im Alltag.'],
+      ['compass', 'Einordnen', 'Ich bewerte, wo KI wirklich hilft, wo sie Grenzen hat und welche Risiken man im Blick haben muss.'],
+      ['handshake', 'Befähigen', 'Ich begleite Teams dabei, KI sinnvoll und verantwortungsvoll in ihre Arbeit zu holen.'],
     ],
     teachTitle: 'Lehre und Vorträge',
     teach: [
@@ -34,8 +36,8 @@ const c = {
       'Auf Anfrage halte ich auch Vorträge für Elternabende und Schulen. Im Mittelpunkt steht die Frage, wie wir Kinder gut aufs Zeitalter mit KI vorbereiten.',
     ],
     teachCards: [
-      ['🎓', 'Uni & DHBW', 'Lehre an Hochschulen: verständlich, praxisnah und mit vielen Beispielen aus dem Berufsalltag.'],
-      ['👨‍👩‍👧', 'Vorträge für Eltern', 'Für Elternabende und Schulen: KI verstehen und Kinder gut begleiten.'],
+      ['graduation-cap', 'Uni & DHBW', 'Lehre an Hochschulen: verständlich, praxisnah und mit vielen Beispielen aus dem Berufsalltag.'],
+      ['users', 'Vorträge für Eltern', 'Für Elternabende und Schulen: KI verstehen und Kinder gut begleiten.'],
     ],
     teachBtn: 'Vortrag anfragen',
     whyTitle: 'Warum mir das Thema so wichtig ist',
@@ -55,9 +57,9 @@ const c = {
     ],
     approachTitle: 'Mein Ansatz',
     approach: [
-      ['👨‍👧', 'Gemeinsam', 'Kinder nicht von KI fernhalten, aber auch nicht damit allein lassen. Am meisten lernen sie, wenn wir danebensitzen und mitmachen.'],
-      ['✂️', 'Praktisch', 'Lieber einen Nachmittag lang etwas bauen als zehn Regeln aufstellen. Darum gibt es hier vor allem Bauanleitungen und Spiele.'],
-      ['🔍', 'Neugierig', 'Fragen stellen, ausprobieren, staunen und auch mal scheitern. Genau so funktioniert gutes Lernen mit KI.'],
+      ['users', 'Gemeinsam', 'Kinder nicht von KI fernhalten, aber auch nicht damit allein lassen. Am meisten lernen sie, wenn wir danebensitzen und mitmachen.'],
+      ['scissors', 'Praktisch', 'Lieber einen Nachmittag lang etwas bauen als zehn Regeln aufstellen. Darum gibt es hier vor allem Bauanleitungen und Spiele.'],
+      ['search', 'Neugierig', 'Fragen stellen, ausprobieren, staunen und auch mal scheitern. Genau so funktioniert gutes Lernen mit KI.'],
     ],
     contactTitle: 'Lass uns austauschen',
     contact: 'Fragen, Ideen oder eigene Erfahrungen mit KI in der Familie? Schreib mir gern über das Kontaktformular. Die Seite ist kostenlos und werbefrei. Wenn sie dir hilft, freue ich mich über Unterstützung.',
@@ -79,9 +81,9 @@ const c = {
       'Every day I see two things. How fast work is changing: tasks that took days yesterday get done in hours with AI today. And how big the gap is between people who have learned to work with AI and those who haven’t. It is rarely about the tool and almost always about the skill.',
     ],
     jobCards: [
-      ['🛠️', 'Build', 'I build AI solutions, from the first prototype to everyday use.'],
-      ['🧭', 'Assess', 'I evaluate where AI really helps, where its limits are and which risks to keep in mind.'],
-      ['🤝', 'Enable', 'I help teams bring AI into their work sensibly and responsibly.'],
+      ['wrench', 'Build', 'I build AI solutions, from the first prototype to everyday use.'],
+      ['compass', 'Assess', 'I evaluate where AI really helps, where its limits are and which risks to keep in mind.'],
+      ['handshake', 'Enable', 'I help teams bring AI into their work sensibly and responsibly.'],
     ],
     teachTitle: 'Teaching and talks',
     teach: [
@@ -89,8 +91,8 @@ const c = {
       'On request I also give talks for parents’ evenings and schools. They focus on how we can prepare our kids well for the age of AI.',
     ],
     teachCards: [
-      ['🎓', 'University & DHBW', 'Teaching at universities: clear, practical and full of examples from real work.'],
-      ['👨‍👩‍👧', 'Talks for parents', 'For parents’ evenings and schools: understand AI and guide kids well.'],
+      ['graduation-cap', 'University & DHBW', 'Teaching at universities: clear, practical and full of examples from real work.'],
+      ['users', 'Talks for parents', 'For parents’ evenings and schools: understand AI and guide kids well.'],
     ],
     teachBtn: 'Request a talk',
     whyTitle: 'Why this matters so much to me',
@@ -110,9 +112,9 @@ const c = {
     ],
     approachTitle: 'My approach',
     approach: [
-      ['👨‍👧', 'Together', 'Don’t keep kids away from AI, but don’t leave them alone with it either. They learn most when we sit next to them and join in.'],
-      ['✂️', 'Hands-on', 'Better to build something for an afternoon than to set up ten rules. That is why this site is mostly projects and games.'],
-      ['🔍', 'Curious', 'Ask questions, try things, be amazed and fail sometimes. That is exactly how good learning with AI works.'],
+      ['users', 'Together', 'Don’t keep kids away from AI, but don’t leave them alone with it either. They learn most when we sit next to them and join in.'],
+      ['scissors', 'Hands-on', 'Better to build something for an afternoon than to set up ten rules. That is why this site is mostly projects and games.'],
+      ['search', 'Curious', 'Ask questions, try things, be amazed and fail sometimes. That is exactly how good learning with AI works.'],
     ],
     contactTitle: "Let's talk",
     contact: 'Questions, ideas or your own experiences with AI in the family? Feel free to write to me using the contact form. The site is free and ad-free. If it helps you, I appreciate your support.',
@@ -149,7 +151,7 @@ const c = {
       {
         c.jobCards.map(([icon, title, text]) => (
           <div class="card card-static">
-            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <div class="card-icon" aria-hidden="true"><Icon name={icon as IconName} size={26} /></div>
             <h3>{title}</h3>
             <p>{text}</p>
           </div>
@@ -165,7 +167,7 @@ const c = {
       {
         c.teachCards.map(([icon, title, text]) => (
           <div class="card card-static">
-            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <div class="card-icon" aria-hidden="true"><Icon name={icon as IconName} size={26} /></div>
             <h3>{title}</h3>
             <p>{text}</p>
           </div>
@@ -203,7 +205,7 @@ const c = {
       {
         c.approach.map(([icon, title, text]) => (
           <div class="card card-static">
-            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <div class="card-icon" aria-hidden="true"><Icon name={icon as IconName} size={26} /></div>
             <h3>{title}</h3>
             <p>{text}</p>
           </div>

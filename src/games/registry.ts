@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/ui';
+import type { IconName } from '../lib/icons';
 
 /**
  * Alle Games4Kids an einem Ort.
@@ -7,7 +8,7 @@ import type { Lang } from '../i18n/ui';
  */
 export interface Game {
   slug: string;
-  icon: string;
+  icon: IconName;
   age: string;
   title: Record<Lang, string>;
   description: Record<Lang, string>;
@@ -27,7 +28,7 @@ export const games: Game[] = [
   {
     slug: 'lernwelt',
     guide: { de: 'lernspiel-mit-ki-bauen', en: 'build-a-learning-game-with-ai' },
-    icon: '🧱',
+    icon: 'blocks',
     age: '4–8',
     embed: '/spiele/lernwelt/',
     playableIn: ['de'],
@@ -44,7 +45,7 @@ export const games: Game[] = [
   {
     slug: 'buchstaben-memory',
     guide: { de: 'buchstaben-memory-bauen', en: 'build-a-letter-memory' },
-    icon: '🔤',
+    icon: 'case-sensitive',
     age: '3–6',
     title: { de: 'Buchstaben-Memory', en: 'Letter Memory' },
     description: {
@@ -59,7 +60,7 @@ export const games: Game[] = [
   {
     slug: 'buchstaben-nachspuren',
     guide: { de: 'buchstaben-nachspuren-bauen', en: 'build-a-letter-tracing-game' },
-    icon: '✍️',
+    icon: 'pencil',
     age: '3–6',
     title: { de: 'Buchstaben nachspuren', en: 'Letter Tracing' },
     description: {
@@ -74,7 +75,7 @@ export const games: Game[] = [
   {
     slug: 'anlaut-zoo',
     guide: { de: 'anlaut-zoo-bauen', en: 'build-a-sound-zoo' },
-    icon: '🦁',
+    icon: 'paw-print',
     age: '3–6',
     title: { de: 'Anlaut-Zoo', en: 'Sound Zoo' },
     description: {
@@ -89,7 +90,7 @@ export const games: Game[] = [
   {
     slug: 'silben-klatschen',
     guide: { de: 'silben-klatschen-bauen', en: 'build-a-syllable-clapping-game' },
-    icon: '👏',
+    icon: 'hand',
     age: '4–6',
     title: { de: 'Silben klatschen', en: 'Clap the Syllables' },
     description: {
@@ -104,7 +105,7 @@ export const games: Game[] = [
   {
     slug: 'reim-paare',
     guide: { de: 'reim-paare-bauen', en: 'build-a-rhyming-game' },
-    icon: '🎵',
+    icon: 'music',
     age: '4–6',
     title: { de: 'Reim-Paare', en: 'Rhyme Pairs' },
     description: {
@@ -119,7 +120,7 @@ export const games: Game[] = [
   {
     slug: 'mengen-zahlen',
     guide: { de: 'mengen-und-zahlen-bauen', en: 'build-a-counting-game' },
-    icon: '🔢',
+    icon: 'hash',
     age: '3–6',
     title: { de: 'Mengen & Zahlen', en: 'Count & Match' },
     description: {
@@ -134,7 +135,7 @@ export const games: Game[] = [
   {
     slug: 'muster-fortsetzen',
     guide: { de: 'muster-spiel-bauen', en: 'build-a-pattern-game' },
-    icon: '🔁',
+    icon: 'repeat',
     age: '4–7',
     title: { de: 'Muster fortsetzen', en: 'Continue the Pattern' },
     description: {
@@ -149,7 +150,7 @@ export const games: Game[] = [
   {
     slug: 'schwimmt-oder-sinkt',
     guide: { de: 'schwimmt-oder-sinkt-bauen', en: 'build-a-float-or-sink-game' },
-    icon: '🛟',
+    icon: 'life-buoy',
     age: '4–8',
     title: { de: 'Schwimmt oder sinkt?', en: 'Float or Sink?' },
     description: {
@@ -164,7 +165,7 @@ export const games: Game[] = [
   {
     slug: 'gefuehle-erkennen',
     guide: { de: 'gefuehle-spiel-bauen', en: 'build-a-feelings-game' },
-    icon: '😊',
+    icon: 'smile',
     age: '3–7',
     title: { de: 'Gefühle erkennen', en: 'Name the Feeling' },
     description: {
@@ -179,7 +180,7 @@ export const games: Game[] = [
   {
     slug: 'sortier-roboter',
     guide: { de: 'sortier-roboter-bauen', en: 'build-a-sorting-robot' },
-    icon: '🤖',
+    icon: 'bot',
     age: '5–9',
     title: { de: 'Sortier-Roboter', en: 'Sorting Robot' },
     description: {

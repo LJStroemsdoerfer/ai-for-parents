@@ -5,6 +5,9 @@
  * damit Google versteht, worum es geht. Keine Karten oder Neueste-Listen, nur Text mit Links.
  */
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Illustration from '../components/Illustration.astro';
+import type { IconName } from '../lib/icons';
 import type { Lang } from '../i18n/ui';
 import { localizePath, otherLang } from '../i18n/utils';
 
@@ -23,9 +26,9 @@ const copy = {
     lead: 'KI wird für unsere Kinder so selbstverständlich wie für uns das Internet. Ob sie gut damit umgehen können, lernen sie am besten zu Hause, gemeinsam mit uns.',
     cta: 'Zu den Bauanleitungen',
     points: [
-      ['🌍', 'KI ist überall'],
-      ['🚀', 'Effizienz mit KI wird zum Erfolgsfaktor'],
-      ['🗣️', 'Kinder müssen lernen, mit KI zu interagieren'],
+      ['globe', 'KI ist überall'],
+      ['rocket', 'Effizienz mit KI wird zum Erfolgsfaktor'],
+      ['messages-square', 'Kinder müssen lernen, mit KI zu interagieren'],
     ],
     story: [
       {
@@ -76,9 +79,9 @@ const copy = {
     lead: 'AI will be as natural to our kids as the internet is to us. Whether they use it well is something they learn best at home, together with us.',
     cta: 'Go to the projects',
     points: [
-      ['🌍', 'AI is everywhere'],
-      ['🚀', 'Being effective with AI is a success factor'],
-      ['🗣️', 'Kids need to learn how to interact with AI'],
+      ['globe', 'AI is everywhere'],
+      ['rocket', 'Being effective with AI is a success factor'],
+      ['messages-square', 'Kids need to learn how to interact with AI'],
     ],
     story: [
       {
@@ -138,15 +141,15 @@ const copy = {
           {
             copy.points.map(([icon, text]) => (
               <li>
-                <span aria-hidden="true">{icon}</span>
+                <Icon name={icon as IconName} size={20} />
                 {text}
               </li>
             ))
           }
         </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span>💡</span><span>🤖</span><span>🧩</span>
+      <div class="hero-art">
+        <Illustration name="roboter-bausatz" />
       </div>
     </div>
   </section>

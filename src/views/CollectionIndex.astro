@@ -27,7 +27,7 @@ function metaFor(entry: (typeof entries)[number]): string[] {
 ---
 
 <Base lang={lang} title={title} description={intro} alternate={localizePath(otherLang(lang), section)}>
-  <PageIntro title={title} intro={intro} />
+  <PageIntro title={title} intro={intro} art={collection === 'blog' ? 'buecher' : 'laptop'} />
   <section class="container section">
     {entries.length === 0 && <p>{t('empty')}</p>}
     <div class="grid grid-3">

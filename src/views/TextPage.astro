@@ -2,6 +2,7 @@
 /** Einfache Textseite (Über, Impressum, Datenschutz). */
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import type { ComponentProps } from 'astro/types';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -9,12 +10,13 @@ interface Props {
   title: string;
   intro?: string;
   alternate: string;
+  art?: ComponentProps<typeof PageIntro>['art'];
 }
-const { lang, title, intro, alternate } = Astro.props;
+const { lang, title, intro, alternate, art } = Astro.props;
 ---
 
 <Base lang={lang} title={title} description={intro} alternate={alternate}>
-  <PageIntro title={title} intro={intro} />
+  <PageIntro title={title} intro={intro} art={art} />
   <section class="container prose-wrap">
     <div class="prose">
       <slot />

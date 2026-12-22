@@ -30,34 +30,40 @@ const project = entry.collection === 'projects' ? entry.data : undefined;
   hasAlternate={Boolean(translation)}
   article={{ published: entry.data.pubDate, modified: entry.data.updatedDate }}
 >
-  <article class="container prose-wrap">
-    <a class="back" href={localizePath(lang, section)}>← {t('post.back')}</a>
-    <header class="entry-head">
-      <p class="eyebrow">{t('meta.published')}: <time datetime={entry.data.pubDate.toISOString().slice(0, 7)}>{formatDate(entry.data.pubDate, lang)}</time></p>
-      <h1>{entry.data.title}</h1>
-      <p class="lead">{entry.data.description}</p>
-    </header>
+  <article>
+    <div class="page-intro">
+      <div class="container entry-intro">
+        <a class="back" href={localizePath(lang, section)}>← {t('post.back')}</a>
+        <header class="entry-head">
+          <p class="eyebrow">{t('meta.published')}: <time datetime={entry.data.pubDate.toISOString().slice(0, 7)}>{formatDate(entry.data.pubDate, lang)}</time></p>
+          <h1>{entry.data.title}</h1>
+          <p class="lead">{entry.data.description}</p>
+        </header>
+      </div>
+    </div>
 
-    {
-      project && (
-        <aside class="facts">
-          <dl>
-            <div><dt>{t('meta.age')}</dt><dd>{project.age}</dd></div>
-            <div><dt>{t('meta.duration')}</dt><dd>{project.duration}</dd></div>
-            <div><dt>{t('meta.difficulty')}</dt><dd>{t(`difficulty.${project.difficulty}`)}</dd></div>
-          </dl>
-          {project.materials.length > 0 && (
-            <>
-              <h2>{t('meta.materials')}</h2>
-              <ul>{project.materials.map((m) => <li>{m}</li>)}</ul>
-            </>
-          )}
-        </aside>
-      )
-    }
+    <div class="container prose-wrap">
+      {
+        project && (
+          <aside class="facts">
+            <dl>
+              <div><dt>{t('meta.age')}</dt><dd>{project.age}</dd></div>
+              <div><dt>{t('meta.duration')}</dt><dd>{project.duration}</dd></div>
+              <div><dt>{t('meta.difficulty')}</dt><dd>{t(`difficulty.${project.difficulty}`)}</dd></div>
+            </dl>
+            {project.materials.length > 0 && (
+              <>
+                <h2>{t('meta.materials')}</h2>
+                <ul>{project.materials.map((m) => <li>{m}</li>)}</ul>
+              </>
+            )}
+          </aside>
+        )
+      }
 
-    <div class="prose">
-      <Content />
+      <div class="prose">
+        <Content />
+      </div>
     </div>
   </article>
 </Base>
