@@ -1,12 +1,22 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import Illustration from './Illustration.astro';
+
 interface Props {
   title: string;
   intro?: string;
+  art?: ComponentProps<typeof Illustration>['name'];
 }
-const { title, intro } = Astro.props;
+const { title, intro, art } = Astro.props;
 ---
 
-<section class="page-intro container">
-  <h1>{title}</h1>
-  {intro && <p class="lead">{intro}</p>}
+<section class="page-intro">
+  <div class="container page-intro-inner">
+    <div>
+      <h1>{title}</h1>
+      {intro && <p class="lead">{intro}</p>}
+      <slot />
+    </div>
+    {art && <Illustration name={art} />}
+  </div>
 </section>

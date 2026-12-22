@@ -4,6 +4,8 @@
  * Texte und Links zur Lernplattform stehen in src/data/certificates.ts.
  */
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Illustration from '../components/Illustration.astro';
 import { certificates, platformUrl, type CertificateSection } from '../data/certificates';
 import type { Lang } from '../i18n/ui';
 import { localizePath, otherLang } from '../i18n/utils';
@@ -32,8 +34,8 @@ const contact = localizePath(lang, 'contact');
           <a class="btn btn-ghost" href={platformUrl[section]} rel="noopener">{c.login}</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        {c.art.map((icon) => <span>{icon}</span>)}
+      <div class="hero-art">
+        <Illustration name={c.art} />
       </div>
     </div>
   </section>
@@ -60,7 +62,7 @@ const contact = localizePath(lang, 'contact');
       {
         c.why.map(([icon, title, text]) => (
           <article class="card card-static">
-            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <div class="card-icon" aria-hidden="true"><Icon name={icon} size={26} /></div>
             <h3>{title}</h3>
             <p>{text}</p>
           </article>
@@ -69,14 +71,14 @@ const contact = localizePath(lang, 'contact');
     </div>
   </section>
 
-  <section class="container section">
+  <section class="container section band how">
     <h2>{c.howTitle}</h2>
     <p class="lead">{c.howLead}</p>
     <div class="grid grid-4">
       {
         c.modules.map(([icon, eyebrow, title, text]) => (
           <article class="card card-static">
-            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <div class="card-icon" aria-hidden="true"><Icon name={icon} size={26} /></div>
             <p class="eyebrow">{eyebrow}</p>
             <h3>{title}</h3>
             <p>{text}</p>
@@ -89,7 +91,8 @@ const contact = localizePath(lang, 'contact');
       {
         c.levels.map(([icon, grades, name]) => (
           <li>
-            <span aria-hidden="true">{icon}</span> <strong>{grades}</strong> · {name}
+            <Icon name={icon} size={22} />
+            <span><strong>{grades}</strong> · {name}</span>
           </li>
         ))
       }
