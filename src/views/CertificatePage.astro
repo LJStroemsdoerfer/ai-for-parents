@@ -1,0 +1,120 @@
+---
+/**
+ * Gemeinsame Vorlage für „Für Schulen“ und „Für Kitas“: stellt das Zertifikat vor und führt zur Anfrage.
+ * Texte und Links zur Lernplattform stehen in src/data/certificates.ts.
+ */
+import Base from '../layouts/Base.astro';
+import { certificates, platformUrl, type CertificateSection } from '../data/certificates';
+import type { Lang } from '../i18n/ui';
+import { localizePath, otherLang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  section: CertificateSection;
+}
+const { lang, section } = Astro.props;
+
+const c = certificates[section][lang];
+
+// Anfrage über das Kontaktformular
+const contact = localizePath(lang, 'contact');
+---
+
+<Base lang={lang} title={c.title} description={c.desc} alternate={localizePath(otherLang(lang), section)}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">{c.kicker}</p>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="hero-actions">
+          <a class="btn" href={contact}>{c.cta} →</a>
+          <a class="btn btn-ghost" href={platformUrl[section]} rel="noopener">{c.login}</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        {c.art.map((icon) => <span>{icon}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.factsTitle}</h2>
+    <div class="facts">
+      <dl>
+        {
+          c.facts.map(([k, v]) => (
+            <div>
+              <dd>{k}</dd>
+              <dt>{v}</dt>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.whyTitle}</h2>
+    <div class="grid grid-3">
+      {
+        c.why.map(([icon, title, text]) => (
+          <article class="card card-static">
+            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section">
+    <h2>{c.howTitle}</h2>
+    <p class="lead">{c.howLead}</p>
+    <div class="grid grid-4">
+      {
+        c.modules.map(([icon, eyebrow, title, text]) => (
+          <article class="card card-static">
+            <div class="card-icon" aria-hidden="true">{icon}</div>
+            <p class="eyebrow">{eyebrow}</p>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))
+      }
+    </div>
+    <h3 class="sub-head">{c.levelsTitle}</h3>
+    <ul class="level-pills">
+      {
+        c.levels.map(([icon, grades, name]) => (
+          <li>
+            <span aria-hidden="true">{icon}</span> <strong>{grades}</strong> · {name}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section">
+    <h2>{c.forTitle}</h2>
+    <p class="lead">{c.forText}</p>
+  </section>
+
+  <section class="container section">
+    <h2>{c.talksTitle}</h2>
+    <p class="lead">
+      {c.talksText} <a href={contact}>{c.talksLink}</a>
+    </p>
+  </section>
+
+  <section class="container section">
+    <div class="cta-band">
+      <div>
+        <h2>{c.askTitle}</h2>
+        <p>{c.askText}</p>
+      </div>
+      <a class="btn" href={contact}>{c.cta} →</a>
+    </div>
+  </section>
+</Base>
