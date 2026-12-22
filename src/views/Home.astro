@@ -167,10 +167,10 @@ const copy = {
       <h2>{copy.faqTitle}</h2>
       {
         copy.faq.map(([q, ans]) => (
-          <>
-            <h3>{q}</h3>
+          <details>
+            <summary><h3>{q}</h3></summary>
             <p>{ans}</p>
-          </>
+          </details>
         ))
       }
     </section>
