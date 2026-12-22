@@ -31,6 +31,7 @@ export const GET: APIRoute = async ({ site }) => {
     '## Über die Seite',
     `- [Über mich](${url(localizePath('de', 'about'))})`,
     `- [Für Schulen: Zertifikat „KI spielend lehren“](${url(localizePath('de', 'schools'))}): Online-Fortbildung für Lehrkräfte mit vier Modulen, angepasst an Klasse 1 bis Oberstufe, dazu Vorträge und Elternabende auf Anfrage`,
+    `- [Für Kitas: Zertifikat „KI spielend entdecken“](${url(localizePath('de', 'kitas'))}): Fortbildung für Erzieherinnen und Erzieher mit vier kurzen Modulen und 16 Spielen für Kinder von 4 bis 6 Jahren, ohne Bildschirm und ohne Lesen`,
     `- [Kontakt](${url(localizePath('de', 'contact'))})`,
     '',
     '## Optional',

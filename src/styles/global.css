@@ -173,6 +173,20 @@ h3,
   background: var(--sun);
 }
 
+/* Kleine Laptops: Reiter enger setzen, damit die Kopfzeile einzeilig bleibt */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .header-inner {
+    gap: 0.9rem;
+  }
+  .site-header nav ul {
+    gap: 0;
+  }
+  .site-header nav a {
+    padding-inline: 0.55rem;
+    font-size: 0.95rem;
+  }
+}
+
 .lang-switch {
   font-weight: 800;
   border: 2px solid var(--ink);
