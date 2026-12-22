@@ -65,6 +65,23 @@ h1 {
   margin: 0.2em 0 0.4em;
 }
 
+/* Lange Wörter umbrechen, statt sie auf schmalen Handys überstehen zu lassen */
+h1,
+h2,
+h3,
+.prose {
+  overflow-wrap: break-word;
+}
+@media (max-width: 400px) {
+  h1 {
+    font-size: min(2rem, 8.1vw);
+  }
+  .prose h2,
+  .prose h3 {
+    hyphens: auto;
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 3px;
