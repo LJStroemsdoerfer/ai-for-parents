@@ -1,8 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SHOW_CERTIFICATE_PAGES } from './src/data/visibility.ts';
 
 const base = process.env.BASE_PATH || '/';
+const certificatePages = ['/fuer-schulen/', '/fuer-kitas/', '/en/for-schools/', '/en/for-preschools/'];
 const withBase = (path) => `${base.replace(/\/$/, '')}${path}`;
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -14,16 +16,17 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   output: 'static',
-  // Die Keynotes-Seite gibt es nicht mehr; alte Links führen zu „Für Schulen“.
+  // Die Keynotes-Seite gibt es nicht mehr; alte Links führen zu „Für Schulen“, solange ausgeblendet zur Startseite.
   redirects: {
-    '/keynotes/': withBase('/fuer-schulen/'),
-    '/en/keynotes/': withBase('/en/for-schools/'),
+    '/keynotes/': withBase(SHOW_CERTIFICATE_PAGES ? '/fuer-schulen/' : '/'),
+    '/en/keynotes/': withBase(SHOW_CERTIFICATE_PAGES ? '/en/for-schools/' : '/en/'),
   },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'de', locales: { de: 'de-DE', en: 'en-US' } },
-      // Fehlerseite gehört nicht in die Sitemap
-      filter: (page) => !page.includes('/404'),
+      // Fehlerseite und ausgeblendete Seiten gehören nicht in die Sitemap
+      filter: (page) =>
+        !page.includes('/404') && (SHOW_CERTIFICATE_PAGES || !certificatePages.some((path) => page.endsWith(path))),
     }),
   ],
   i18n: {

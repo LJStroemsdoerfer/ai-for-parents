@@ -9,6 +9,7 @@ import Icon from '../components/Icon.astro';
 import Illustration from '../components/Illustration.astro';
 import type { IconName } from '../lib/icons';
 import type { Lang } from '../i18n/ui';
+import { SHOW_CERTIFICATE_PAGES } from '../data/visibility';
 import { localizePath, otherLang } from '../i18n/utils';
 
 interface Props {
@@ -61,7 +62,7 @@ const copy = {
       {
         h: 'Vortrag über KI für Elternabend und Schule',
         p: [
-          `Ich spreche auf Elternabenden und an Schulen darüber, wie Kinder und Familien gut mit KI umgehen. Eine Anfrage geht direkt über das ${a(L('contact'), 'Kontaktformular')}. Für Schulen gibt es außerdem die Fortbildung mit Zertifikat ${a(L('schools'), '„KI spielend lehren“')}, für Kitas ${a(L('kitas'), '„KI spielend entdecken“')}.`,
+          `Ich spreche auf Elternabenden und an Schulen darüber, wie Kinder und Familien gut mit KI umgehen. Eine Anfrage geht direkt über das ${a(L('contact'), 'Kontaktformular')}.${SHOW_CERTIFICATE_PAGES ? ` Für Schulen gibt es außerdem die Fortbildung mit Zertifikat ${a(L('schools'), '„KI spielend lehren“')}, für Kitas ${a(L('kitas'), '„KI spielend entdecken“')}.` : ''}`,
         ],
       },
     ],
@@ -114,7 +115,7 @@ const copy = {
       {
         h: 'Talks about AI for parents and schools',
         p: [
-          `I speak at parents' evenings and schools about how kids and families can handle AI well. You can send a request through the ${a(L('contact'), 'contact form')}. For schools there is also the training with certificate ${a(L('schools'), '“Teaching AI through play”')}, and for preschools ${a(L('kitas'), '“Discovering AI through play”')}.`,
+          `I speak at parents' evenings and schools about how kids and families can handle AI well. You can send a request through the ${a(L('contact'), 'contact form')}.${SHOW_CERTIFICATE_PAGES ? ` For schools there is also the training with certificate ${a(L('schools'), '“Teaching AI through play”')}, and for preschools ${a(L('kitas'), '“Discovering AI through play”')}.` : ''}`,
         ],
       },
     ],

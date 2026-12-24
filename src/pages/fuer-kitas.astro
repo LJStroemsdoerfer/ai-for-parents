@@ -1,5 +1,9 @@
 ---
 import CertificatePage from '../views/CertificatePage.astro';
+import { SHOW_CERTIFICATE_PAGES } from '../data/visibility';
+import { localizePath } from '../i18n/utils';
+
+if (!SHOW_CERTIFICATE_PAGES) return Astro.redirect(localizePath('de'), 301);
 ---
 
 <CertificatePage lang="de" section="kitas" />
