@@ -1,5 +1,6 @@
 ---
 import { languages, type Lang, type Section } from '../i18n/ui';
+import { SHOW_CERTIFICATE_PAGES } from '../data/visibility';
 import { localizePath, useTranslations, withBase } from '../i18n/utils';
 
 interface Props {
@@ -15,8 +16,12 @@ const nav: { section: Section; label: string }[] = [
   { section: 'blog', label: t('nav.blog') },
   { section: 'projects', label: t('nav.projects') },
   { section: 'games', label: t('nav.games') },
-  { section: 'schools', label: t('nav.schools') },
-  { section: 'kitas', label: t('nav.kitas') },
+  ...(SHOW_CERTIFICATE_PAGES
+    ? [
+        { section: 'schools' as const, label: t('nav.schools') },
+        { section: 'kitas' as const, label: t('nav.kitas') },
+      ]
+    : []),
   { section: 'about', label: t('nav.about') },
 ];
 const path = Astro.url.pathname;
