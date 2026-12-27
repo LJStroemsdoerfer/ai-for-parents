@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>© {year} AI for Parents · {t('footer.made')}</p>
+    <p>© {year} AI for Parents · {t('footer.made')}<br /><a href={localizePath(lang, 'privacy')}>{t('footer.noCookies')}</a></p>
     <ul>
       <li><a href={localizePath(lang, 'contact')}>{t('footer.contact')}</a></li>
       <li>
