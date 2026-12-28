@@ -6,5 +6,5 @@
  */
 export const formspreeId = 'mzegazlr';
 export const contactEmail = 'ljstroemsdoerfer@gmail.com';
-/** Telefonnummer im Impressum. Platzhalter: erst bei der Veröffentlichung durch die echte Nummer ersetzen. */
-export const contactPhone = '[Telefonnummer]';
+/** Telefonnummer im Impressum. */
+export const contactPhone = '+49 176 23658775';
