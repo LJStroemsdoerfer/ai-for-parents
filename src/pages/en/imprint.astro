@@ -1,6 +1,7 @@
 ---
 import TextPage from '../../views/TextPage.astro';
 import { withBase } from '../../i18n/utils';
+import { contactEmail, contactPhone } from '../../data/contact';
 ---
 
 <TextPage lang="en" title="Imprint" alternate="/impressum/">
@@ -13,11 +14,19 @@ import { withBase } from '../../i18n/utils';
   </p>
 
   <h2>Contact</h2>
-  <p>Email: <a href="mailto:ljstroemsdoerfer@gmail.com">ljstroemsdoerfer@gmail.com</a></p>
+  <p>
+    Email: <a href={`mailto:${contactEmail}`}>{contactEmail}</a><br />
+    Phone: <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}>{contactPhone}</a><br />
+    Contact form: <a href={withBase('/en/contact/')}>ai4parents.de/en/contact</a>
+  </p>
 
   <h2>Responsible for content pursuant to § 18 (2) MStV</h2>
   <p>Lukas Jan Stroemsdoerfer, address as above.</p>
 
-  <p>This website is a private, non-commercial project.</p>
+  <h2>About this website</h2>
+  <p>
+    The articles, projects and learning games on this website are free of charge. In addition, I work
+    freelance and offer paid professional training on AI for educators.
+  </p>
   <p>The legally binding version is the German <a href={withBase('/impressum/')}>Impressum</a>.</p>
 </TextPage>

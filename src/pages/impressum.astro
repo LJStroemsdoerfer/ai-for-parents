@@ -1,5 +1,7 @@
 ---
 import TextPage from '../views/TextPage.astro';
+import { withBase } from '../i18n/utils';
+import { contactEmail, contactPhone } from '../data/contact';
 ---
 
 <TextPage lang="de" title="Impressum" alternate="/en/imprint/">
@@ -7,21 +9,24 @@ import TextPage from '../views/TextPage.astro';
   <p>
     Lukas Jan Stroemsdoerfer<br />
     Luxemburgplatz 3<br />
-    65185 Wiesbaden<br />
-    Deutschland
-  </p>
-
-  <h2>Kontakt</h2>
-  <p>E-Mail: <a href="mailto:ljstroemsdoerfer@gmail.com">ljstroemsdoerfer@gmail.com</a></p>
-
-  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-  <p>
-    Lukas Jan Stroemsdoerfer<br />
-    Luxemburgplatz 3<br />
     65185 Wiesbaden
   </p>
 
-  <p>Diese Website ist ein privates, nicht-kommerzielles Angebot.</p>
+  <h2>Kontakt</h2>
+  <p>
+    E-Mail: <a href={`mailto:${contactEmail}`}>{contactEmail}</a><br />
+    Telefon: <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}>{contactPhone}</a><br />
+    Kontaktformular: <a href={withBase('/kontakt/')}>ai4parents.de/kontakt</a>
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>Lukas Jan Stroemsdoerfer, Anschrift wie oben</p>
+
+  <h2>Über dieses Angebot</h2>
+  <p>
+    Die Artikel, Bauanleitungen und Lernspiele auf dieser Website sind kostenlos. Daneben biete ich
+    freiberuflich kostenpflichtige Fortbildungen zu KI für pädagogische Fachkräfte an.
+  </p>
 
   <h2>Haftung für Links</h2>
   <p>

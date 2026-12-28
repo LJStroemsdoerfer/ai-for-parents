@@ -6,3 +6,5 @@
  */
 export const formspreeId = 'mzegazlr';
 export const contactEmail = 'ljstroemsdoerfer@gmail.com';
+/** Telefonnummer im Impressum. */
+export const contactPhone = '+49 176 23658775';
