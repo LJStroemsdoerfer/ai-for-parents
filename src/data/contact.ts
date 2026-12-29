@@ -5,6 +5,6 @@
  * Die ID ist öffentlich und darf im Repository stehen.
  */
 export const formspreeId = 'mzegazlr';
-export const contactEmail = 'ljstroemsdoerfer@gmail.com';
+export const contactEmail = 'lukas@ai4parents.de';
 /** Telefonnummer im Impressum. */
 export const contactPhone = '+49 176 23658775';
