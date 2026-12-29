@@ -1,6 +1,7 @@
 ---
 import TextPage from '../../views/TextPage.astro';
 import { withBase } from '../../i18n/utils';
+import { contactEmail } from '../../data/contact';
 ---
 
 <TextPage lang="en" title="Privacy Policy" intro="Last updated: December 2026" alternate="/datenschutz/">
@@ -21,7 +22,7 @@ import { withBase } from '../../i18n/utils';
     Lukas Jan Stroemsdoerfer<br />
     Luxemburgplatz 3<br />
     65185 Wiesbaden, Germany<br />
-    Email: <a href="mailto:ljstroemsdoerfer@gmail.com">ljstroemsdoerfer@gmail.com</a>
+    Email: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
   </p>
   <p>No data protection officer is appointed or required.</p>
 
@@ -43,8 +44,10 @@ import { withBase } from '../../i18n/utils';
   <p>
     If you email me, I process your email address and the content of your message to reply. The legal basis is
     Art. 6(1)(f) GDPR, or Art. 6(1)(b) GDPR where a contractual matter is concerned. I delete messages once they are
-    dealt with and no statutory retention obligations apply. I use Gmail (Google Ireland Limited, Gordon House, Barrow
-    Street, Dublin 4, Ireland) for email.
+    dealt with and no statutory retention obligations apply. For email I use mailbox.org, a service of
+    Heinlein Hosting GmbH, Schwedter Straße 8/9A, 10119 Berlin, Germany; its servers are in Berlin. Messages sent to
+    my previous email address, or forwarded there by the contact form, reach me via Gmail (Google Ireland Limited,
+    Gordon House, Barrow Street, Dublin 4, Ireland).
   </p>
   <p>
     For the <a href={withBase('/en/contact/')}>contact form</a> I use the Formspree service of Formspree, Inc., USA.
